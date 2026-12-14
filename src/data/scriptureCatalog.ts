@@ -198,6 +198,11 @@ export interface BuddhistSuttaItem {
 
 export const BUDDHIST_SUTTAS: BuddhistSuttaItem[] = [
   {
+    id: "daily-homage",
+    title: { my: "နေ့စဉ် ဘုရားရှိခိုး၊ သရဏဂုံနှင့် မေတ္တာပို့", en: "Daily Homage, Refuges & Metta" },
+    summaryMy: "နမောတဿ၊ သရဏဂုံ ၃ ပါး၊ ငါးပါးသီလ၊ မေတ္တာပို့နှင့် အမျှပေးဝေခြင်း နေ့စဉ်ဝတ်ရွတ်စဉ်။",
+  },
+  {
     id: "patthana-24",
     title: { my: "ပဋ္ဌာန်းတော် — ၂၄ ပစ္စည်း (Patthana 24 Paccaya)", en: "Patthana — 24 Conditional Relations" },
     summaryMy: "အဘိဓမ္မာပိဋကတ်လာ ရုပ်နာမ်တို့ အချင်းချင်း ကျေးဇူးပြုပုံ ၂၄ ပစ္စည်း (ဟေတုပစ္စယော မှ အဝိဂတပစ္စယော အထိ) ပါဠိ + မြန်မာ + English အပြည့်အစုံ။",
@@ -216,6 +221,36 @@ export const BUDDHIST_SUTTAS: BuddhistSuttaItem[] = [
     id: "ratana-sutta",
     title: { my: "ရတနသုတ် — ပရိတ်ကြီး (Ratana Sutta)", en: "Ratana Sutta (Jewel Discourse)" },
     summaryMy: "ရတနာသုံးပါး၏ ဂုဏ်ကျေးဇူးဖြင့် သတ္တဝါအားလုံး ဘေးကင်းငြိမ်းချမ်းစေရန် မေတ္တာပို့သ ဟောကြားထားသော ပရိတ်သုတ်။",
+  },
+  {
+    id: "khandha-sutta",
+    title: { my: "ခန္ဓသုတ် — ပရိတ်ကြီး (Khandha Sutta)", en: "Khandha Sutta (Protection through Metta)" },
+    summaryMy: "သတ္တဝါအားလုံးအပေါ် မေတ္တာပို့၍ အချင်းချင်း ဘေးကင်းစွာ နေထိုင်နိုင်ရန် ရွတ်ဖတ်သော ပရိတ်သုတ်။",
+  },
+  {
+    id: "mora-sutta",
+    title: { my: "မောရသုတ် — ပရိတ်ကြီး (Mora Sutta)", en: "Mora Sutta (Morning & Evening Protection)" },
+    summaryMy: "နံနက်နှင့် ညပိုင်းတွင် ဘုရားရှင်တို့၏ ဂုဏ်တော်ကို ဦးညွှတ်ပူဇော်သော ပရိတ်သုတ်။",
+  },
+  {
+    id: "vatta-sutta",
+    title: { my: "ဝဋ္ဋသုတ် — ပရိတ်ကြီး (Vatta Sutta)", en: "Vatta Sutta (Vow of Truth)" },
+    summaryMy: "သီလ၊ သစ္စာနှင့် ကရုဏာတရားကို တိုင်တည်၍ ဘေးအန္တရာယ် ငြိမ်းအေးစေရန် ရွတ်ဖတ်သော ပရိတ်သုတ်။",
+  },
+  {
+    id: "dhajagga-sutta",
+    title: { my: "ဓဇဂ္ဂသုတ် — ပရိတ်ကြီး (Dhajagga Sutta)", en: "Dhajagga Sutta (Recollection of Triple Gem)" },
+    summaryMy: "ဘုရား၊ တရား၊ သံဃာ ဂုဏ်တော်များကို အောက်မေ့၍ ကြောက်ရွံ့မှု ကင်းစေသော ပရိတ်သုတ်။",
+  },
+  {
+    id: "bojjhanga-sutta",
+    title: { my: "ဗောဇ္ဈင်္ဂသုတ် — ပရိတ်ကြီး (Bojjhanga Sutta)", en: "Bojjhanga Sutta (7 Factors of Awakening)" },
+    summaryMy: "ဗောဇ္ဈင် ၇ ပါးကို ပွားများအောက်မေ့၍ ကိုယ်စိတ်ကျန်းမာစေသော ပရိတ်သုတ်။",
+  },
+  {
+    id: "pubbanha-sutta",
+    title: { my: "ပုဗ္ဗဏှသုတ် — ပရိတ်ကြီး (Pubbanha Sutta)", en: "Pubbanha Sutta (Auspicious Moments)" },
+    summaryMy: "ကောင်းမှုကုသိုလ် ပြုကျင့်နေသော အချိန်တိုင်းသည်သာ မင်္ဂလာအချိန်ကောင်းဖြစ်ကြောင်း ဟောကြားသော ပရိတ်သုတ်။",
   },
   {
     id: "dhp1-20",

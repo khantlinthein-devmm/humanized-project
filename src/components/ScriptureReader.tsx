@@ -1,12 +1,21 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { BookOpen, ChevronLeft, ChevronRight, Loader2, Search } from "lucide-react";
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  List,
+  Loader2,
+  Search,
+  X,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FAITH_NAMES, FaithId } from "@/data/teachings";
 import {
   BIBLE_BOOKS,
   BUDDHIST_SUTTAS,
+  GITA_CHAPTER_SUMMARIES_MY,
   GITA_CHAPTERS,
   QURAN_SURAHS,
 } from "@/data/scriptureCatalog";
@@ -14,7 +23,7 @@ import type { ScriptureResponse } from "@/app/api/scriptures/route";
 
 const FAITH_TABS: FaithId[] = ["buddhism", "christianity", "islam", "hinduism"];
 
-export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: FaithId }) {
+export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: FaithId }) {
   const { locale } = useLanguage();
   const [faith, setFaith] = useState<FaithId>(initialFaith);
 
@@ -23,14 +32,18 @@ export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: Fai
   const [bibleBook, setBibleBook] = useState("John");
   const [bibleChapter, setBibleChapter] = useState(1);
   const [sutta, setSutta] = useState("patthana-24");
-  const [gitaChapter, setGitaChapter] = useState(1);
+  const [gitaChapter, setGitaChapter] = useState(12);
   const [gitaStart, setGitaStart] = useState(1);
+
+  // Sidebar & search state
+  const [sidebarSearch, setSidebarSearch] = useState("");
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [verseSearch, setVerseSearch] = useState("");
 
   // Reader state
   const [data, setData] = useState<ScriptureResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
 
   const activeBibleBook = useMemo(
     () => BIBLE_BOOKS.find((b) => b.name === bibleBook) ?? BIBLE_BOOKS[0],
@@ -42,12 +55,16 @@ export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: Fai
   }, [initialFaith]);
 
   useEffect(() => {
+    setSidebarSearch("");
+  }, [faith]);
+
+  useEffect(() => {
     let cancelled = false;
 
     async function loadScripture() {
       setLoading(true);
       setError("");
-      setSearchQuery("");
+      setVerseSearch("");
 
       const params = new URLSearchParams({ faith });
       if (faith === "islam") params.set("surah", String(surah));
@@ -89,7 +106,7 @@ export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: Fai
 
   const filteredItems = useMemo(() => {
     if (!data) return [];
-    const q = searchQuery.trim().toLowerCase();
+    const q = verseSearch.trim().toLowerCase();
     if (!q) return data.items;
     return data.items.filter(
       (item) =>
@@ -98,11 +115,73 @@ export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: Fai
         item.original?.toLowerCase().includes(q) ||
         item.number.toLowerCase().includes(q)
     );
-  }, [data, searchQuery]);
+  }, [data, verseSearch]);
+
+  const sq = sidebarSearch.trim().toLowerCase();
+
+  const filteredSuttas = useMemo(
+    () =>
+      BUDDHIST_SUTTAS.filter(
+        (item) =>
+          !sq ||
+          item.title.my.toLowerCase().includes(sq) ||
+          item.title.en.toLowerCase().includes(sq)
+      ),
+    [sq]
+  );
+
+  const filteredBibleBooks = useMemo(
+    () =>
+      BIBLE_BOOKS.filter(
+        (b) =>
+          !sq ||
+          b.name.toLowerCase().includes(sq) ||
+          b.my.toLowerCase().includes(sq)
+      ),
+    [sq]
+  );
+
+  const filteredSurahs = useMemo(
+    () =>
+      QURAN_SURAHS.filter(
+        (s) =>
+          !sq ||
+          s.name.toLowerCase().includes(sq) ||
+          String(s.number).includes(sq)
+      ),
+    [sq]
+  );
+
+  const filteredGitaChapters = useMemo(
+    () =>
+      GITA_CHAPTERS.filter((ch) => {
+        if (!sq) return true;
+        const summary = GITA_CHAPTER_SUMMARIES_MY[ch] || "";
+        return String(ch).includes(sq) || summary.toLowerCase().includes(sq);
+      }),
+    [sq]
+  );
+
+  const sidebarTitle =
+    faith === "buddhism"
+      ? locale === "my"
+        ? "ပဋ္ဌာန်း၊ ပရိတ်ကြီးနှင့် သုတ္တန်များ"
+        : "Patthana, Paritta & Suttas"
+      : faith === "christianity"
+        ? locale === "my"
+          ? "သမ္မာကျမ်းစာ (၆၆ စောင်)"
+          : "Holy Bible (66 Books)"
+        : faith === "islam"
+          ? locale === "my"
+            ? "ကုရ်အာန် (၁၁၄ စူရာဟ်)"
+            : "Holy Quran (114 Surahs)"
+          : locale === "my"
+            ? "ဘဂဝါဒ်ဂီတာ (၁၈ ခန်း)"
+            : "Bhagavad Gita (18 Chapters)";
 
   return (
     <div className="space-y-6">
-      {/* Faith Tabs */}
+      {/* Top Faith Tabs */}
       <div className="flex flex-wrap items-center justify-center gap-2">
         {FAITH_TABS.map((f) => (
           <button
@@ -120,228 +199,295 @@ export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: Fai
         ))}
       </div>
 
-      {/* Controls Bar */}
-      <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-5 shadow-xs">
-        <div className="grid gap-4 md:grid-cols-3 md:items-end">
-          {/* Dynamic Faith Selectors */}
-          <div className="md:col-span-2">
-            {faith === "islam" && (
-              <div>
-                <label className="block text-xs font-semibold text-[var(--navy)]">
-                  {locale === "my"
-                    ? "ကုရ်အာန် စူရာဟ် ရွေးချယ်ရန် (၁၁၄ ပုဒ်)"
-                    : "Select Surah (1–114)"}
-                </label>
-                <select
-                  value={surah}
-                  onChange={(e) => setSurah(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-3.5 py-2.5 text-sm text-[var(--navy)] outline-none focus:border-[var(--sage)]"
-                >
-                  {QURAN_SURAHS.map((s) => (
-                    <option key={s.number} value={s.number}>
-                      {s.number}. {s.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {faith === "christianity" && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--navy)]">
-                    {locale === "my" ? "သမ္မာကျမ်းစာအုပ် (၆၆ စောင်)" : "Select Bible Book (66 Books)"}
-                  </label>
-                  <select
-                    value={bibleBook}
-                    onChange={(e) => {
-                      setBibleBook(e.target.value);
-                      setBibleChapter(1);
-                    }}
-                    className="mt-1.5 w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-3.5 py-2.5 text-sm text-[var(--navy)] outline-none focus:border-[var(--sage)]"
-                  >
-                    {BIBLE_BOOKS.map((b) => (
-                      <option key={b.name} value={b.name}>
-                        {locale === "my" ? `${b.my} (${b.name})` : b.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[var(--navy)]">
-                    {locale === "my" ? "အခန်းကြီး (Chapter)" : "Chapter"}
-                  </label>
-                  <select
-                    value={bibleChapter}
-                    onChange={(e) => setBibleChapter(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-3.5 py-2.5 text-sm text-[var(--navy)] outline-none focus:border-[var(--sage)]"
-                  >
-                    {Array.from({ length: activeBibleBook.chapters }, (_, i) => i + 1).map(
-                      (ch) => (
-                        <option key={ch} value={ch}>
-                          {locale === "my" ? `အခန်း ${ch}` : `Chapter ${ch}`}
-                        </option>
-                      )
-                    )}
-                  </select>
-                </div>
-              </div>
-            )}
-
-            {faith === "buddhism" && (
-              <div>
-                <label className="block text-xs font-semibold text-[var(--navy)]">
-                  {locale === "my"
-                    ? "တိပိဋက / ဓမ္မပဒ နှင့် သုတ္တန်များ (SuttaCentral)"
-                    : "Select Tipitaka Discourse / Dhammapada"}
-                </label>
-                <select
-                  value={sutta}
-                  onChange={(e) => setSutta(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-3.5 py-2.5 text-sm text-[var(--navy)] outline-none focus:border-[var(--sage)]"
-                >
-                  {BUDDHIST_SUTTAS.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.title[locale]}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {faith === "hinduism" && (
-              <div>
-                <label className="block text-xs font-semibold text-[var(--navy)]">
-                  {locale === "my"
-                    ? "ဘဂဝါဒ်ဂီတာ အခန်း (Chapter 1–18)"
-                    : "Select Bhagavad Gita Chapter (1–18)"}
-                </label>
-                <select
-                  value={gitaChapter}
-                  onChange={(e) => {
-                    setGitaChapter(Number(e.target.value));
-                    setGitaStart(1);
-                  }}
-                  className="mt-1.5 w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-3.5 py-2.5 text-sm text-[var(--navy)] outline-none focus:border-[var(--sage)]"
-                >
-                  {GITA_CHAPTERS.map((ch) => (
-                    <option key={ch} value={ch}>
-                      {locale === "my" ? `အခန်း ${ch}` : `Chapter ${ch}`}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-          </div>
-
-          {/* Search within chapter */}
-          <div>
-            <label className="block text-xs font-semibold text-[var(--navy)]">
-              {locale === "my" ? "အခန်းထဲတွင် ရှာဖွေရန်" : "Search in this chapter"}
-            </label>
-            <div className="relative mt-1.5">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={locale === "my" ? "စကားလုံး ရှာရန်..." : "Filter verses..."}
-                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] py-2.5 pl-9 pr-3 text-sm text-[var(--navy)] outline-none focus:border-[var(--sage)]"
-              />
-            </div>
-          </div>
-        </div>
+      {/* Mobile Sidebar Toggle */}
+      <div className="lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileSidebarOpen((v) => !v)}
+          className="inline-flex w-full items-center justify-between rounded-2xl border border-[var(--border-warm)] bg-white px-4 py-3 text-sm font-semibold text-[var(--navy)] shadow-xs cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2">
+            <List className="h-4 w-4 text-[var(--sage)]" />
+            <span>{sidebarTitle}</span>
+          </span>
+          {mobileSidebarOpen ? (
+            <X className="h-4 w-4 text-[var(--text-muted)]" />
+          ) : (
+            <span className="text-xs font-medium text-[var(--sage-dark)]">
+              {locale === "my" ? "စာရင်းဖွင့်ရန်" : "Open List"}
+            </span>
+          )}
+        </button>
       </div>
 
-      {/* Content Area */}
-      <div className="rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-xs sm:p-8">
-        {loading ? (
-          <div className="flex flex-col items-center justify-center py-16 text-center text-sm text-[var(--text-muted)]">
-            <Loader2 className="h-7 w-7 animate-spin text-[var(--sage)]" />
-            <p className="mt-3">
-              {locale === "my" ? "ကျမ်းစာအခန်းကို ဖွင့်နေပါသည်..." : "Loading scripture chapter..."}
-            </p>
+      {/* Sidebar + Reading Pane */}
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+        {/* Left Sidebar */}
+        <aside
+          className={`lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 ${
+            mobileSidebarOpen ? "block" : "hidden lg:block"
+          }`}
+        >
+          <div className="rounded-3xl border border-[var(--border-warm)] bg-white p-4 shadow-xs">
+            <h2 className="px-1 text-sm font-bold text-[var(--navy)]">
+              {sidebarTitle}
+            </h2>
+
+            {/* Sidebar Filter */}
+            <div className="relative mt-3">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+              <input
+                type="text"
+                value={sidebarSearch}
+                onChange={(e) => setSidebarSearch(e.target.value)}
+                placeholder={locale === "my" ? "စာရင်းရှာရန်..." : "Search list..."}
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] py-2 pl-8 pr-3 text-xs text-[var(--navy)] outline-none focus:border-[var(--sage)]"
+              />
+            </div>
+
+            {/* Scrollable List */}
+            <div className="mt-3 max-h-[60vh] space-y-1 overflow-y-auto pr-1">
+              {faith === "buddhism" &&
+                filteredSuttas.map((item) => {
+                  const active = sutta === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setSutta(item.id);
+                        setMobileSidebarOpen(false);
+                      }}
+                      className={`w-full rounded-xl px-3 py-2.5 text-left text-xs font-medium transition cursor-pointer ${
+                        active
+                          ? "bg-[var(--sage)] text-white shadow-xs"
+                          : "text-[var(--navy)] hover:bg-[var(--sage-soft)]"
+                      }`}
+                    >
+                      {item.title[locale]}
+                    </button>
+                  );
+                })}
+
+              {faith === "christianity" &&
+                filteredBibleBooks.map((b) => {
+                  const active = bibleBook === b.name;
+                  return (
+                    <button
+                      key={b.name}
+                      type="button"
+                      onClick={() => {
+                        setBibleBook(b.name);
+                        setBibleChapter(1);
+                        setMobileSidebarOpen(false);
+                      }}
+                      className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium transition cursor-pointer ${
+                        active
+                          ? "bg-[var(--sage)] text-white shadow-xs"
+                          : "text-[var(--navy)] hover:bg-[var(--sage-soft)]"
+                      }`}
+                    >
+                      <span>{locale === "my" ? `${b.my} (${b.name})` : b.name}</span>
+                      <span className={`text-[10px] ${active ? "text-white/80" : "text-[var(--text-muted)]"}`}>
+                        {b.chapters}
+                      </span>
+                    </button>
+                  );
+                })}
+
+              {faith === "islam" &&
+                filteredSurahs.map((s) => {
+                  const active = surah === s.number;
+                  return (
+                    <button
+                      key={s.number}
+                      type="button"
+                      onClick={() => {
+                        setSurah(s.number);
+                        setMobileSidebarOpen(false);
+                      }}
+                      className={`w-full rounded-xl px-3 py-2 text-left text-xs font-medium transition cursor-pointer ${
+                        active
+                          ? "bg-[var(--sage)] text-white shadow-xs"
+                          : "text-[var(--navy)] hover:bg-[var(--sage-soft)]"
+                      }`}
+                    >
+                      {s.number}. {s.name}
+                    </button>
+                  );
+                })}
+
+              {faith === "hinduism" &&
+                filteredGitaChapters.map((ch) => {
+                  const active = gitaChapter === ch;
+                  return (
+                    <button
+                      key={ch}
+                      type="button"
+                      onClick={() => {
+                        setGitaChapter(ch);
+                        setGitaStart(1);
+                        setMobileSidebarOpen(false);
+                      }}
+                      className={`w-full rounded-xl px-3 py-2.5 text-left text-xs font-medium transition cursor-pointer ${
+                        active
+                          ? "bg-[var(--sage)] text-white shadow-xs"
+                          : "text-[var(--navy)] hover:bg-[var(--sage-soft)]"
+                      }`}
+                    >
+                      {locale === "my"
+                        ? `အခန်း ${ch}`
+                        : `Chapter ${ch}`}
+                    </button>
+                  );
+                })}
+            </div>
           </div>
-        ) : error ? (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700">
-            {error}
-          </div>
-        ) : data ? (
-          <div>
-            <div className="border-b border-[var(--border-warm)] pb-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--earth)]">
-                <BookOpen className="h-4 w-4 text-[var(--sage)]" />
-                <span>{data.source}</span>
-              </div>
-              <h2 className="mt-1.5 text-xl font-bold text-[var(--navy)] sm:text-2xl">
-                {data.title}
-              </h2>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{data.subtitle}</p>
-              {data.summaryMy && (
-                <p className="mt-3 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-3 text-xs leading-relaxed text-[var(--navy)] sm:text-sm">
-                  {data.summaryMy}
+        </aside>
+
+        {/* Right Reading Pane */}
+        <section className="lg:col-span-8 xl:col-span-9">
+          <div className="rounded-3xl border border-[var(--border-warm)] bg-white p-5 shadow-xs sm:p-8">
+            {/* Bible Chapter Strip */}
+            {faith === "christianity" && (
+              <div className="mb-5 border-b border-[var(--border-warm)] pb-4">
+                <p className="mb-2 text-xs font-semibold text-[var(--earth)]">
+                  {locale === "my"
+                    ? `${activeBibleBook.my} — အခန်းကြီး ရွေးချယ်ရန်`
+                    : `${activeBibleBook.name} — Select Chapter`}
                 </p>
-              )}
-            </div>
-
-            <div className="mt-6 space-y-4">
-              {filteredItems.map((item, idx) => (
-                <div
-                  key={`${idx}-${item.number}`}
-                  className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)]/50 p-4 sm:p-5"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-[var(--sage-soft)] px-2 text-xs font-bold text-[var(--sage-dark)]">
-                      {item.number}
-                    </span>
-                    <div className="flex-1 space-y-2">
-                      {item.original && (
-                        <p className="text-sm leading-relaxed text-[var(--earth)]">
-                          {item.original}
-                        </p>
-                      )}
-                      <p className="text-sm leading-relaxed text-[var(--navy)] sm:text-base">
-                        {item.text}
-                      </p>
-                      {item.secondaryText && (
-                        <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                          {item.secondaryText}
-                        </p>
-                      )}
-                    </div>
-                  </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {Array.from({ length: activeBibleBook.chapters }, (_, i) => i + 1).map(
+                    (ch) => (
+                      <button
+                        key={ch}
+                        type="button"
+                        onClick={() => setBibleChapter(ch)}
+                        className={`h-8 min-w-8 rounded-lg px-2 text-xs font-semibold transition cursor-pointer ${
+                          bibleChapter === ch
+                            ? "bg-[var(--navy)] text-white"
+                            : "border border-[var(--border-warm)] bg-[var(--bg-cream)] text-[var(--navy)] hover:bg-[var(--sage-soft)]"
+                        }`}
+                      >
+                        {ch}
+                      </button>
+                    )
+                  )}
                 </div>
-              ))}
-            </div>
-
-            {/* Pagination for Bhagavad Gita */}
-            {faith === "hinduism" && data.totalCount && (
-              <div className="mt-6 flex items-center justify-between border-t border-[var(--border-warm)] pt-4">
-                <button
-                  type="button"
-                  disabled={gitaStart <= 1}
-                  onClick={() => setGitaStart((s) => Math.max(1, s - 10))}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-2 text-xs font-semibold text-[var(--navy)] disabled:opacity-40 cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                  <span>{locale === "my" ? "အရှေ့ ၁၀ ဂါထာ" : "Previous 10"}</span>
-                </button>
-                <span className="text-xs text-[var(--text-muted)]">
-                  {gitaStart}–{Math.min(gitaStart + 9, data.totalCount)} / {data.totalCount}
-                </span>
-                <button
-                  type="button"
-                  disabled={gitaStart + 10 > data.totalCount}
-                  onClick={() => setGitaStart((s) => s + 10)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-2 text-xs font-semibold text-[var(--navy)] disabled:opacity-40 cursor-pointer"
-                >
-                  <span>{locale === "my" ? "နောက်ထပ် ၁၀ ဂါထာ" : "Next 10"}</span>
-                  <ChevronRight className="h-4 w-4" />
-                </button>
               </div>
             )}
+
+            {loading ? (
+              <div className="flex flex-col items-center justify-center py-20 text-center text-sm text-[var(--text-muted)]">
+                <Loader2 className="h-7 w-7 animate-spin text-[var(--sage)]" />
+                <p className="mt-3">
+                  {locale === "my"
+                    ? "ကျမ်းစာအခန်းကို ဖွင့်နေပါသည်..."
+                    : "Loading scripture chapter..."}
+                </p>
+              </div>
+            ) : error ? (
+              <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700">
+                {error}
+              </div>
+            ) : data ? (
+              <div>
+                <div className="flex flex-col gap-4 border-b border-[var(--border-warm)] pb-5 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[var(--earth)]">
+                      <BookOpen className="h-4 w-4 text-[var(--sage)]" />
+                      <span>{data.source}</span>
+                    </div>
+                    <h2 className="mt-1.5 text-xl font-bold text-[var(--navy)] sm:text-2xl">
+                      {data.title}
+                    </h2>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      {data.subtitle}
+                    </p>
+                  </div>
+
+                  {/* Verse Search */}
+                  <div className="relative w-full sm:w-56 shrink-0">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <input
+                      type="text"
+                      value={verseSearch}
+                      onChange={(e) => setVerseSearch(e.target.value)}
+                      placeholder={
+                        locale === "my" ? "အခန်းထဲတွင် ရှာရန်..." : "Filter verses..."
+                      }
+                      className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] py-2 pl-8 pr-3 text-xs text-[var(--navy)] outline-none focus:border-[var(--sage)]"
+                    />
+                  </div>
+                </div>
+
+                {data.summaryMy && (
+                  <p className="mt-4 rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-3 text-xs leading-relaxed text-[var(--navy)] sm:text-sm">
+                    {data.summaryMy}
+                  </p>
+                )}
+
+                <div className="mt-6 space-y-4">
+                  {filteredItems.map((item, idx) => (
+                    <div
+                      key={`${idx}-${item.number}`}
+                      className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)]/50 p-4 sm:p-5"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-[var(--sage-soft)] px-2 text-xs font-bold text-[var(--sage-dark)]">
+                          {item.number}
+                        </span>
+                        <div className="flex-1 space-y-2">
+                          {item.original && (
+                            <p className="text-sm font-medium leading-relaxed text-[var(--earth)]">
+                              {item.original}
+                            </p>
+                          )}
+                          <p className="text-sm leading-relaxed text-[var(--navy)] sm:text-base">
+                            {item.text}
+                          </p>
+                          {item.secondaryText && (
+                            <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                              {item.secondaryText}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Pagination for Bhagavad Gita */}
+                {faith === "hinduism" && data.totalCount && (
+                  <div className="mt-6 flex items-center justify-between border-t border-[var(--border-warm)] pt-4">
+                    <button
+                      type="button"
+                      disabled={gitaStart <= 1}
+                      onClick={() => setGitaStart((s) => Math.max(1, s - 10))}
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-2 text-xs font-semibold text-[var(--navy)] disabled:opacity-40 cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                      <span>{locale === "my" ? "အရှေ့ ၁၀ ဂါထာ" : "Previous 10"}</span>
+                    </button>
+                    <span className="text-xs text-[var(--text-muted)]">
+                      {gitaStart}–{Math.min(gitaStart + 9, data.totalCount)} /{" "}
+                      {data.totalCount}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={gitaStart + 10 > data.totalCount}
+                      onClick={() => setGitaStart((s) => s + 10)}
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-2 text-xs font-semibold text-[var(--navy)] disabled:opacity-40 cursor-pointer"
+                    >
+                      <span>{locale === "my" ? "နောက်ထပ် ၁၀ ဂါထာ" : "Next 10"}</span>
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : null}
           </div>
-        ) : null}
+        </section>
       </div>
     </div>
   );

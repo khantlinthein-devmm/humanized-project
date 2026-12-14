@@ -1,6 +1,47 @@
 import type { ScriptureResponse } from "@/app/api/scriptures/route";
 
 export const LOCAL_BUDDHIST_TEXTS: Record<string, ScriptureResponse> = {
+  "daily-homage": {
+    title: "နေ့စဉ် ဘုရားရှိခိုး၊ သရဏဂုံနှင့် မေတ္တာပို့",
+    subtitle: "Pali (Myanmar Script) • Burmese Meaning • English (Daily Chanting)",
+    source: "နေ့စဉ် ဝတ်ရွတ်စဉ် (Daily Buddhist Chanting)",
+    summaryMy:
+      "မနက်နှင့် ညပိုင်းတွင် ဘုရား၊ တရား၊ သံဃာ ရတနာသုံးပါးကို ရိုသေစွာ ရှိခိုးကန်တော့၍ ငါးပါးသီလ ဆောက်တည်ခြင်း၊ မေတ္တာပို့သခြင်းနှင့် အမျှပေးဝေခြင်းတို့ ဖြစ်ပါသည်။",
+    totalCount: 5,
+    items: [
+      {
+        number: "၁",
+        original: "နမော တဿ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ။ (၃ ကြိမ်)",
+        text: "ဘုန်းတော်ခြောက်ပါးနှင့် ပြည့်စုံတော်မူသော၊ ပူဇော်အထူးကို ခံယူတော်မူထိုက်သော၊ အလုံးစုံသော တရားတို့ကို ကိုယ်တိုင်မှန်ကန်စွာ သိတော်မူသော မြတ်စွာဘုရားအား ရိုသေစွာ ရှိခိုးပါ၏။",
+        secondaryText: "Homage to the Blessed One, the Worthy One, the Fully Awakened One. (Recited 3 times)",
+      },
+      {
+        number: "၂",
+        original: "ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။ ဓမ္မံ သရဏံ ဂစ္ဆာမိ။ သံဃံ သရဏံ ဂစ္ဆာမိ။",
+        text: "မြတ်စွာဘုရားကို ကိုးကွယ်ရာဟူ၍ ဆည်းကပ်ပါ၏။ တရားတော်ကို ကိုးကွယ်ရာဟူ၍ ဆည်းကပ်ပါ၏။ သံဃာတော်ကို ကိုးကွယ်ရာဟူ၍ ဆည်းကပ်ပါ၏။",
+        secondaryText: "I go to the Buddha for refuge. I go to the Dhamma for refuge. I go to the Sangha for refuge.",
+      },
+      {
+        number: "၃",
+        original: "ပါဏာတိပါတာ... အဒိန္နာဒါနာ... ကာမေသုမိစ္ဆာစာရာ... မုသာဝါဒါ... သုရာမေရယ... ဝေရမဏိ သိက္ခာပဒံ သမာဒိယာမိ။",
+        text: "ငါးပါးသီလ — သူ့အသက်သတ်ခြင်း၊ သူ့ဥစ္စာခိုးခြင်း၊ ကာမဂုဏ်၌ မှားယွင်းစွာကျင့်ခြင်း၊ လိမ်ညာပြောဆိုခြင်းနှင့် မူးယစ်သေစာ သောက်စားခြင်းတို့မှ ရှောင်ကြဉ်ပါ၏။",
+        secondaryText: "Five Precepts — abstaining from harming life, stealing, sexual misconduct, false speech, and intoxicants.",
+      },
+      {
+        number: "၄",
+        original: "သဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု၊ အဗျာပဇ္ဇာ ဟောန္တု၊ အနီဃာ ဟောန္တု၊ သုခီ အတ္တာနံ ပရိဟရန္တု။",
+        text: "မေတ္တာပို့ — သတ္တဝါအားလုံးတို့သည် ဘေးရန်ကင်းကြပါစေ၊ စိတ်ဆင်းရဲခြင်း ကင်းကြပါစေ၊ ကိုယ်ဆင်းရဲခြင်း ကင်းကြပါစေ၊ ကိုယ်စိတ်နှစ်ဖြာ ချမ်းသာစွာ နေနိုင်ကြပါစေ။",
+        secondaryText: "May all beings be free from enmity, free from mental suffering, free from physical pain, and live happily.",
+      },
+      {
+        number: "၅",
+        original: "ဣဒံ မေ ပုညံ အာသဝက္ခယာ ဝဟံ ဟောတု။ သဗ္ဗေ သတ္တာ သမံ လဘန္တု။ (အမျှ... အမျှ... အမျှ...)",
+        text: "အမျှဝေခြင်း — ကျွန်ုပ်ပြုခဲ့သော ကုသိုလ်ကောင်းမှုအဖို့ကို သတ္တဝါအားလုံးတို့အား အမျှပေးဝေပါ၏။ အားလုံး ဝမ်းမြောက်စွာ သာဓုခေါ်ဆိုနိုင်ကြပါစေ။",
+        secondaryText: "May the merit of this wholesome deed be shared equally with all beings. May all rejoice in peace.",
+      },
+    ],
+  },
+
   "patthana-24": {
     title: "ပဋ္ဌာန်းတော် — ပစ္စယုဒ္ဒေသ (၂၄ ပစ္စည်း)",
     subtitle: "Pali (Myanmar Script) • Burmese Meaning • English (24 Conditional Relations)",
@@ -264,6 +305,156 @@ export const LOCAL_BUDDHIST_TEXTS: Record<string, ScriptureResponse> = {
         original: "ယေ ပုဂ္ဂလာ အဋ္ဌ သတံ ပသတ္ထာ၊ စတ္တာရိ ဧတာနိ ယုဂါနိ ဟောန္တိ။ ဣဒမ္ပိ သံဃေ ရတနံ ပဏီတံ။ ဧတေန သစ္စေန သုဝတ္ထိ ဟောတု။",
         text: "သူတော်ကောင်းတို့ ချီးမွမ်းအပ်သော အရိယာပုဂ္ဂိုလ်ရှစ်ဦး (သံဃာတော်) သည် အမြတ်ဆုံး ရတနာဖြစ်ပေ၏။ ဤမှန်သော သစ္စာစကားကြောင့် သတ္တဝါအားလုံး ချမ်းသာကြပါစေ။",
         secondaryText: "The noble community praised by the wise is the supreme jewel in the Sangha. By this truth, may there be well-being.",
+      },
+    ],
+  },
+
+  "khandha-sutta": {
+    title: "ခန္ဓသုတ် (ပရိတ်ကြီး — မေတ္တာဘေးကင်းရေး)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English",
+    source: "အင်္ဂုတ္တရနိကာယ် — ပရိတ်ကြီး ၁၁ သုတ်",
+    summaryMy:
+      "မြွေနှင့် အဆိပ်ရှိသော သတ္တဝါများအပါအဝင် သက်ရှိသတ္တဝါအားလုံးအပေါ် မေတ္တာစိတ်ထား၍ အချင်းချင်း မထိခိုက်စေဘဲ ဘေးကင်းစွာ အတူနေထိုင်နိုင်ရန် ရွတ်ဖတ်သော ပရိတ်သုတ်ဖြစ်သည်။",
+    totalCount: 3,
+    items: [
+      {
+        number: "၁",
+        original: "ဝိရူပက္ခေဟိ မေ မေတ္တံ၊ မေတ္တံ ဧရာပထေဟိ မေ။ ဆဗျာပုတ္တေဟိ မေ မေတ္တံ၊ မေတ္တံ ကဏှာဂေါတမကေဟိ စ။",
+        text: "နဂါးမင်းမျိုးအပေါင်းတို့နှင့် ငါ၏ မေတ္တာစိတ်သည် ယှဉ်တွဲတည်ရှိပါစေ။ အချင်းချင်း ချစ်ခင်ငြိမ်းချမ်းကြပါစေ။",
+        secondaryText: "May my loving-kindness extend to all royal serpent lineages and every creature of the earth.",
+      },
+      {
+        number: "၂",
+        original: "အပါဒကေဟိ မေ မေတ္တံ၊ မေတ္တံ ဒွိပါဒကေဟိ မေ။ စတုပ္ပဒေဟိ မေ မေတ္တံ၊ မေတ္တံ ဗဟုပ္ပဒေဟိ မေ။",
+        text: "အခြေမရှိသော သတ္တဝါ၊ အခြေနှစ်ချောင်းရှိသော သတ္တဝါ၊ အခြေလေးချောင်းရှိသော သတ္တဝါ၊ အခြေများစွာရှိသော သတ္တဝါအားလုံးတို့အပေါ်၌ ငါ၏ မေတ္တာစိတ် တည်ရှိပါစေ။",
+        secondaryText: "May I have goodwill for footless beings, two-footed beings, four-footed beings, and many-footed beings.",
+      },
+      {
+        number: "၃",
+        original: "သဗ္ဗေ သတ္တာ သဗ္ဗေ ပါဏာ၊ သဗ္ဗေ ဘူတာ စ ကေဝလာ။ သဗ္ဗေ ဘဒြာနိ ပဿန္တု၊ မာ ကိဉ္စိ ပါပမာဂမာ။",
+        text: "သတ္တဝါအားလုံးတို့သည် ကောင်းမြတ်သော အာရုံတို့ကိုသာ မြင်တွေ့ကြပါစေ၊ မည်သူတစ်ဦးတစ်ယောက်ထံသို့မျှ မကောင်းသော ဆင်းရဲဘေးဒုက္ခ မကျရောက်ပါစေနှင့်။",
+        secondaryText: "May all living creatures see only what is auspicious; may no harm come to any being.",
+      },
+    ],
+  },
+
+  "mora-sutta": {
+    title: "မောရသုတ် (ပရိတ်ကြီး — နံနက်/ည ဘေးကင်းရေး)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English",
+    source: "ခုဒ္ဒကနိကာယ် — ဇာတက (ပရိတ်ကြီး ၁၁ သုတ်)",
+    summaryMy:
+      "နေထွက်ချိန်နှင့် နေဝင်ချိန်တို့တွင် ဘုရားရှင်တို့၏ ဂုဏ်တော်ကို ဦးညွှတ်ပူဇော်၍ နေ့ညမပြတ် ဘေးကင်းလုံခြုံစေရန် ရွတ်ဖတ်သော ပရိတ်သုတ်ဖြစ်သည်။",
+    totalCount: 2,
+    items: [
+      {
+        number: "၁",
+        original: "ဥဒေတယံ စက္ခုမာ ဧကရာဇာ၊ ဟရိဿဝဏ္ဏော ပထဝိပ္ပဘာသော။ တံ တံ နမဿာမိ ဟရိဿဝဏ္ဏံ ပထဝိပ္ပဘာသံ၊ တယာဇ္ဇ ဂုတ္တာ ဝိဟရေမု ဒိဝသံ။",
+        text: "မြေပြင်ကို ထွန်းလင်းစေလျက် ထွက်ပေါ်လာသော နေမင်းကို ရှိခိုးပါ၏။ ထိုအလင်းရောင်ကဲ့သို့ စောင့်ရှောက်မှုဖြင့် ယနေ့တစ်နေ့တာလုံး ဘေးကင်းစွာ နေနိုင်ကြပါစေ။",
+        secondaryText: "Rising in golden splendor to illuminate the earth—protected in calm awareness, may we pass this day in safety.",
+      },
+      {
+        number: "၂",
+        original: "ယေ ဗြာဟ္မဏာ ဝေဒဂူ သဗ္ဗဓမ္မေ၊ တေ မေ နမော တေ စ မံ ပါလယန္တု။ နမတ္ထု ဗုဒ္ဓါနံ နမတ္ထု ဗောဓိယာ၊ နမော ဝိမုတ္တာနံ နမော ဝိမုတ္တိယာ။",
+        text: "တရားအားလုံးကို သိမြင်တော်မူသော ဘုရားရှင်တို့အား ရှိခိုးပါ၏။ သဗ္ဗညုတဉာဏ်တော်နှင့် ကိလေသာမှ လွတ်မြောက်ပြီးသော အရိယာတို့အား ရှိခိုးပါ၏။",
+        secondaryText: "Homage to the Awakened Ones and to Awakening itself; homage to the liberated and to liberation.",
+      },
+    ],
+  },
+
+  "vatta-sutta": {
+    title: "ဝဋ္ဋသုတ် (ပရိတ်ကြီး — သစ္စာအဓိဋ္ဌာန်)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English",
+    source: "ခုဒ္ဒကနိကာယ် — စရိယာပိဋကတ် (ပရိတ်ကြီး ၁၁ သုတ်)",
+    summaryMy:
+      "ဘုရားလောင်း ငုံးငယ်ဘဝက တောမီးဘေးမှ လွတ်မြောက်စေရန် သီလနှင့် သစ္စာတရားကို တိုင်တည်ခဲ့သော သစ္စာအဓိဋ္ဌာန် ပရိတ်သုတ်ဖြစ်သည်။",
+    totalCount: 2,
+    items: [
+      {
+        number: "၁",
+        original: "အတ္ထိ လောကေ သီလဂုဏော၊ သစ္စံ သောစေယျ နုဒ္ဒယာ။ တေန သစ္စေန ကာဟာမိ၊ သစ္စကိရိယ မုတ္တမံ။",
+        text: "လောက၌ သီလဂုဏ်၊ သစ္စာတရား၊ စင်ကြယ်မှုနှင့် သနားကြင်နာမှု ကရုဏာတရားတို့ အမှန်တကယ် ရှိကုန်၏။ ထိုမှန်သော သစ္စာစကားဖြင့် မြတ်သော သစ္စာအဓိဋ္ဌာန်ကို ပြုပါ၏။",
+        secondaryText: "In this world there exist virtue, truth, purity, and compassion. By this truth, I make a solemn vow of peace.",
+      },
+      {
+        number: "၂",
+        original: "သန္တိ ပက္ခာ အပတနာ၊ သန္တိ ပါဒါ အဝဉ္စနာ။ မာတာ ပိတာ စ နိက္ခန္တာ၊ ဇာတဝေဒ ပဋိက္ကမ။",
+        text: "အတောင်များရှိသော်လည်း မပျံနိုင်သေး၊ ခြေများရှိသော်လည်း မသွားနိုင်သေး၊ မိဘများလည်း ထွက်သွားကြပြီ။ အို မီးဘေးအန္တရာယ်အပေါင်းတို့ ငြိမ်းအေးဖယ်ခွာသွားကြပါစေ။",
+        secondaryText: "With wings yet unable to fly and feet yet unable to walk—by the power of truth and compassion, may danger recede.",
+      },
+    ],
+  },
+
+  "dhajagga-sutta": {
+    title: "ဓဇဂ္ဂသုတ် (ပရိတ်ကြီး — ကြောက်ရွံ့မှု ကင်းစေရေး)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English",
+    source: "သံယုတ္တနိကာယ် — SN 11.3 (ပရိတ်ကြီး ၁၁ သုတ်)",
+    summaryMy:
+      "ကြောက်ရွံ့ထိတ်လန့်မှု ဖြစ်ပေါ်လာသည့်အခါ ဘုရား၊ တရား၊ သံဃာ ရတနာသုံးပါး၏ ဂုဏ်တော်များကို အောက်မေ့သတိရခြင်းဖြင့် စိတ်တည်ငြိမ်ရဲရင့်မှု ရရှိစေရန် ဟောကြားထားသည်။",
+    totalCount: 3,
+    items: [
+      {
+        number: "၁",
+        original: "ဣတိပိ သော ဘဂဝါ အရဟံ သမ္မာသမ္ဗုဒ္ဓေါ ဝိဇ္ဇာစရဏသမ္ပန္နော သုဂတော လောကဝိဒူ အနုတ္တရော ပုရိသဒမ္မသာရထိ သတ္ထာ ဒေဝမနုဿာနံ ဗုဒ္ဓေါ ဘဂဝါတိ။",
+        text: "ဘုရားဂုဏ်တော် ၉ ပါး — မြတ်စွာဘုရားသည် ကိလေသာကင်းစင်၍ အလုံးစုံသော တရားကို ကိုယ်တိုင်သိမြင်တော်မူသော နတ်လူတို့၏ ဆရာဖြစ်တော်မူ၏။",
+        secondaryText: "Recollection of the Buddha: worthy, fully awakened, endowed with wisdom and conduct, teacher of all.",
+      },
+      {
+        number: "၂",
+        original: "သွာက္ခာတော ဘဂဝတာ ဓမ္မော သန္ဒိဋ္ဌိကော အကာလိကော ဧဟိပဿိကော ဩပနေယျိကော ပစ္စတ္တံ ဝေဒိတဗ္ဗော ဝိညူဟီတိ။",
+        text: "တရားဂုဏ်တော် ၆ ပါး — မြတ်စွာဘုရား ဟောကြားတော်မူသော တရားတော်သည် ကိုယ်တိုင်လက်တွေ့ သိမြင်နိုင်၍ အချိန်မရွေး အကျိုးပေးသော တရားဖြစ်၏။",
+        secondaryText: "Recollection of the Dhamma: well-expounded, directly visible, timeless, inviting inspection, experienced by the wise.",
+      },
+      {
+        number: "၃",
+        original: "သုပ္ပဋိပန္နော ဘဂဝတော သာဝကသံဃော ဥဇုပ္ပဋိပန္နော... ဉာယပ္ပဋိပန္နော... သာမီစိပ္ပဋိပန္နော...",
+        text: "သံဃာ့ဂုဏ်တော် ၉ ပါး — မြတ်စွာဘုရား၏ တပည့်သား သံဃာတော်သည် ကောင်းစွာ၊ ဖြောင့်မတ်စွာ၊ မှန်ကန်စွာ ကျင့်ကြံတော်မူကြကုန်၏။",
+        secondaryText: "Recollection of the Sangha: practicing well, uprightly, wisely, and harmoniously.",
+      },
+    ],
+  },
+
+  "bojjhanga-sutta": {
+    title: "ဗောဇ္ဈင်္ဂသုတ် (ပရိတ်ကြီး — ကျန်းမာငြိမ်းချမ်းရေး)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English (7 Factors of Awakening)",
+    source: "သံယုတ္တနိကာယ် — ပရိတ်ကြီး ၁၁ သုတ်",
+    summaryMy:
+      "သတိ၊ ဓမ္မဝိစယ၊ ဝီရိယ၊ ပီတိ၊ ပဿဒ္ဓိ၊ သမာဓိ၊ ဥပေက္ခာ ဟူသော ဗောဇ္ဈင် ၇ ပါးကို ပွားများအောက်မေ့ခြင်းဖြင့် ကိုယ်စိတ်ကျန်းမာ ချမ်းသာစေရန် ရွတ်ဖတ်သော သုတ္တန်ဖြစ်သည်။",
+    totalCount: 2,
+    items: [
+      {
+        number: "၁",
+        original: "သတိ သမ္ဗောဇ္ဈင်္ဂေါ၊ ဓမ္မဝိစယ သမ္ဗောဇ္ဈင်္ဂေါ၊ ဝီရိယ သမ္ဗောဇ္ဈင်္ဂေါ၊ ပီတိ သမ္ဗောဇ္ဈင်္ဂေါ၊ ပဿဒ္ဓိ သမ္ဗောဇ္ဈင်္ဂေါ၊ သမာဓိ သမ္ဗောဇ္ဈင်္ဂေါ၊ ဥပေက္ခာ သမ္ဗောဇ္ဈင်္ဂေါ။",
+        text: "ဗောဇ္ဈင် ၇ ပါး — သတိရှိခြင်း၊ တရားသဘောကို စူးစမ်းဆင်ခြင်ခြင်း၊ လုံ့လဝီရိယ၊ ဝမ်းမြောက်ပီတိ၊ ကိုယ်စိတ်ငြိမ်းအေးခြင်း၊ စိတ်တည်ကြည်ခြင်းနှင့် လျစ်လျူရှု တည်ငြိမ်ခြင်း (ဥပေက္ခာ) တို့ဖြစ်သည်။",
+        secondaryText: "The Seven Factors of Awakening: mindfulness, investigation, energy, joy, tranquility, concentration, and equanimity.",
+      },
+      {
+        number: "၂",
+        original: "ဧတေန သစ္စဝဇ္ဇေန၊ သောတ္ထိ တေ ဟောတု သဗ္ဗဒါ။",
+        text: "ဤမှန်ကန်သော သစ္စာစကားကြောင့် သင်တို့အားလုံး အခါခပ်သိမ်း ကိုယ်စိတ်နှစ်ဖြာ ကျန်းမာချမ်းသာကြပါစေ။",
+        secondaryText: "By the power of this truth, may health, safety, and well-being be with you always.",
+      },
+    ],
+  },
+
+  "pubbanha-sutta": {
+    title: "ပုဗ္ဗဏှသုတ် (ပရိတ်ကြီး — မင်္ဂလာအချိန်ကောင်း)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English",
+    source: "အင်္ဂုတ္တရနိကာယ် — AN 3.155 (ပရိတ်ကြီး ၁၁ သုတ်)",
+    summaryMy:
+      "ကောင်းသော ကာယကံ၊ ဝစီကံ၊ မနောကံတို့ကို ပြုကျင့်နေသော နံနက်၊ နေ့လယ်၊ ညနေ အချိန်တိုင်းသည်သာ အကောင်းဆုံး မင်္ဂလာအချိန်၊ အကောင်းဆုံး နက္ခတ်ဖြစ်ကြောင်း ဟောကြားထားသည်။",
+    totalCount: 2,
+    items: [
+      {
+        number: "၁",
+        original: "သုနက္ခတ္တံ သုမင်္ဂလံ၊ သုပ္ပဘာတံ သုဟုဋ္ဌိတံ။ သုခဏော သုမုဟုတ္တော စ၊ သုယိဋ္ဌံ ဗြဟ္မစာရိသု။",
+        text: "ကောင်းမှုကုသိုလ် ပြုကျင့်နေသော အချိန်သည်သာ နက္ခတ်ကောင်း၊ မင်္ဂလာကောင်း၊ နံနက်ခင်းကောင်း၊ အချိန်အခါကောင်း ဖြစ်ပေ၏။",
+        secondaryText: "A good star, a good blessing, a good dawn, and a good moment belong to those who practice wholesome deeds.",
+      },
+      {
+        number: "၂",
+        original: "ပဒက္ခိဏံ ကာယကမ္မံ၊ ဝါစာကမ္မံ ပဒက္ခိဏံ။ ပဒက္ခိဏံ မနောကမ္မံ၊ ပဏီဓိ တေ ပဒက္ခိဏေ။",
+        text: "ကောင်းမြတ်သော ကိုယ်အမူအရာ၊ နှုတ်အမူအရာ၊ စိတ်အမူအရာနှင့် ကောင်းသော ဆန္ဒတို့ကို ပြုကျင့်သူတို့သည် ချမ်းသာတိုးတက်ခြင်းကိုသာ ရရှိကြပေ၏။",
+        secondaryText: "Righteous actions of body, speech, mind, and noble aspiration bring lasting harmony and well-being.",
       },
     ],
   },
