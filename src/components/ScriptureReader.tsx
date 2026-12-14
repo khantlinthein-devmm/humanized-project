@@ -277,6 +277,11 @@ export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: Fai
                 {data.title}
               </h2>
               <p className="mt-1 text-xs text-[var(--text-muted)]">{data.subtitle}</p>
+              {data.summaryMy && (
+                <p className="mt-3 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-3 text-xs leading-relaxed text-[var(--navy)] sm:text-sm">
+                  {data.summaryMy}
+                </p>
+              )}
             </div>
 
             <div className="mt-6 space-y-4">

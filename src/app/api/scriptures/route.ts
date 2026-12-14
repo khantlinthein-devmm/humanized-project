@@ -1,4 +1,9 @@
 import { NextResponse } from "next/server";
+import {
+  BIBLE_BOOKS,
+  BUDDHIST_SUTTAS,
+  GITA_CHAPTER_SUMMARIES_MY,
+} from "@/data/scriptureCatalog";
 
 export interface ScriptureVerseItem {
   number: string;
@@ -11,6 +16,7 @@ export interface ScriptureResponse {
   title: string;
   subtitle: string;
   source: string;
+  summaryMy?: string;
   items: ScriptureVerseItem[];
   totalCount?: number;
 }
@@ -57,26 +63,67 @@ export async function GET(request: Request) {
     if (faith === "christianity") {
       const book = searchParams.get("book") || "John";
       const chapter = Number(searchParams.get("chapter") || "1");
+      const bookIndex = BIBLE_BOOKS.findIndex((b) => b.name === book);
+      const bookNum = bookIndex >= 0 ? bookIndex + 1 : 43;
+      const bookMeta = BIBLE_BOOKS[bookIndex >= 0 ? bookIndex : 42];
       const encoded = encodeURIComponent(`${book} ${chapter}`);
-      const res = await fetch(`https://bible-api.com/${encoded}?translation=web`, {
-        next: { revalidate: 86400 },
+
+      const [enRes, myRes] = await Promise.all([
+        fetch(`https://bible-api.com/${encoded}?translation=web`, {
+          next: { revalidate: 86400 },
+        }),
+        fetch(`https://api.getbible.net/v2/judson/${bookNum}/${chapter}.json`, {
+          next: { revalidate: 86400 },
+        }).catch(() => null),
+      ]);
+
+      if (!enRes.ok && (!myRes || !myRes.ok)) {
+        throw new Error("Failed to fetch Bible chapter");
+      }
+
+      const enJson = enRes.ok
+        ? ((await enRes.json()) as {
+            reference: string;
+            translation_name: string;
+            verses: { verse: number; text: string }[];
+          })
+        : null;
+
+      const myJson =
+        myRes && myRes.ok
+          ? ((await myRes.json()) as {
+              book_name: string;
+              chapter: number;
+              verses: { verse: number; text: string }[];
+            })
+          : null;
+
+      const myVerseMap = new Map<number, string>();
+      if (myJson?.verses) {
+        for (const v of myJson.verses) {
+          myVerseMap.set(v.verse, v.text.trim());
+        }
+      }
+
+      const baseVerses = enJson?.verses || myJson?.verses || [];
+      const items: ScriptureVerseItem[] = baseVerses.map((v) => {
+        const myText = myVerseMap.get(v.verse);
+        const enText = enJson ? v.text.trim() : undefined;
+        return {
+          number: String(v.verse),
+          text: myText || enText || "",
+          secondaryText: myText && enText ? enText : undefined,
+        };
       });
-      if (!res.ok) throw new Error("Failed to fetch Bible chapter");
-      const json = (await res.json()) as {
-        reference: string;
-        translation_name: string;
-        verses: { verse: number; text: string }[];
-      };
 
       const payload: ScriptureResponse = {
-        title: json.reference,
-        subtitle: json.translation_name,
-        source: "bible-api.com (World English Bible — Public Domain)",
-        items: json.verses.map((v) => ({
-          number: String(v.verse),
-          text: v.text.trim(),
-        })),
-        totalCount: json.verses.length,
+        title: `${bookMeta.my} (${enJson?.reference || `${book} ${chapter}`})`,
+        subtitle: myJson
+          ? "Burmese (Judson 1835) • World English Bible"
+          : enJson?.translation_name || "World English Bible",
+        source: "getbible.net (Judson) & bible-api.com (WEB)",
+        items,
+        totalCount: items.length,
       };
       return NextResponse.json(payload);
     }
@@ -102,10 +149,13 @@ export async function GET(request: Request) {
           text: json.translation_text?.[k] || json.root_text?.[k] || "",
         }));
 
+      const suttaMeta = BUDDHIST_SUTTAS.find((item) => item.id === sutta);
+
       const payload: ScriptureResponse = {
-        title: sutta.toUpperCase(),
+        title: suttaMeta ? suttaMeta.title.my : sutta.toUpperCase(),
         subtitle: "Pali Root & English Translation (Bhikkhu Sujato)",
         source: "SuttaCentral Open API",
+        summaryMy: suttaMeta?.summaryMy,
         items,
         totalCount: items.length,
       };
@@ -156,6 +206,7 @@ export async function GET(request: Request) {
         title: `Bhagavad Gita — Chapter ${chapJson.chapter_number}: ${chapJson.meaning.en}`,
         subtitle: `${chapJson.name} • Verses ${start}–${end} of ${chapJson.verses_count}`,
         source: "Vedic Scriptures Open API",
+        summaryMy: GITA_CHAPTER_SUMMARIES_MY[chapJson.chapter_number],
         items,
         totalCount: chapJson.verses_count,
       };
