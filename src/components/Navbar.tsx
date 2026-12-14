@@ -17,22 +17,22 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { href: "/", label: t.nav.home },
-    { href: "/teachings", label: t.nav.teachings },
-    { href: "/faiths", label: t.nav.faiths },
+    { href: "/", label: locale === "my" ? "ပင်မ" : "Home" },
+    { href: "/teachings", label: locale === "my" ? "အဆုံးအမများ" : "Teachings" },
+    { href: "/faiths", label: locale === "my" ? "ဘာသာတရားများ" : "Faiths" },
     { href: "/scriptures", label: locale === "my" ? "ကျမ်းစာများ" : "Scriptures" },
     { href: "/forum", label: locale === "my" ? "ဆွေးနွေးခန်း" : "Forum" },
-    { href: "/about", label: t.nav.about },
-    { href: "/join", label: t.nav.join },
+    { href: "/about", label: locale === "my" ? "ကျွန်ုပ်တို့အကြောင်း" : "About" },
+    { href: "/join", label: locale === "my" ? "ပါဝင်ရန်" : "Join" },
   ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-warm)] bg-[var(--bg-cream)]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
-        {/* Brand */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2.5 sm:px-6 sm:py-3">
+        {/* Brand (never shrinks or wraps) */}
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2.5 group sm:gap-3"
+          className="flex shrink-0 items-center gap-2.5 group"
           onClick={() => setMobileOpen(false)}
         >
           <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[var(--border-warm)] bg-white shadow-sm sm:h-10 sm:w-10">
@@ -44,18 +44,13 @@ export function Navbar() {
               priority
             />
           </div>
-          <div className="flex min-w-0 flex-col">
-            <span className="truncate text-base font-semibold tracking-tight text-[var(--navy)] group-hover:text-[var(--sage)] transition-colors sm:text-lg">
-              {t.brand.name}
-            </span>
-            <span className="hidden text-[11px] text-[var(--text-muted)] sm:block">
-              {t.brand.tagline}
-            </span>
-          </div>
+          <span className="whitespace-nowrap text-base font-bold tracking-tight text-[var(--navy)] group-hover:text-[var(--sage)] transition-colors sm:text-lg">
+            {t.brand.name}
+          </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main Navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main Navigation">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
