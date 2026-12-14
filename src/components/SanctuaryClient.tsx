@@ -21,6 +21,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import { getSupabaseBrowser } from "@/lib/supabaseBrowser";
 import { SanctuaryMissions } from "@/components/SanctuaryMissions";
+import { FAITH_PATH_CONFIGS, FaithPath } from "@/data/faithMissions";
 
 interface PracticeLog {
   id?: string;
@@ -62,6 +63,7 @@ export function SanctuaryClient() {
   const [activeTab, setActiveTab] = useState<"tracker" | "calendar" | "notes">(
     "tracker"
   );
+  const [faithPath, setFaithPath] = useState<FaithPath>("buddhism");
   const [dataLoading, setDataLoading] = useState(false);
 
   // Practice Tracker State
@@ -100,7 +102,12 @@ export function SanctuaryClient() {
 
     setDataLoading(true);
     try {
-      const [logsRes, eventsRes, notesRes] = await Promise.all([
+      const [profileRes, logsRes, eventsRes, notesRes] = await Promise.all([
+        supabase
+          .from("user_profiles")
+          .select("faith_path")
+          .eq("user_id", user.id)
+          .maybeSingle(),
         supabase
           .from("user_practice_logs")
           .select("*")
@@ -116,6 +123,9 @@ export function SanctuaryClient() {
           .order("created_at", { ascending: false }),
       ]);
 
+      if (profileRes.data?.faith_path) {
+        setFaithPath(profileRes.data.faith_path as FaithPath);
+      }
       const logs = (logsRes.data || []) as PracticeLog[];
       setRecentLogs(logs);
       const foundToday = logs.find((l) => l.log_date === todayStr);
@@ -132,6 +142,21 @@ export function SanctuaryClient() {
   useEffect(() => {
     loadUserData();
   }, [loadUserData]);
+
+  const handleSelectFaithPath = async (nextPath: FaithPath) => {
+    setFaithPath(nextPath);
+    if (!user) return;
+    const supabase = getSupabaseBrowser();
+    if (!supabase) return;
+    await supabase.from("user_profiles").upsert(
+      {
+        user_id: user.id,
+        faith_path: nextPath,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id" }
+    );
+  };
 
   const savePracticeUpdate = async (next: PracticeLog) => {
     setTodayLog(next);
@@ -380,35 +405,74 @@ export function SanctuaryClient() {
   // Logged-In User Sanctuary
   const displayName =
     user.user_metadata?.full_name || user.email?.split("@")[0] || "Friend";
+  const pathConfig = FAITH_PATH_CONFIGS[faithPath];
+  const faithOptions: FaithPath[] = [
+    "buddhism",
+    "christianity",
+    "islam",
+    "hinduism",
+    "interfaith",
+  ];
 
   const selectedDateEvents = events.filter((e) => e.event_date === selectedDate);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      {/* Header Bar */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--earth)]">
-            {locale === "my" ? "မင်္ဂလာပါ • Personal Sanctuary" : "Welcome back • Personal Sanctuary"}
-          </p>
-          <h1 className="mt-1 text-2xl font-bold text-[var(--navy)]">
-            {displayName}
-          </h1>
-          <p className="text-xs text-[var(--text-muted)]">{user.email}</p>
+      {/* Header Bar + Faith Path Selector */}
+      <div className="rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-xs space-y-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--earth)]">
+              {locale === "my" ? "မင်္ဂလာပါ • Personal Sanctuary" : "Welcome back • Personal Sanctuary"}
+            </p>
+            <h1 className="mt-1 text-2xl font-bold text-[var(--navy)]">
+              {displayName}
+            </h1>
+            <p className="text-xs text-[var(--text-muted)]">{user.email}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={signOut}
+            className="inline-flex items-center gap-1.5 self-start rounded-full border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-2 text-xs font-semibold text-[var(--navy)] transition hover:border-red-300 hover:bg-red-50 hover:text-red-700 sm:self-center cursor-pointer"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>{locale === "my" ? "ထွက်မည်" : "Sign Out"}</span>
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={signOut}
-          className="inline-flex items-center gap-1.5 self-start rounded-full border border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-2 text-xs font-semibold text-[var(--navy)] transition hover:border-red-300 hover:bg-red-50 hover:text-red-700 sm:self-center cursor-pointer"
-        >
-          <LogOut className="h-3.5 w-3.5" />
-          <span>{locale === "my" ? "ထွက်မည်" : "Sign Out"}</span>
-        </button>
+        {/* Faith Path Switcher */}
+        <div className="border-t border-[var(--border-warm)] pt-4">
+          <p className="mb-2 text-xs font-semibold text-[var(--navy)]">
+            {locale === "my"
+              ? "သင်၏ ယုံကြည်မှု လမ်းစဉ် ရွေးချယ်ရန် (Mission များ အလိုအလျောက် ပြောင်းလဲပါမည်)"
+              : "Choose Your Spiritual Path (Tailors Your Missions & Practice Labels)"}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {faithOptions.map((fp) => {
+              const active = faithPath === fp;
+              return (
+                <button
+                  key={fp}
+                  type="button"
+                  onClick={() => handleSelectFaithPath(fp)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    active
+                      ? "bg-[var(--navy)] text-white shadow-xs"
+                      : "border border-[var(--border-warm)] bg-[var(--bg-cream)] text-[var(--navy)] hover:bg-[var(--sage-soft)]"
+                  }`}
+                >
+                  {FAITH_PATH_CONFIGS[fp].label[locale]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* Duolingo-style Streaks, XP Level & Missions */}
       <SanctuaryMissions
+        faithPath={faithPath}
         todayLog={todayLog}
         recentLogs={recentLogs}
         notesCount={notes.length}
@@ -498,9 +562,7 @@ export function SanctuaryClient() {
                 <div className="mt-6 rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-[var(--navy)]">
-                      {locale === "my"
-                        ? "တရားထိုင် / တိတ်ဆိတ်စွာ ဆင်ခြင်ချိန်"
-                        : "Meditation / Quiet Contemplation"}
+                      {pathConfig.meditationLabel[locale]}
                     </span>
                     <span className="text-sm font-bold text-[var(--sage-dark)]">
                       {todayLog.meditation_mins} / {todayLog.goal_mins}{" "}
@@ -556,24 +618,15 @@ export function SanctuaryClient() {
                   {[
                     {
                       key: "chanting_done" as const,
-                      label:
-                        locale === "my"
-                          ? "ပုတီးစိပ် / ဘုရားရှိခိုး / နေ့စဉ်ဆုတောင်း ပြီးမြောက်ပြီ"
-                          : "Daily Prayer, Chanting, or Beads Completed",
+                      label: pathConfig.chantingLabel[locale],
                     },
                     {
                       key: "reading_done" as const,
-                      label:
-                        locale === "my"
-                          ? "ကျမ်းစာ သို့မဟုတ် တူညီသော အဆုံးအမ ဖတ်ရှုပြီးပြီ"
-                          : "Read Scripture or Daily Wisdom Teaching",
+                      label: pathConfig.readingLabel[locale],
                     },
                     {
                       key: "kindness_done" as const,
-                      label:
-                        locale === "my"
-                          ? "ယနေ့ ကောင်းမှုတစ်ခု / ကြင်နာစာနာမှုတစ်ခု ပြုလုပ်ပြီးပြီ"
-                          : "Practiced One Act of Kindness or Generosity Today",
+                      label: pathConfig.kindnessLabel[locale],
                     },
                   ].map((item) => {
                     const checked = todayLog[item.key];

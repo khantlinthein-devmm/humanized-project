@@ -3,6 +3,7 @@
 import React, { useMemo } from "react";
 import { Award, CheckCircle2, Flame, Sparkles, Trophy } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { FAITH_PATH_CONFIGS, FaithPath } from "@/data/faithMissions";
 
 interface PracticeLogLite {
   log_date: string;
@@ -31,17 +32,20 @@ function isLogActive(log?: PracticeLogLite): boolean {
 }
 
 export function SanctuaryMissions({
+  faithPath,
   todayLog,
   recentLogs,
   notesCount,
   eventsCount,
 }: {
+  faithPath: FaithPath;
   todayLog: PracticeLogLite;
   recentLogs: PracticeLogLite[];
   notesCount: number;
   eventsCount: number;
 }) {
   const { locale } = useLanguage();
+  const pathConfig = FAITH_PATH_CONFIGS[faithPath];
 
   const stats = useMemo(() => {
     const activeDates = new Set<string>();
@@ -90,11 +94,11 @@ export function SanctuaryMissions({
 
     // Level calculation
     const levels = [
-      { level: 1, min: 0, next: 100, title: { my: "ငြိမ်းချမ်းမှု ရှာဖွေသူ", en: "Seeker of Peace" } },
-      { level: 2, min: 100, next: 250, title: { my: "သတိတရား လျှောက်လှမ်းသူ", en: "Mindful Walker" } },
-      { level: 3, min: 250, next: 500, title: { my: "နားလည်မှု တံတားဆောက်သူ", en: "Bridge Builder" } },
-      { level: 4, min: 500, next: 1000, title: { my: "မေတ္တာနှလုံးသားရှင်", en: "Compassionate Heart" } },
-      { level: 5, min: 1000, next: 2000, title: { my: "Agape ငြိမ်းချမ်းရေး ဖန်တီးသူ", en: "Agape Peacemaker" } },
+      { level: 1, min: 0, next: 100, title: pathConfig.levels[0] },
+      { level: 2, min: 100, next: 250, title: pathConfig.levels[1] },
+      { level: 3, min: 250, next: 500, title: pathConfig.levels[2] },
+      { level: 4, min: 500, next: 1000, title: pathConfig.levels[3] },
+      { level: 5, min: 1000, next: 2000, title: pathConfig.levels[4] },
     ];
     let currentLevel = levels[0];
     for (const lv of levels) {
@@ -106,15 +110,12 @@ export function SanctuaryMissions({
     );
 
     return { currentStreak, last7Days, xp, currentLevel, levelPct };
-  }, [todayLog, recentLogs, notesCount, eventsCount]);
+  }, [todayLog, recentLogs, notesCount, eventsCount, pathConfig]);
 
   const missions = [
     {
       id: "m-meditation",
-      title:
-        locale === "my"
-          ? `တရားထိုင် ${todayLog.goal_mins} မိနစ် ပြည့်အောင် လေ့ကျင့်ပါ`
-          : `Complete ${todayLog.goal_mins} min of Meditation`,
+      title: pathConfig.missions.meditation[locale](todayLog.goal_mins),
       progress: Math.min(todayLog.meditation_mins, todayLog.goal_mins),
       target: todayLog.goal_mins,
       unit: locale === "my" ? "မိနစ်" : "min",
@@ -123,10 +124,7 @@ export function SanctuaryMissions({
     },
     {
       id: "m-chanting",
-      title:
-        locale === "my"
-          ? "နေ့စဉ် ဘုရားရှိခိုး / ပုတီးစိပ် / ဆုတောင်း ပြုလုပ်ပါ"
-          : "Complete Daily Prayer, Chanting, or Beads",
+      title: pathConfig.missions.chanting[locale],
       progress: todayLog.chanting_done ? 1 : 0,
       target: 1,
       unit: "",
@@ -135,10 +133,7 @@ export function SanctuaryMissions({
     },
     {
       id: "m-wisdom-kindness",
-      title:
-        locale === "my"
-          ? "ကျမ်းစာဖတ်၍ ကောင်းမှုတစ်ခု ပြုလုပ်ပါ"
-          : "Read Scripture & Do 1 Act of Kindness",
+      title: pathConfig.missions.wisdomKindness[locale],
       progress: (todayLog.reading_done ? 1 : 0) + (todayLog.kindness_done ? 1 : 0),
       target: 2,
       unit: "",
@@ -147,10 +142,7 @@ export function SanctuaryMissions({
     },
     {
       id: "m-notes",
-      title:
-        locale === "my"
-          ? "ကိုယ်ပိုင် ဆင်ခြင်ချက် မှတ်စု အနည်းဆုံး ၁ ခု ရေးပါ"
-          : "Write at least 1 Private Reflection Note",
+      title: pathConfig.missions.note[locale],
       progress: Math.min(notesCount, 1),
       target: 1,
       unit: "",
@@ -159,10 +151,7 @@ export function SanctuaryMissions({
     },
     {
       id: "m-streak3",
-      title:
-        locale === "my"
-          ? "၃ ရက်ဆက်တိုက် ကျင့်စဉ် Streak ရယူပါ"
-          : "Reach a 3-Day Practice Streak",
+      title: pathConfig.missions.streak[locale],
       progress: Math.min(stats.currentStreak, 3),
       target: 3,
       unit: locale === "my" ? "ရက်" : "days",
