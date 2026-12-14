@@ -20,6 +20,7 @@ import {
   ForumPost,
   ForumReply,
 } from "@/data/forumSeed";
+import { SkeletonCards } from "@/components/SkeletonCards";
 
 const STORAGE_KEY = "agape-forum-prototype-posts";
 const CATEGORIES: (ForumCategory | "all")[] = [
@@ -411,10 +412,7 @@ export function ForumClient() {
 
       {/* Posts List */}
       {loading ? (
-        <div className="flex flex-col items-center justify-center py-16 text-sm text-[var(--text-muted)]">
-          <Loader2 className="h-6 w-6 animate-spin text-[var(--sage)]" />
-          <p className="mt-2">{locale === "my" ? "ဆွေးနွေးချက်များ ဖွင့်နေပါသည်..." : "Loading discussions..."}</p>
-        </div>
+        <SkeletonCards count={3} />
       ) : visiblePosts.length === 0 ? (
         <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-10 text-center text-sm text-[var(--text-muted)]">
           {locale === "my" ? "ဆွေးနွေးချက် မတွေ့ရှိသေးပါ။" : "No discussions found."}

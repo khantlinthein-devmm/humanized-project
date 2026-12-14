@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { Flame, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FaithId } from "@/data/teachings";
@@ -46,6 +47,17 @@ export function FaithInteractiveTools({ faithId }: { faithId: FaithId }) {
               ? "နေ့စဉ် ကျေးဇူးတော်နှင့် ငြိမ်းချမ်းရေး ဆုတောင်း (Interactive)"
               : "Daily Gratitude & Peace Prayer Reflection"}
           </h3>
+        </div>
+        <div className="relative mb-5 h-48 w-full overflow-hidden rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-sand)] sm:h-56">
+          <Image
+            src="/images/christian-chapel.jpg"
+            alt={locale === "my" ? "ငြိမ်းချမ်းသော ခရစ်ယာန် ဘုရားကျောင်း" : "Serene Christian Chapel"}
+            fill
+            className="object-cover"
+          />
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[var(--navy)] backdrop-blur-xs">
+            {locale === "my" ? "တိတ်ဆိတ်ငြိမ်းချမ်းသော ဆုတောင်းရာနေရာ" : "Quiet Sanctuary of Grace"}
+          </span>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-5">
@@ -121,6 +133,17 @@ export function FaithInteractiveTools({ faithId }: { faithId: FaithId }) {
               ? "ဒစ်ဂျစ်တယ် တစ်စ်ဘီ (Digital Tasbih 33 / 99) နှင့် ငြိမ်းချမ်းမှု နှုတ်ဆက်ခြင်း"
               : "Digital Tasbih (33 / 99 Counter) & Daily Salam"}
           </h3>
+        </div>
+        <div className="relative mb-5 h-48 w-full overflow-hidden rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-sand)] sm:h-56">
+          <Image
+            src="/images/islamic-mosque.jpg"
+            alt={locale === "my" ? "ငြိမ်းချမ်းသော ဗလီဝတ်ကျောင်းတော်" : "Serene Mosque Courtyard"}
+            fill
+            className="object-cover"
+          />
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[var(--navy)] backdrop-blur-xs">
+            {locale === "my" ? "ငြိမ်းချမ်းမှု (Salam) နှင့် ဆုတောင်းရာနေရာ" : "Courtyard of Peace (Salam)"}
+          </span>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="flex flex-col items-center justify-between rounded-2xl border border-[var(--border-warm)] bg-white p-5 text-center">
@@ -218,6 +241,17 @@ export function FaithInteractiveTools({ faithId }: { faithId: FaithId }) {
               ? "ရှန်တိ အသက်ရှူ ငြိမ်းချမ်းမှု လေ့ကျင့်ခန်း (Shanti Breath)"
               : "Shanti Breath & Universal Peace Reflection"}
           </h3>
+        </div>
+        <div className="relative mb-5 h-48 w-full overflow-hidden rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-sand)] sm:h-56">
+          <Image
+            src="/images/hindu-temple.jpg"
+            alt={locale === "my" ? "ငြိမ်းချမ်းသော ဟိန္ဒူဘုရားကျောင်း" : "Serene Hindu Temple"}
+            fill
+            className="object-cover"
+          />
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[var(--navy)] backdrop-blur-xs">
+            {locale === "my" ? "ငြိမ်းချမ်းမှု (Shanti) နှင့် ဓမ္မဝတ်ပြုရာနေရာ" : "Sanctuary of Shanti & Dharma"}
+          </span>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="flex flex-col items-center justify-between rounded-2xl border border-[var(--border-warm)] bg-white p-5 text-center">

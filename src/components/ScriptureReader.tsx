@@ -22,6 +22,7 @@ import {
 } from "@/data/scriptureCatalog";
 import type { ScriptureResponse, ScriptureVerseItem } from "@/app/api/scriptures/route";
 import { VerseShareModal } from "@/components/VerseShareModal";
+import { SkeletonCards } from "@/components/SkeletonCards";
 
 const FAITH_TABS: FaithId[] = ["buddhism", "christianity", "islam", "hinduism"];
 
@@ -398,13 +399,8 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
             )}
 
             {loading ? (
-              <div className="flex flex-col items-center justify-center py-20 text-center text-sm text-[var(--text-muted)]">
-                <Loader2 className="h-7 w-7 animate-spin text-[var(--sage)]" />
-                <p className="mt-3">
-                  {locale === "my"
-                    ? "ကျမ်းစာအခန်းကို ဖွင့်နေပါသည်..."
-                    : "Loading scripture chapter..."}
-                </p>
+              <div className="py-4">
+                <SkeletonCards count={5} />
               </div>
             ) : error ? (
               <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700">

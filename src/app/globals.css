@@ -14,6 +14,28 @@
   --text-muted: #5a635e;
 }
 
+html.dark {
+  --bg-cream: #141b21;
+  --bg-sand: #1b242c;
+  --surface: #1e2831;
+  --sage: #6c9470;
+  --sage-dark: #93bc97;
+  --sage-soft: #223228;
+  --navy: #f1ede4;
+  --earth: #d4b589;
+  --border-warm: #2d3a46;
+  --text-main: #ede9e0;
+  --text-muted: #a4b1bc;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/80,
+html.dark .bg-white\/70 {
+  background-color: var(--surface) !important;
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: clip;

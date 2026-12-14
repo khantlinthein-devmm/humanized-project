@@ -4,14 +4,16 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Globe, LogIn, Menu, User, X } from "lucide-react";
+import { Globe, LogIn, Menu, Moon, Sun, User, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 
 export function Navbar() {
   const pathname = usePathname();
   const { locale, toggleLocale, t } = useLanguage();
   const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
@@ -96,6 +98,20 @@ export function Navbar() {
               </>
             )}
           </Link>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-warm)] bg-white text-[var(--navy)] shadow-xs transition hover:border-[var(--sage)] hover:bg-[var(--sage-soft)] cursor-pointer"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to night reading mode"}
+            title={theme === "dark" ? "Day Mode" : "Night Reading Mode"}
+          >
+            {theme === "dark" ? (
+              <Sun className="h-3.5 w-3.5 text-amber-400" />
+            ) : (
+              <Moon className="h-3.5 w-3.5 text-[var(--navy)]" />
+            )}
+          </button>
 
           <button
             type="button"
