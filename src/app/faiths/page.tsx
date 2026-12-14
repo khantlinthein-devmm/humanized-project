@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { BookOpen, CheckCircle2, Info, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, CheckCircle2, Info, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FAITH_PROFILES } from "@/data/faiths";
 import { FaithId } from "@/data/teachings";
@@ -126,13 +127,26 @@ export default function FaithsPage() {
 
           {/* Sacred Scriptures & Key Texts */}
           <div className="mt-8 border-t border-[var(--border-warm)] pt-7">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
-              <BookOpen className="h-4 w-4 text-[var(--sage)]" />
-              <span>
-                {locale === "my"
-                  ? "အဓိက ကျမ်းဂန်များနှင့် ကောက်နုတ်ချက်များ"
-                  : "Sacred Scriptures & Key Texts"}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
+                <BookOpen className="h-4 w-4 text-[var(--sage)]" />
+                <span>
+                  {locale === "my"
+                    ? "အဓိက ကျမ်းဂန်များနှင့် ကောက်နုတ်ချက်များ"
+                    : "Sacred Scriptures & Key Texts"}
+                </span>
+              </div>
+              <Link
+                href={`/scriptures?faith=${activeFaith.id}`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sage)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--sage-dark)]"
+              >
+                <span>
+                  {locale === "my"
+                    ? "ကျမ်းစာအပြည့်အစုံ ဖတ်ရှုရန်"
+                    : "Open Full Scripture Reader"}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {activeFaith.scriptures.map((scripture) => (
