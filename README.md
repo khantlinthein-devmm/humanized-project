@@ -1,6 +1,6 @@
 # humanized-project
 
-**Humanized** is a bilingual (Myanmar & English) global interfaith web platform built with Next.js, TypeScript, and Tailwind CSS. It highlights shared human virtues—compassion, peace, integrity, and forgiveness—across world faiths to foster mutual understanding and respectful coexistence.
+**Agape** is a bilingual (Myanmar & English) global interfaith web platform built with Next.js, TypeScript, and Tailwind CSS. It highlights shared human virtues—compassion, peace, integrity, and forgiveness—across world faiths to foster mutual understanding and respectful coexistence.
 
 ## Pages
 - **Home (`/`)** — Core message, mission summary, daily wisdom quote, and quick links

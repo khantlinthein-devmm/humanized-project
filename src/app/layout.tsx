@@ -7,13 +7,13 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://humanized-project.vercel.app"),
   title: {
-    default: "Humanized — Shared Humanity Across Every Faith",
-    template: "%s | Humanized",
+    default: "Agape — Shared Humanity Across Every Faith",
+    template: "%s | Agape",
   },
   description:
     "A global interfaith community highlighting compassion, peace, and shared human virtues across all faiths in Myanmar and English.",
   keywords: [
-    "Humanized",
+    "Agape",
     "Interfaith",
     "Compassion",
     "Peace",
@@ -23,25 +23,25 @@ export const metadata: Metadata = {
     "Mutual Respect",
   ],
   openGraph: {
-    title: "Humanized — Shared Humanity Across Every Faith",
+    title: "Agape — Shared Humanity Across Every Faith",
     description:
       "We do not need identical beliefs to live together in harmony. Mutual respect across diverse faiths is the true foundation of lasting peace.",
     type: "website",
     locale: "my_MM",
     alternateLocale: ["en_US"],
-    siteName: "Humanized",
+    siteName: "Agape",
     images: [
       {
         url: "/logo.png",
         width: 256,
         height: 256,
-        alt: "Humanized Logo",
+        alt: "Agape Logo",
       },
     ],
   },
   twitter: {
     card: "summary",
-    title: "Humanized — Shared Humanity Across Every Faith",
+    title: "Agape — Shared Humanity Across Every Faith",
     description:
       "Highlighting shared compassion, peace, and ethical wisdom across all faiths in Myanmar and English.",
     images: ["/logo.png"],

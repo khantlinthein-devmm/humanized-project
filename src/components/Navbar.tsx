@@ -32,7 +32,7 @@ export function Navbar() {
           <div className="relative h-10 w-10 overflow-hidden rounded-full border border-[var(--border-warm)] bg-white shadow-sm">
             <Image
               src="/logo.png"
-              alt="Humanized Logo"
+              alt="Agape Logo"
               fill
               className="object-cover"
               priority

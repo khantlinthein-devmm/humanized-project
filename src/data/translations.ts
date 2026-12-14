@@ -97,7 +97,7 @@ export const TRANSLATIONS: Record<
 > = {
   my: {
     brand: {
-      name: "Humanized",
+      name: "Agape",
       tagline: "မတူညီမှုများကြားမှ တူညီသော လူသားဆန်မှု",
     },
     nav: {
@@ -112,7 +112,7 @@ export const TRANSLATIONS: Record<
       coreMessageLine1: "ယုံကြည်မှုတူညီမှ အတူယှဉ်တွဲနေထိုင်နိုင်သည် မဟုတ်ပါ။",
       coreMessageLine2: "မတူညီသော ယုံကြည်မှုများကို အပြန်အလှန် လေးစားနိုင်ခြင်းကသာ စစ်မှန်သော ငြိမ်းချမ်းမှု၏ အခြေခံဖြစ်သည်။",
       missionSummary:
-        "Humanized သည် ဘာသာတိုင်းတွင် တူညီစွာ ရှိနေသော လူသားချင်း စာနာမှု၊ ငြိမ်းချမ်းမှုနှင့် မှန်ကန်သော အကျင့်သီလများကို မီးမောင်းထိုးပြကာ၊ မတူညီမှုများကို ကွဲပြားခြားနားစေခြင်းမဟုတ်ဘဲ အချင်းချင်း နားလည်မှု တိုးပွားစေရန် ရည်ရွယ်သော အွန်လိုင်း အသိုင်းအဝိုင်း ဖြစ်ပါသည်။",
+        "Agape သည် ဘာသာတိုင်းတွင် တူညီစွာ ရှိနေသော လူသားချင်း စာနာမှု၊ ငြိမ်းချမ်းမှုနှင့် မှန်ကန်သော အကျင့်သီလများကို မီးမောင်းထိုးပြကာ၊ မတူညီမှုများကို ကွဲပြားခြားနားစေခြင်းမဟုတ်ဘဲ အချင်းချင်း နားလည်မှု တိုးပွားစေရန် ရည်ရွယ်သော အွန်လိုင်း အသိုင်းအဝိုင်း ဖြစ်ပါသည်။",
       ctaTeachings: "တူညီသော အဆုံးအမများ ဖတ်ရှုရန်",
       ctaFaiths: "ဘာသာတရားများ လေ့လာရန်",
       dailyQuoteLabel: "နေ့စဉ် အဆုံးအမ ကောက်နုတ်ချက်",
@@ -125,7 +125,7 @@ export const TRANSLATIONS: Record<
         faithsTitle: "ဘာသာတရားနှင့် ကွဲပြားမှုများ",
         faithsDesc: "ဘာသာတစ်ခုချင်းစီ၏ အခြေခံတန်ဖိုးများ၊ ဓလေ့ထုံးတမ်းများနှင့် လက်တွေ့ လှုပ်ရှားမှုများကို လေးစားစွာ ရှင်းလင်းတင်ပြထားပါသည်။",
         aboutTitle: "ကျွန်ုပ်တို့အကြောင်းနှင့် စည်းမျဉ်းများ",
-        aboutDesc: "Humanized ၏ မစ်ရှင်၊ ဘာသာရေးကို ဦးစားပေးရခြင်း အကြောင်းနှင့် အပြန်အလှန် လေးစားမှု စည်းမျဉ်းများကို ဖတ်ရှုပါ။",
+        aboutDesc: "Agape ၏ မစ်ရှင်၊ ဘာသာရေးကို ဦးစားပေးရခြင်း အကြောင်းနှင့် အပြန်အလှန် လေးစားမှု စည်းမျဉ်းများကို ဖတ်ရှုပါ။",
         joinTitle: "ပါဝင်ရန် / ဆက်သွယ်ရန်",
         joinDesc: "အကြံပြုချက်များ ပေးပို့ရန်နှင့် ငြိမ်းချမ်းသော အွန်လိုင်းအသိုင်းအဝိုင်းတွင် ပါဝင်စာရင်းသွင်းရန်။",
       },
@@ -157,15 +157,15 @@ export const TRANSLATIONS: Record<
     },
     aboutPage: {
       title: "ကျွန်ုပ်တို့အကြောင်းနှင့် စည်းမျဉ်းများ",
-      subtitle: "Humanized ၏ ရည်ရွယ်ချက်၊ ဦးစားပေးမှုနှင့် ငြိမ်းချမ်းစွာ ဆွေးနွေးပြောဆိုခြင်းဆိုင်ရာ မူဝါဒများ။",
+      subtitle: "Agape ၏ ရည်ရွယ်ချက်၊ ဦးစားပေးမှုနှင့် ငြိမ်းချမ်းစွာ ဆွေးနွေးပြောဆိုခြင်းဆိုင်ရာ မူဝါဒများ။",
       missionTitle: "မစ်ရှင် Statement",
       missionText:
-        "Humanized သည် ဘာသာတိုင်းတွင် တူညီစွာ ရှိနေသော လူသားချင်း စာနာမှု၊ ငြိမ်းချမ်းမှုနှင့် မှန်ကန်သော အကျင့်သီလများကို မီးမောင်းထိုးပြကာ၊ မတူညီမှုများကို ကွဲပြားခြားနားစေခြင်းမဟုတ်ဘဲ အချင်းချင်း နားလည်မှု တိုးပွားစေရန် ရည်ရွယ်သော ကမ္ဘာလုံးဆိုင်ရာ အွန်လိုင်း အသိုင်းအဝိုင်း ဖြစ်ပါသည်။",
+        "Agape သည် ဘာသာတိုင်းတွင် တူညီစွာ ရှိနေသော လူသားချင်း စာနာမှု၊ ငြိမ်းချမ်းမှုနှင့် မှန်ကန်သော အကျင့်သီလများကို မီးမောင်းထိုးပြကာ၊ မတူညီမှုများကို ကွဲပြားခြားနားစေခြင်းမဟုတ်ဘဲ အချင်းချင်း နားလည်မှု တိုးပွားစေရန် ရည်ရွယ်သော ကမ္ဘာလုံးဆိုင်ရာ အွန်လိုင်း အသိုင်းအဝိုင်း ဖြစ်ပါသည်။",
       whyInterfaithTitle: "ဘာသာရေး (Interfaith) ကို အဘယ်ကြောင့် ဦးစားပေးရသနည်း။",
       whyInterfaithText:
         "ယုံကြည်မှုသည် လူသားများ၏ အနက်ရှိုင်းဆုံးသော တန်ဖိုးထားမှုနှင့် ကိုယ်ကျင့်တရားကို ပုံဖော်ပေးပါသည်။ ဘာသာတစ်ခုချင်းစီ၏ စစ်မှန်သော အနှစ်သာရကို နားလည်လာသောအခါ ကြောက်ရွံ့မှုနှင့် အထင်အမြင်လွဲမှားမှုများ လျော့နည်းသွားပါသည်။ ဘာသာရေးဆိုင်ရာ နားလည်မှု ခိုင်မာပြီးနောက် လူမျိုးရေးနှင့် အခြားကွဲပြားမှုများကို ဆက်လက်ချဲ့ထွင်သွားမည် ဖြစ်ပါသည်။",
       guidelinesTitle: "အပြန်အလှန် လေးစားမှု စည်းမျဉ်းများ (Principles of Dialogue)",
-      guidelinesSubtitle: "Humanized အသိုင်းအဝိုင်းအတွင်း ပါဝင်သူတိုင်း လိုက်နာရမည့် အခြေခံမူများ —",
+      guidelinesSubtitle: "Agape အသိုင်းအဝိုင်းအတွင်း ပါဝင်သူတိုင်း လိုက်နာရမည့် အခြေခံမူများ —",
       guidelines: [
         {
           title: "၁။ ဘက်လိုက်မှုမရှိဘဲ တန်းတူလေးစားခြင်း",
@@ -187,7 +187,7 @@ export const TRANSLATIONS: Record<
     },
     joinPage: {
       title: "ပါဝင်ရန် / ဆက်သွယ်ရန်",
-      subtitle: "Humanized အသိုင်းအဝိုင်းတွင် ပါဝင်ရန် စာရင်းသွင်းနိုင်သလို သင်၏ အကြံပြုချက်များကိုလည်း ပေးပို့နိုင်ပါသည်။",
+      subtitle: "Agape အသိုင်းအဝိုင်းတွင် ပါဝင်ရန် စာရင်းသွင်းနိုင်သလို သင်၏ အကြံပြုချက်များကိုလည်း ပေးပို့နိုင်ပါသည်။",
       formTitle: "ပါဝင်စာရင်းသွင်းရန်နှင့် အကြံပြုချက် ပေးပို့ရန်",
       nameLabel: "အမည်",
       namePlaceholder: "သင်၏ အမည်",
@@ -224,12 +224,12 @@ export const TRANSLATIONS: Record<
       linksTitle: "စာမျက်နှာများ",
       focusTitle: "ဦးတည်ချက်",
       focusItems: ["ဘာသာရေး အပြန်အလှန် နားလည်မှု", "လူသားချင်း စာနာမှုနှင့် ငြိမ်းချမ်းရေး", "မြန်မာ / English နှစ်ဘာသာ"],
-      copyright: "© 2026 Humanized Project. ငြိမ်းချမ်းမှုနှင့် အပြန်အလှန် လေးစားမှုအတွက်။",
+      copyright: "© 2026 Agape Project. ငြိမ်းချမ်းမှုနှင့် အပြန်အလှန် လေးစားမှုအတွက်။",
     },
   },
   en: {
     brand: {
-      name: "Humanized",
+      name: "Agape",
       tagline: "Shared Humanity Across Every Faith",
     },
     nav: {
@@ -244,7 +244,7 @@ export const TRANSLATIONS: Record<
       coreMessageLine1: "We do not need identical beliefs to live together in harmony.",
       coreMessageLine2: "Mutual respect across diverse faiths is the true foundation of lasting peace.",
       missionSummary:
-        "Humanized is a global online community dedicated to highlighting the compassion, peace, and ethical wisdom shared across all faiths—turning our differences into bridges of understanding rather than walls of division.",
+        "Agape is a global online community dedicated to highlighting the compassion, peace, and ethical wisdom shared across all faiths—turning our differences into bridges of understanding rather than walls of division.",
       ctaTeachings: "Explore Common Teachings",
       ctaFaiths: "Discover Faiths & Practices",
       dailyQuoteLabel: "Daily Wisdom Quote",
@@ -285,19 +285,19 @@ export const TRANSLATIONS: Record<
       respectfulNoteLabel: "Note on Diversity",
       comingSoonTitle: "Expanding Our Scope",
       comingSoonDesc:
-        "Humanized begins by focusing on interfaith understanding. In future phases, we will expand to include ethnic, cultural, and broader human diversity.",
+        "Agape begins by focusing on interfaith understanding. In future phases, we will expand to include ethnic, cultural, and broader human diversity.",
     },
     aboutPage: {
       title: "About & Principles",
       subtitle: "Our mission, our focus on interfaith harmony, and the principles that guide every conversation.",
       missionTitle: "Mission Statement",
       missionText:
-        "Humanized is a global online community that highlights the shared compassion, peace, and moral virtues present in every faith, fostering deeper mutual understanding rather than division.",
+        "Agape is a global online community that highlights the shared compassion, peace, and moral virtues present in every faith, fostering deeper mutual understanding rather than division.",
       whyInterfaithTitle: "Why Focus on Interfaith First?",
       whyInterfaithText:
-        "Faith shapes our deepest values, ethics, and sense of meaning. When people understand the true spirit of their neighbors' beliefs, fear and prejudice give way to respect. Once this foundation of interfaith understanding is strong, Humanized will expand to embrace ethnic and cultural diversity as well.",
+        "Faith shapes our deepest values, ethics, and sense of meaning. When people understand the true spirit of their neighbors' beliefs, fear and prejudice give way to respect. Once this foundation of interfaith understanding is strong, Agape will expand to embrace ethnic and cultural diversity as well.",
       guidelinesTitle: "Principles of Dialogue (Community Guidelines)",
-      guidelinesSubtitle: "Shared commitments for everyone who participates in the Humanized community:",
+      guidelinesSubtitle: "Shared commitments for everyone who participates in the Agape community:",
       guidelines: [
         {
           title: "1. Equal Respect Without Hierarchy",
@@ -337,7 +337,7 @@ export const TRANSLATIONS: Record<
       submitBtn: "Submit",
       successTitle: "Thank you for connecting!",
       successDesc: "We have received your submission. We are grateful to walk this path of mutual respect with you.",
-      roadmapTitle: "Coming Soon to Humanized",
+      roadmapTitle: "Coming Soon to Agape",
       roadmapItems: [
         {
           title: "Real-Life Stories / Voices",
@@ -356,7 +356,7 @@ export const TRANSLATIONS: Record<
       linksTitle: "Pages",
       focusTitle: "Our Focus",
       focusItems: ["Interfaith Understanding", "Compassion & Peace", "Bilingual: Myanmar & English"],
-      copyright: "© 2026 Humanized Project. Built for peace and mutual respect.",
+      copyright: "© 2026 Agape Project. Built for peace and mutual respect.",
     },
   },
 };

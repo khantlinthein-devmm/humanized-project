@@ -24,7 +24,7 @@ export function Footer() {
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
               <div className="relative h-8 w-8 overflow-hidden rounded-full border border-[var(--border-warm)] bg-white">
-                <Image src="/logo.png" alt="Humanized" fill className="object-cover" />
+                <Image src="/logo.png" alt="Agape" fill className="object-cover" />
               </div>
               <span className="text-base font-semibold text-[var(--navy)]">
                 {t.brand.name}

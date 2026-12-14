@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       }
     } else {
       // Logged in Vercel server logs when no external form endpoint is configured
-      console.info("[Humanized Join Submission]", { name, email, interest, message });
+      console.info("[Agape Join Submission]", { name, email, interest, message });
     }
 
     return NextResponse.json({ ok: true });
