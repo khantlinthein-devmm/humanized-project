@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
+import { QuickToolsPopup } from "@/components/QuickToolsPopup";
 
 export const viewport: Viewport = {
   themeColor: "#4f6f52",
@@ -79,6 +80,7 @@ export default function RootLayout({
               <Navbar />
               <main className="flex-1">{children}</main>
               <Footer />
+              <QuickToolsPopup />
               <BackToTop />
             </AuthProvider>
           </LanguageProvider>
