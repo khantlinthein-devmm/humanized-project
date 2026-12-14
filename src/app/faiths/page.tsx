@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Info, Sparkles } from "lucide-react";
+import { BookOpen, CheckCircle2, Info, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FAITH_PROFILES } from "@/data/faiths";
 import { FaithId } from "@/data/teachings";
@@ -121,6 +121,41 @@ export default function FaithsPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Sacred Scriptures & Key Texts */}
+          <div className="mt-8 border-t border-[var(--border-warm)] pt-7">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
+              <BookOpen className="h-4 w-4 text-[var(--sage)]" />
+              <span>
+                {locale === "my"
+                  ? "အဓိက ကျမ်းဂန်များနှင့် ကောက်နုတ်ချက်များ"
+                  : "Sacred Scriptures & Key Texts"}
+              </span>
+            </div>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              {activeFaith.scriptures.map((scripture) => (
+                <article
+                  key={scripture.title.en}
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)]/60 p-5"
+                >
+                  <div>
+                    <h4 className="text-sm font-bold text-[var(--navy)]">
+                      {scripture.title[locale]}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                      {scripture.summary[locale]}
+                    </p>
+                    <blockquote className="font-serif-quote mt-3 border-l-2 border-[var(--sage)] pl-3 text-xs leading-relaxed text-[var(--navy)] sm:text-sm">
+                      “{scripture.verse[locale]}”
+                    </blockquote>
+                  </div>
+                  <p className="mt-3 text-[11px] font-semibold text-[var(--earth)]">
+                    — {scripture.reference[locale]}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
 

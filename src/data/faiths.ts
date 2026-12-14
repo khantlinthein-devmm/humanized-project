@@ -5,6 +5,13 @@ export interface FaithPractice {
   description: { my: string; en: string };
 }
 
+export interface FaithScripture {
+  title: { my: string; en: string };
+  summary: { my: string; en: string };
+  verse: { my: string; en: string };
+  reference: { my: string; en: string };
+}
+
 export interface FaithProfile {
   id: FaithId;
   name: { my: string; en: string };
@@ -13,6 +20,7 @@ export interface FaithProfile {
   coreValues: { my: string[]; en: string[] };
   respectfulNote: { my: string; en: string };
   practices: FaithPractice[];
+  scriptures: FaithScripture[];
 }
 
 export const FAITH_PROFILES: FaithProfile[] = [
@@ -79,6 +87,32 @@ export const FAITH_PROFILES: FaithProfile[] = [
         },
       },
     ],
+    scriptures: [
+      {
+        title: { my: "တိပိဋက (ပိဋကတ်သုံးပုံ) — ဓမ္မပဒ", en: "Tipitaka (Pali Canon) — Dhammapada" },
+        summary: {
+          my: "ဗုဒ္ဓမြတ်စွာဘုရား၏ အဆုံးအမတော်များကို ဝိနည်း၊ သုတ္တန်၊ အဘိဓမ္မာဟူ၍ စုစည်းထားသော အခြေခံကျမ်းဂန်ဖြစ်ပြီး ဓမ္မပဒသည် နေ့စဉ်ကျင့်သုံးရန် အထင်ရှားဆုံး ဂါထာများဖြစ်သည်။",
+          en: "The foundational collection of the Buddha's teachings (Vinaya, Sutta, Abhidhamma), with the Dhammapada offering timeless verses on daily ethics and peace.",
+        },
+        verse: {
+          my: "မကောင်းမှုဟူသမျှကို ရှောင်ကြဉ်ခြင်း၊ ကောင်းမှုကုသိုလ်ကို ပြည့်စုံစွာ ပြုလုပ်ခြင်းနှင့် မိမိစိတ်ကို စင်ကြယ်အောင် ထားခြင်းသည် ဘုရားရှင်တို့၏ အဆုံးအမ ဖြစ်ပေသည်။",
+          en: "To avoid all evil, to cultivate good, and to purify one's own mind—this is the teaching of the Buddhas.",
+        },
+        reference: { my: "ဓမ္မပဒ ဂါထာ ၁၈၃", en: "Dhammapada, Verse 183" },
+      },
+      {
+        title: { my: "သုတ္တနိပါတ် — ကရဏီယမေတ္တသုတ်", en: "Sutta Nipata — Karaniya Metta Sutta" },
+        summary: {
+          my: "သတ္တဝါအားလုံးအပေါ် အတိုင်းအဆမရှိသော မေတ္တာစိတ် ထားရှိပွားများနည်းကို ဟောကြားထားသော သုတ္တန်ဖြစ်သည်။",
+          en: "A cherished discourse on cultivating boundless, unconditional loving-kindness toward every living being.",
+        },
+        verse: {
+          my: "မိခင်သည် မိမိ၏ တစ်ဦးတည်းသော သားငယ်ကို အသက်နှင့်လဲ၍ စောင့်ရှောက်သကဲ့သို့၊ သတ္တဝါအားလုံးတို့အပေါ်၌ အတိုင်းအဆမရှိသော မေတ္တာစိတ်ကို ပွားများရာ၏။",
+          en: "Just as a mother would protect her only child at the risk of her own life, cultivate a boundless heart toward all beings.",
+        },
+        reference: { my: "သုတ္တနိပါတ် ၁.၈", en: "Sutta Nipata 1.8" },
+      },
+    ],
   },
   {
     id: "christianity",
@@ -120,6 +154,32 @@ export const FAITH_PROFILES: FaithProfile[] = [
           my: "ဆင်းရဲနွမ်းပါးသူ၊ နာမကျန်းသူနှင့် အထီးကျန်သူများကို လက်တွေ့ကူညီစောင့်ရှောက်ခြင်း။",
           en: "Serving the vulnerable, feeding the hungry, and caring for those in need.",
         },
+      },
+    ],
+    scriptures: [
+      {
+        title: { my: "သမ္မာကျမ်းစာ — ဓမ္မသစ်ကျမ်း (ခရစ်ဝင်ကျမ်းများ)", en: "The Holy Bible — The Gospels" },
+        summary: {
+          my: "ယေရှုခရစ်တော်၏ သွန်သင်ချက်များ၊ ချစ်ခြင်းမေတ္တာ၊ ခွင့်လွှတ်ခြင်းနှင့် ငြိမ်းချမ်းရေး တရားတော်များကို မှတ်တမ်းတင်ထားသော ကျမ်းမြတ်ဖြစ်သည်။",
+          en: "Recording the life and teachings of Jesus Christ, emphasizing love of neighbor, mercy, humility, and peacemaking.",
+        },
+        verse: {
+          my: "ငြိမ်းချမ်းရေးကို ဖန်တီးတတ်သော သူတို့သည် မင်္ဂလာရှိကြ၏။ အကြောင်းမူကား ထိုသူတို့သည် ဘုရားသခင်၏ သားသမီးများဟု ခေါ်ဝေါ်ခြင်းကို ခံရကြလတ္တံ့။",
+          en: "Blessed are the peacemakers, for they will be called children of God.",
+        },
+        reference: { my: "ရှင်မဿဲခရစ်ဝင် ၅:၉", en: "Matthew 5:9" },
+      },
+      {
+        title: { my: "သမ္မာကျမ်းစာ — ဩဝါဒစာစောင်များ", en: "The Holy Bible — Epistles" },
+        summary: {
+          my: "အသိုင်းအဝိုင်းအတွင်း စိတ်ရှည်ခြင်း၊ ကြင်နာခြင်းနှင့် အပြန်အလှန် သည်းခံခွင့်လွှတ်ခြင်းတို့ကို လမ်းညွှန်ထားသော စာစောင်များဖြစ်သည်။",
+          en: "Letters guiding early Christian communities in patience, kindness, reconciliation, and selfless love.",
+        },
+        verse: {
+          my: "ချစ်ခြင်းမေတ္တာသည် စိတ်ရှည်တတ်၏။ ကျေးဇူးပြုတတ်၏။ မနာလိုခြင်းမရှိ။ မဝါကြွားတတ်။ မာန်မာနမရှိ။",
+          en: "Love is patient, love is kind. It does not envy, it does not boast, it is not proud.",
+        },
+        reference: { my: "ကောရိန္သုဩဝါဒစာ ပထမစောင် ၁၃:၄", en: "1 Corinthians 13:4" },
       },
     ],
   },
@@ -165,6 +225,32 @@ export const FAITH_PROFILES: FaithProfile[] = [
         },
       },
     ],
+    scriptures: [
+      {
+        title: { my: "ကျမ်းတော်မြတ်ကုရ်အာန် (The Holy Quran)", en: "The Holy Quran" },
+        summary: {
+          my: "အစ္စလာမ်ဘာသာ၏ အမြင့်မြတ်ဆုံး ကျမ်းတော်ဖြစ်ပြီး တစ်ဆူတည်းသော ဘုရားသခင်အပေါ် ယုံကြည်မှု၊ တရားမျှတမှု၊ ကရုဏာနှင့် လူသားချင်း အပြန်အလှန် သိကျွမ်းနားလည်မှုတို့ကို သွန်သင်ထားသည်။",
+          en: "The central sacred scripture of Islam, teaching devotion to God, social justice, mercy, and mutual understanding among all peoples.",
+        },
+        verse: {
+          my: "အို လူသားအပေါင်းတို့... သင်တို့ အချင်းချင်း သိကျွမ်းနားလည်ကြစေရန် ငါအရှင်သည် သင်တို့အား လူမျိုးစုများနှင့် အနွယ်တော်များအဖြစ် ဖန်ဆင်းတော်မူခဲ့၏။",
+          en: "O humanity, We created you from a single pair and made you into nations and tribes so that you may come to know one another.",
+        },
+        reference: { my: "ကျမ်းတော်မြတ်ကုရ်အာန် ၄၉:၁၃", en: "The Holy Quran 49:13" },
+      },
+      {
+        title: { my: "ဟဒီးစ်တော်များ (Hadith Collections)", en: "Hadith (Prophetic Traditions)" },
+        summary: {
+          my: "တမန်တော် မုဟမ္မဒ် (PBUH) ၏ စကားတော်များနှင့် လက်တွေ့စံနမူနာများကို စုစည်းထားပြီး နေ့စဉ် ကြင်နာမှုနှင့် ကိုယ်ချင်းစာတရားကို လမ်းညွှန်ထားသည်။",
+          en: "Recorded sayings and actions of Prophet Muhammad (PBUH) guiding everyday compassion, honesty, and care for all creation.",
+        },
+        verse: {
+          my: "မြေပြင်ပေါ်ရှိ သတ္တဝါများအပေါ် သနားကြင်နာပါ၊ ကောင်းကင်ဘုံရှင်က သင့်အပေါ် သနားကြင်နာတော်မူမည်။",
+          en: "Be merciful to those on earth, and the One in heaven will be merciful to you.",
+        },
+        reference: { my: "Sunan Abi Dawud 4941 / Tirmidhi 1924", en: "Sunan Abi Dawud 4941 / Jami' at-Tirmidhi 1924" },
+      },
+    ],
   },
   {
     id: "hinduism",
@@ -206,6 +292,32 @@ export const FAITH_PROFILES: FaithProfile[] = [
           my: "အကျိုးအမြတ်မမျှော်ကိုးဘဲ အစားအစာ ကျွေးမွေးခြင်းနှင့် လူ့အဖွဲ့အစည်းကို ကူညီခြင်း။",
           en: "Serving others without expectation of reward, including community meals and hospitality.",
         },
+      },
+    ],
+    scriptures: [
+      {
+        title: { my: "ဝေဒကျမ်းများနှင့် ဥပနိသျှဒ်များ (Vedas & Upanishads)", en: "The Vedas & Upanishads" },
+        summary: {
+          my: "ဟိန္ဒူဘာသာ၏ ရှေးအကျဆုံး ကျမ်းဂန်များဖြစ်ပြီး အမှန်တရား (Satya)၊ ငြိမ်းချမ်းရေး (Shanti) နှင့် သတ္တဝါအားလုံး တစ်သားတည်း ဆက်နွှယ်မှုကို ဖော်ပြထားသည်။",
+          en: "The foundational sacred texts of Hinduism exploring truth (Satya), cosmic harmony (Shanti), and the unity of all existence.",
+        },
+        verse: {
+          my: "အတူတကွ လျှောက်လှမ်းကြပါစို့၊ အတူတကွ စကားပြောဆိုကြပါစို့၊ ကျွန်ုပ်တို့၏ စိတ်နှလုံးများသည် ညီညွတ်မှု၌ တည်ရှိကြပါစေ။",
+          en: "Walk together, speak together, let your minds be united in harmony.",
+        },
+        reference: { my: "ရိဂ်ဝေဒ ၁၀.၁၉၁.၂", en: "Rigveda 10.191.2" },
+      },
+      {
+        title: { my: "ဘဂဝါဒ်ဂီတာ (Bhagavad Gita)", en: "Bhagavad Gita" },
+        summary: {
+          my: "မှန်ကန်သော ကျင့်ဝတ် (Dharma)၊ ကိုယ်ကျိုးမဖက်သော အစေခံခြင်းနှင့် သတ္တဝါအားလုံးအပေါ် မိတ်ဆွေစိတ် ကရုဏာထားရှိခြင်းကို သွန်သင်ထားသော ကျမ်းဖြစ်သည်။",
+          en: "A timeless spiritual dialogue on righteous duty (Dharma), selfless action, and friendliness toward all beings.",
+        },
+        verse: {
+          my: "မည်သူ့ကိုမျှ မမုန်းတီးဘဲ သတ္တဝါအားလုံးအပေါ် မိတ်ဆွေစိတ်၊ ကရုဏာစိတ်ထားရှိသူသည် ချစ်ခင်မြတ်နိုးအပ်သူ ဖြစ်ပေ၏။",
+          en: "One who bears malice toward none, who is friendly and compassionate to all beings, is dear to the Divine.",
+        },
+        reference: { my: "ဘဂဝါဒ်ဂီတာ ၁၂:၁၃", en: "Bhagavad Gita 12:13" },
       },
     ],
   },
