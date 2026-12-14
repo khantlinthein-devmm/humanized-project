@@ -4,12 +4,14 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Globe, Menu, X } from "lucide-react";
+import { Globe, LogIn, Menu, User, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useAuth } from "@/context/AuthContext";
 
 export function Navbar() {
   const pathname = usePathname();
   const { locale, toggleLocale, t } = useLanguage();
+  const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
@@ -70,8 +72,31 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Language Toggle & Mobile Menu Button */}
+        {/* Auth, Language Toggle & Mobile Menu Button */}
         <div className="flex items-center gap-2">
+          <Link
+            href="/sanctuary"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              pathname === "/sanctuary"
+                ? "bg-[var(--navy)] text-white"
+                : user
+                  ? "border border-[var(--sage)] bg-[var(--sage-soft)] text-[var(--sage-dark)] hover:bg-[var(--sage)] hover:text-white"
+                  : "border border-[var(--border-warm)] bg-white text-[var(--navy)] hover:border-[var(--sage)] hover:bg-[var(--sage-soft)]"
+            }`}
+          >
+            {user ? (
+              <>
+                <User className="h-3.5 w-3.5" />
+                <span>{locale === "my" ? "ကိုယ်ပိုင်" : "My Space"}</span>
+              </>
+            ) : (
+              <>
+                <LogIn className="h-3.5 w-3.5 text-[var(--sage)]" />
+                <span>{locale === "my" ? "ဝင်ရန်" : "Sign In"}</span>
+              </>
+            )}
+          </Link>
+
           <button
             type="button"
             onClick={toggleLocale}
