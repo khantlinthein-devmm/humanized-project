@@ -8,6 +8,7 @@ import {
   List,
   Loader2,
   Search,
+  Share2,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -19,7 +20,8 @@ import {
   GITA_CHAPTERS,
   QURAN_SURAHS,
 } from "@/data/scriptureCatalog";
-import type { ScriptureResponse } from "@/app/api/scriptures/route";
+import type { ScriptureResponse, ScriptureVerseItem } from "@/app/api/scriptures/route";
+import { VerseShareModal } from "@/components/VerseShareModal";
 
 const FAITH_TABS: FaithId[] = ["buddhism", "christianity", "islam", "hinduism"];
 
@@ -40,6 +42,7 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [verseSearch, setVerseSearch] = useState("");
   const [fontScale, setFontScale] = useState<"sm" | "md" | "lg">("md");
+  const [selectedVerse, setSelectedVerse] = useState<ScriptureVerseItem | null>(null);
 
   // Reader state
   const [data, setData] = useState<ScriptureResponse | null>(null);
@@ -487,6 +490,18 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
                               {item.secondaryText}
                             </p>
                           )}
+                          <div className="pt-1">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedVerse(item)}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-warm)] bg-white px-3 py-1 text-[11px] font-medium text-[var(--navy)] transition hover:border-[var(--sage)] hover:bg-[var(--sage-soft)] cursor-pointer"
+                            >
+                              <Share2 className="h-3 w-3 text-[var(--sage)]" />
+                              <span>
+                                {locale === "my" ? "ကတ်ဖြင့်မျှဝေရန်" : "Share Card"}
+                              </span>
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -525,6 +540,15 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
           </div>
         </section>
       </div>
+
+      {selectedVerse && data && (
+        <VerseShareModal
+          verse={selectedVerse}
+          chapterTitle={data.title}
+          faith={faith}
+          onClose={() => setSelectedVerse(null)}
+        />
+      )}
     </div>
   );
 }
