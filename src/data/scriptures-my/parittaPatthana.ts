@@ -1,6 +1,17 @@
-import type { ScriptureResponse } from "@/app/api/scriptures/route";
+import type { ScriptureResponse, ScriptureVerseItem } from "@/app/api/scriptures/route";
+import patthanaNiddesaItems from "./patthana-niddesa.json";
 
 export const LOCAL_BUDDHIST_TEXTS: Record<string, ScriptureResponse> = {
+  "patthana-niddesa": {
+    title: "ပဋ္ဌာန်းတော် အကျယ် — ပစ္စယနိဒ္ဒေသ (၂၄ ပစ္စည်း ပါဠိတော်)",
+    subtitle: "Full Canonical Pali (Myanmar Script) • Word-by-Word Burmese Nissaya",
+    source: "အဘိဓမ္မာပိဋကတ် — မဟာပဋ္ဌာန်း ပစ္စယနိဒ္ဒေသပါဠိတော် (Myanmar Wikisource)",
+    summaryMy:
+      "ပဋ္ဌာန်း ၂၄ ပစ္စည်း၏ အကျယ်တဝင့် ပါဠိတော် (ပစ္စယနိဒ္ဒေသ) ကို မြန်မာအသံထွက်ဖြင့် ရွတ်ဖတ်ပူဇော်နိုင်ရန် အပိုဒ် (၁) မှ (၂၄) အထိ အပြည့်အစုံ ဖော်ပြထားပြီး အောက်တွင် ပါဠိ-မြန်မာ နိဿယအနက်ကိုပါ တွဲဖက်ဖတ်ရှုနိုင်ပါသည်။",
+    totalCount: patthanaNiddesaItems.length,
+    items: patthanaNiddesaItems as ScriptureVerseItem[],
+  },
+
   "daily-homage": {
     title: "နေ့စဉ် ဘုရားရှိခိုး၊ သရဏဂုံနှင့် မေတ္တာပို့",
     subtitle: "Pali (Myanmar Script) • Burmese Meaning • English (Daily Chanting)",

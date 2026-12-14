@@ -443,11 +443,11 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
                               {item.original}
                             </p>
                           )}
-                          <p className="text-sm leading-relaxed text-[var(--navy)] sm:text-base">
+                          <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--navy)] sm:text-base">
                             {item.text}
                           </p>
                           {item.secondaryText && (
-                            <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                            <p className="whitespace-pre-line text-xs leading-relaxed text-[var(--text-muted)]">
                               {item.secondaryText}
                             </p>
                           )}

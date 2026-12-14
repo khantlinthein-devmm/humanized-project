@@ -204,8 +204,13 @@ export const BUDDHIST_SUTTAS: BuddhistSuttaItem[] = [
   },
   {
     id: "patthana-24",
-    title: { my: "ပဋ္ဌာန်းတော် — ၂၄ ပစ္စည်း (Patthana 24 Paccaya)", en: "Patthana — 24 Conditional Relations" },
-    summaryMy: "အဘိဓမ္မာပိဋကတ်လာ ရုပ်နာမ်တို့ အချင်းချင်း ကျေးဇူးပြုပုံ ၂၄ ပစ္စည်း (ဟေတုပစ္စယော မှ အဝိဂတပစ္စယော အထိ) ပါဠိ + မြန်မာ + English အပြည့်အစုံ။",
+    title: { my: "ပဋ္ဌာန်းတော် အကျဉ်း — ၂၄ ပစ္စည်း (ပစ္စယုဒ္ဒေသ)", en: "Patthana Short — 24 Conditional Relations" },
+    summaryMy: "အဘိဓမ္မာပိဋကတ်လာ ရုပ်နာမ်တို့ အချင်းချင်း ကျေးဇူးပြုပုံ ၂၄ ပစ္စည်း (ဟေတုပစ္စယော မှ အဝိဂတပစ္စယော အထိ) ပါဠိ + မြန်မာ + English အကျဉ်း။",
+  },
+  {
+    id: "patthana-niddesa",
+    title: { my: "ပဋ္ဌာန်းတော် အကျယ် — ၂၄ ပစ္စည်း ပါဠိတော် (ပစ္စယနိဒ္ဒေသ)", en: "Patthana Full — Paccayaniddesa (24 Paccayas)" },
+    summaryMy: "ပဋ္ဌာန်း ၂၄ ပစ္စည်း၏ အကျယ်တဝင့် ပါဠိတော် (ဟေတုပစ္စယောတိ မှ အဝိဂတပစ္စယောတိ အထိ) မြန်မာအက္ခရာဖြင့် ရွတ်ဖတ်ရန် အပြည့်အစုံ။",
   },
   {
     id: "mangala-sutta",
