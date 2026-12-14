@@ -72,8 +72,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-[var(--border-warm)] pt-6 text-center text-xs text-[var(--text-muted)]">
-          {t.footer.copyright}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4 border-t border-[var(--border-warm)] pt-6 text-center text-xs text-[var(--text-muted)]">
+          <span>{t.footer.copyright}</span>
+          <span aria-hidden="true">•</span>
+          <Link
+            href="/privacy"
+            className="font-medium text-[var(--navy)] underline-offset-2 hover:text-[var(--sage-dark)] hover:underline"
+          >
+            {locale === "my" ? "Privacy Policy (ကိုယ်ရေးမူဝါဒ)" : "Privacy Policy"}
+          </Link>
         </div>
       </div>
     </footer>
