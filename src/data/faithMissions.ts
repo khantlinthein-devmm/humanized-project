@@ -273,3 +273,99 @@ export const FAITH_PATH_CONFIGS: Record<FaithPath, FaithPathConfig> = {
     ],
   },
 };
+
+export const DAILY_ROTATING_MISSIONS: Record<
+  FaithPath,
+  { my: string; en: string; href: string }[]
+> = {
+  buddhism: [
+    {
+      my: "ယနေ့အထူး Mission: ဓမ္မပဒ သို့မဟုတ် ပဋ္ဌာန်းမှ ကျမ်းပိုဒ် ၁ ခုကို Share Card ထုတ်၍ မိတ်ဆွေထံ မျှဝေပါ",
+      en: "Today's Bonus: Share 1 Verse Card from Dhammapada or Patthana with a friend",
+      href: "/scriptures?faith=buddhism",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Forum ဆွေးနွေးခန်းတွင် အားပေးစကား ၁ ခု Reply ပြန်ပါ",
+      en: "Today's Bonus: Leave 1 encouraging reply in the Community Forum",
+      href: "/forum",
+    },
+    {
+      my: "ယနေ့အထူး Mission: ရန်ကုန်/မန္တလေး အွန်လိုင်းဘုရားဖူးတွင် ဆီမီးပူဇော်၍ မေတ္တာပို့ပါ",
+      en: "Today's Bonus: Offer light & goodwill in the Visual Pagoda Homage studio",
+      href: "/faiths",
+    },
+    {
+      my: "ယနေ့အထူး Mission: တူညီသော အဆုံးအမများ (Common Teachings) မှ အခြားဘာသာ ၁ ခု၏ မေတ္တာအဆုံးအမ ဖတ်ပါ",
+      en: "Today's Bonus: Read 1 compassion teaching from another faith on Common Teachings",
+      href: "/teachings",
+    },
+  ],
+  christianity: [
+    {
+      my: "ယနေ့အထူး Mission: သမ္မာကျမ်းစာမှ နှစ်သက်ရာ ကျမ်းပိုဒ် ၁ ခုကို Share Card ထုတ်၍ မျှဝေပါ",
+      en: "Today's Bonus: Create & share 1 Bible Verse Card with someone you care about",
+      href: "/scriptures?faith=christianity",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Forum ဆွေးနွေးခန်းတွင် ငြိမ်းချမ်းသော အားပေးစကား ၁ ခု ရေးပါ",
+      en: "Today's Bonus: Post 1 kind, uplifting reply in the Community Forum",
+      href: "/forum",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Faiths စာမျက်နှာတွင် ငြိမ်းချမ်းရေး ဖယောင်းတိုင် ထွန်းညှိဆုတောင်းပါ",
+      en: "Today's Bonus: Light a peace candle in the Faiths interactive studio",
+      href: "/faiths",
+    },
+  ],
+  islam: [
+    {
+      my: "ယနေ့အထူး Mission: ကုရ်အာန်မှ အာယသ်တော် ၁ ပိုဒ်ကို Share Card ထုတ်၍ မျှဝေပါ",
+      en: "Today's Bonus: Share 1 Quran Verse Card with family or friends",
+      href: "/scriptures?faith=islam",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Digital Tasbih ၃၃ လုံး စိပ်၍ ငြိမ်းချမ်းမှု ဆုတောင်းပါ",
+      en: "Today's Bonus: Complete 33 beads on the Digital Tasbih tool",
+      href: "/faiths",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Forum တွင် မတူညီသော ဘာသာဝင်မိတ်ဆွေတစ်ဦးအား Salam နှုတ်ဆက်ပါ",
+      en: "Today's Bonus: Greet a neighbor warmly in the Community Forum",
+      href: "/forum",
+    },
+  ],
+  hinduism: [
+    {
+      my: "ယနေ့အထူး Mission: ဘဂဝါဒ်ဂီတာမှ ဂါထာ ၁ ပိုဒ်ကို Share Card ထုတ်၍ မျှဝေပါ",
+      en: "Today's Bonus: Create & share 1 Bhagavad Gita Verse Card",
+      href: "/scriptures?faith=hinduism",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Shanti Breath ၁ မိနစ် အသက်ရှူ လေ့ကျင့်ခန်း ပြုလုပ်ပါ",
+      en: "Today's Bonus: Complete 1 minute of Shanti Breathing on Faiths page",
+      href: "/faiths",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Forum တွင် အပြုသဘောဆောင်သော ဆင်ခြင်ချက် ၁ ခု မျှဝေပါ",
+      en: "Today's Bonus: Share 1 positive reflection in the Community Forum",
+      href: "/forum",
+    },
+  ],
+  interfaith: [
+    {
+      my: "ယနေ့အထူး Mission: Common Teachings မှ Quote Card ၁ ခုကို မိတ်ဆွေထံ မျှဝေပါ",
+      en: "Today's Bonus: Share 1 Common Teachings Quote Card with a friend",
+      href: "/teachings",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Forum ဆွေးနွေးခန်းတွင် ပါဝင်ဆွေးနွေးပါ",
+      en: "Today's Bonus: Join a conversation in the Community Forum",
+      href: "/forum",
+    },
+    {
+      my: "ယနေ့အထူး Mission: Interfaith Calendar မှ နှုတ်ဆက်စာ ၁ ခုကို လေ့လာပါ",
+      en: "Today's Bonus: Explore a sacred holiday greeting in the Interfaith Calendar",
+      href: "/faiths",
+    },
+  ],
+};

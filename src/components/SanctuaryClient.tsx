@@ -20,7 +20,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import { getSupabaseBrowser } from "@/lib/supabaseBrowser";
-import { SanctuaryMissions } from "@/components/SanctuaryMissions";
+import { CustomMission, SanctuaryMissions } from "@/components/SanctuaryMissions";
 import { FAITH_PATH_CONFIGS, FaithPath } from "@/data/faithMissions";
 
 interface PracticeLog {
@@ -95,6 +95,9 @@ export function SanctuaryClient() {
   const [noteContent, setNoteContent] = useState("");
   const [noteTag, setNoteTag] = useState("");
 
+  // Custom Missions State
+  const [customMissions, setCustomMissions] = useState<CustomMission[]>([]);
+
   const loadUserData = useCallback(async () => {
     if (!user) return;
     const supabase = getSupabaseBrowser();
@@ -102,7 +105,7 @@ export function SanctuaryClient() {
 
     setDataLoading(true);
     try {
-      const [profileRes, logsRes, eventsRes, notesRes] = await Promise.all([
+      const [profileRes, logsRes, eventsRes, notesRes, missionsRes] = await Promise.all([
         supabase
           .from("user_profiles")
           .select("faith_path")
@@ -121,6 +124,10 @@ export function SanctuaryClient() {
           .from("user_notes")
           .select("*")
           .order("created_at", { ascending: false }),
+        supabase
+          .from("user_custom_missions")
+          .select("*")
+          .order("created_at", { ascending: false }),
       ]);
 
       if (profileRes.data?.faith_path) {
@@ -134,6 +141,7 @@ export function SanctuaryClient() {
       }
       setEvents((eventsRes.data || []) as CalendarEvent[]);
       setNotes((notesRes.data || []) as UserNote[]);
+      setCustomMissions((missionsRes.data || []) as CustomMission[]);
     } finally {
       setDataLoading(false);
     }
@@ -261,6 +269,42 @@ export function SanctuaryClient() {
     if (!supabase) return;
     await supabase.from("user_notes").delete().eq("id", id);
     setNotes((prev) => prev.filter((n) => n.id !== id));
+  };
+
+  const handleAddCustomMission = async (title: string) => {
+    if (!user) return;
+    const supabase = getSupabaseBrowser();
+    if (!supabase) return;
+    const { data } = await supabase
+      .from("user_custom_missions")
+      .insert([{ user_id: user.id, title, xp_reward: 25 }])
+      .select()
+      .single();
+    if (data) {
+      setCustomMissions((prev) => [data as CustomMission, ...prev]);
+    }
+  };
+
+  const handleToggleCustomMission = async (mission: CustomMission) => {
+    const supabase = getSupabaseBrowser();
+    if (!supabase) return;
+    const nextDate = mission.completed_date === todayStr ? null : todayStr;
+    setCustomMissions((prev) =>
+      prev.map((m) =>
+        m.id === mission.id ? { ...m, completed_date: nextDate } : m
+      )
+    );
+    await supabase
+      .from("user_custom_missions")
+      .update({ completed_date: nextDate })
+      .eq("id", mission.id);
+  };
+
+  const handleDeleteCustomMission = async (id: string) => {
+    const supabase = getSupabaseBrowser();
+    if (!supabase) return;
+    setCustomMissions((prev) => prev.filter((m) => m.id !== id));
+    await supabase.from("user_custom_missions").delete().eq("id", id);
   };
 
   // Compute daily progress (4 goals: meditation target, chanting, reading, kindness)
@@ -473,10 +517,15 @@ export function SanctuaryClient() {
       {/* Duolingo-style Streaks, XP Level & Missions */}
       <SanctuaryMissions
         faithPath={faithPath}
+        todayStr={todayStr}
         todayLog={todayLog}
         recentLogs={recentLogs}
         notesCount={notes.length}
         eventsCount={events.length}
+        customMissions={customMissions}
+        onAddCustomMission={handleAddCustomMission}
+        onToggleCustomMission={handleToggleCustomMission}
+        onDeleteCustomMission={handleDeleteCustomMission}
       />
 
       {/* Tabs */}

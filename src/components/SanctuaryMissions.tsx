@@ -1,9 +1,31 @@
 "use client";
 
-import React, { useMemo } from "react";
-import { Award, CheckCircle2, Flame, Sparkles, Trophy } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  Circle,
+  Flame,
+  Plus,
+  Sparkles,
+  Trash2,
+  Trophy,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { FAITH_PATH_CONFIGS, FaithPath } from "@/data/faithMissions";
+import {
+  DAILY_ROTATING_MISSIONS,
+  FAITH_PATH_CONFIGS,
+  FaithPath,
+} from "@/data/faithMissions";
+
+export interface CustomMission {
+  id: string;
+  title: string;
+  xp_reward: number;
+  completed_date: string | null;
+}
 
 interface PracticeLogLite {
   log_date: string;
@@ -33,19 +55,38 @@ function isLogActive(log?: PracticeLogLite): boolean {
 
 export function SanctuaryMissions({
   faithPath,
+  todayStr,
   todayLog,
   recentLogs,
   notesCount,
   eventsCount,
+  customMissions,
+  onAddCustomMission,
+  onToggleCustomMission,
+  onDeleteCustomMission,
 }: {
   faithPath: FaithPath;
+  todayStr: string;
   todayLog: PracticeLogLite;
   recentLogs: PracticeLogLite[];
   notesCount: number;
   eventsCount: number;
+  customMissions: CustomMission[];
+  onAddCustomMission: (title: string) => Promise<void>;
+  onToggleCustomMission: (mission: CustomMission) => Promise<void>;
+  onDeleteCustomMission: (id: string) => Promise<void>;
 }) {
   const { locale } = useLanguage();
   const pathConfig = FAITH_PATH_CONFIGS[faithPath];
+  const [newMissionTitle, setNewMissionTitle] = useState("");
+  const [addingMission, setAddingMission] = useState(false);
+
+  const dailyBonus = useMemo(() => {
+    const pool = DAILY_ROTATING_MISSIONS[faithPath];
+    const now = new Date();
+    const daySeed = now.getFullYear() * 366 + now.getMonth() * 31 + now.getDate();
+    return pool[daySeed % pool.length];
+  }, [faithPath]);
 
   const stats = useMemo(() => {
     const activeDates = new Set<string>();
@@ -85,6 +126,11 @@ export function SanctuaryMissions({
     mergedMap.set(todayLog.log_date, todayLog);
 
     let xp = notesCount * 15 + eventsCount * 10;
+    for (const cm of customMissions) {
+      if (cm.completed_date === todayStr) {
+        xp += cm.xp_reward;
+      }
+    }
     for (const l of mergedMap.values()) {
       xp += l.meditation_mins * 2;
       if (l.chanting_done) xp += 20;
@@ -110,7 +156,19 @@ export function SanctuaryMissions({
     );
 
     return { currentStreak, last7Days, xp, currentLevel, levelPct };
-  }, [todayLog, recentLogs, notesCount, eventsCount, pathConfig]);
+  }, [todayLog, recentLogs, notesCount, eventsCount, pathConfig, customMissions, todayStr]);
+
+  const handleCreateCustom = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newMissionTitle.trim()) return;
+    setAddingMission(true);
+    try {
+      await onAddCustomMission(newMissionTitle.trim());
+      setNewMissionTitle("");
+    } finally {
+      setAddingMission(false);
+    }
+  };
 
   const missions = [
     {
@@ -320,6 +378,100 @@ export function SanctuaryMissions({
               </div>
             );
           })}
+        </div>
+
+        {/* Today's Rotating Bonus Mission */}
+        <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[var(--earth)]/30 bg-[var(--bg-sand)]/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5">
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[var(--earth)]" />
+            <p className="text-xs font-semibold leading-relaxed text-[var(--navy)]">
+              {dailyBonus[locale]}
+            </p>
+          </div>
+          <Link
+            href={dailyBonus.href}
+            className="inline-flex shrink-0 items-center gap-1 self-start rounded-full bg-[var(--navy)] px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[var(--sage-dark)] sm:self-center"
+          >
+            <span>{locale === "my" ? "သွားရောက်ပြုလုပ်ရန်" : "Go Now"}</span>
+            <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
+
+        {/* User's Custom Missions (Supabase Live DB) */}
+        <div className="mt-5 border-t border-[var(--border-warm)] pt-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
+            {locale === "my"
+              ? "ကိုယ်ပိုင် Mission များ (Custom Missions — Live DB)"
+              : "Your Custom Missions (Saved to Supabase)"}
+          </p>
+
+          <form onSubmit={handleCreateCustom} className="mt-3 flex gap-2">
+            <input
+              type="text"
+              value={newMissionTitle}
+              onChange={(e) => setNewMissionTitle(e.target.value)}
+              placeholder={
+                locale === "my"
+                  ? "ဥပမာ - ညတိုင်း ပဋ္ဌာန်း ၁ ခေါက်ရွတ်မယ်..."
+                  : "e.g. Recite Patthana once tonight..."
+              }
+              className="flex-1 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-3.5 py-2 text-xs text-[var(--navy)] outline-none focus:border-[var(--sage)]"
+            />
+            <button
+              type="submit"
+              disabled={addingMission}
+              className="inline-flex items-center gap-1 rounded-xl bg-[var(--sage)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--sage-dark)] disabled:opacity-60 cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>{locale === "my" ? "ထည့်မည်" : "Add"}</span>
+            </button>
+          </form>
+
+          {customMissions.length > 0 && (
+            <div className="mt-3 space-y-2">
+              {customMissions.map((cm) => {
+                const doneToday = cm.completed_date === todayStr;
+                return (
+                  <div
+                    key={cm.id}
+                    className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
+                      doneToday
+                        ? "border-[var(--sage)] bg-[var(--sage-soft)]"
+                        : "border-[var(--border-warm)] bg-[var(--bg-cream)]/60"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onToggleCustomMission(cm)}
+                      className="flex flex-1 items-center gap-2.5 text-left font-medium text-[var(--navy)] cursor-pointer"
+                    >
+                      {doneToday ? (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--sage-dark)]" />
+                      ) : (
+                        <Circle className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                      )}
+                      <span className={doneToday ? "line-through opacity-80" : ""}>
+                        {cm.title}
+                      </span>
+                    </button>
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[var(--earth)]">
+                        +{cm.xp_reward} XP
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteCustomMission(cm.id)}
+                        className="text-[var(--text-muted)] hover:text-red-600 cursor-pointer"
+                        aria-label="Delete mission"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
     </div>
