@@ -4,6 +4,7 @@ import React from "react";
 import { CheckCircle2, Info, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FAITH_PROFILES } from "@/data/faiths";
+import { BuddhistPracticeStudio } from "@/components/BuddhistPracticeStudio";
 
 export default function FaithsPage() {
   const { locale, t } = useLanguage();
@@ -92,6 +93,8 @@ export default function FaithsPage() {
                 </div>
               </div>
             </div>
+
+            {faith.id === "buddhism" && <BuddhistPracticeStudio />}
           </section>
         ))}
       </div>
