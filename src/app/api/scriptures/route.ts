@@ -4,6 +4,8 @@ import {
   BUDDHIST_SUTTAS,
   GITA_CHAPTER_SUMMARIES_MY,
 } from "@/data/scriptureCatalog";
+import buddhismMy from "@/data/scriptures-my/buddhism.json";
+import hinduismMy from "@/data/scriptures-my/hinduism.json";
 
 export interface ScriptureVerseItem {
   number: string;
@@ -141,20 +143,29 @@ export async function GET(request: Request) {
         translation_text: Record<string, string>;
       };
 
+      const mySuttaMap = (buddhismMy as Record<string, Record<string, string>>)[sutta] || {};
+
       const items: ScriptureVerseItem[] = json.keys_order
         .filter((k) => json.translation_text?.[k] || json.root_text?.[k])
-        .map((k) => ({
-          number: k.split(":")[1] || k,
-          original: json.root_text?.[k],
-          text: json.translation_text?.[k] || json.root_text?.[k] || "",
-        }));
+        .map((k) => {
+          const myText = mySuttaMap[k];
+          const enText = json.translation_text?.[k];
+          return {
+            number: k.split(":")[1] || k,
+            original: json.root_text?.[k],
+            text: myText || enText || json.root_text?.[k] || "",
+            secondaryText: myText && enText ? enText : undefined,
+          };
+        });
 
       const suttaMeta = BUDDHIST_SUTTAS.find((item) => item.id === sutta);
 
       const payload: ScriptureResponse = {
         title: suttaMeta ? suttaMeta.title.my : sutta.toUpperCase(),
-        subtitle: "Pali Root & English Translation (Bhikkhu Sujato)",
-        source: "SuttaCentral Open API",
+        subtitle: Object.keys(mySuttaMap).length > 0
+          ? "Pali Root • Burmese (JSON) • English (Bhikkhu Sujato)"
+          : "Pali Root & English Translation (Bhikkhu Sujato)",
+        source: "SuttaCentral Open API & Agape Burmese JSON",
         summaryMy: suttaMeta?.summaryMy,
         items,
         totalCount: items.length,
@@ -194,18 +205,25 @@ export async function GET(request: Request) {
         })
       );
 
+      const myGitaMap = (hinduismMy as Record<string, Record<string, string>>)[String(chapter)] || {};
+
       const items: ScriptureVerseItem[] = verseResults
         .filter(Boolean)
-        .map((v: { verse: number; slok: string; siva?: { et?: string }; tej?: { et?: string } }) => ({
-          number: String(v.verse),
-          original: v.slok,
-          text: v.siva?.et || v.tej?.et || "",
-        }));
+        .map((v: { verse: number; slok: string; siva?: { et?: string }; tej?: { et?: string } }) => {
+          const myText = myGitaMap[String(v.verse)];
+          const enText = v.siva?.et || v.tej?.et || "";
+          return {
+            number: String(v.verse),
+            original: v.slok,
+            text: myText || enText,
+            secondaryText: myText && enText ? enText : undefined,
+          };
+        });
 
       const payload: ScriptureResponse = {
         title: `Bhagavad Gita — Chapter ${chapJson.chapter_number}: ${chapJson.meaning.en}`,
         subtitle: `${chapJson.name} • Verses ${start}–${end} of ${chapJson.verses_count}`,
-        source: "Vedic Scriptures Open API",
+        source: "Vedic Scriptures Open API & Agape Burmese JSON",
         summaryMy: GITA_CHAPTER_SUMMARIES_MY[chapJson.chapter_number],
         items,
         totalCount: chapJson.verses_count,
