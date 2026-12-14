@@ -14,11 +14,16 @@
   --text-muted: #5a635e;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bg-cream);
   color: var(--text-main);
   font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", "Pyidaungsu", "Myanmar Text", system-ui, -apple-system, sans-serif;
-  line-height: 1.75;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
 }
 
 .font-serif-quote {
@@ -28,4 +33,38 @@ body {
 *:focus-visible {
   outline: 2px solid var(--sage);
   outline-offset: 2px;
+}
+
+/* Subtle warm scrollbar for Scripture Sidebar & long pages */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5ccbc;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage);
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: gentleFadeUp 0.45s ease-out both;
 }

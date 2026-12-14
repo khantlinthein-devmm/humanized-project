@@ -51,14 +51,14 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main Navigation">
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main Navigation">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-all ${
                   active
                     ? "bg-[var(--sage)] text-white shadow-sm"
                     : "text-[var(--navy)] hover:bg-[var(--sage-soft)] hover:text-[var(--sage-dark)]"
@@ -85,7 +85,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-[var(--border-warm)] bg-white p-2 text-[var(--navy)] md:hidden cursor-pointer"
+            className="inline-flex items-center justify-center rounded-lg border border-[var(--border-warm)] bg-white p-2 text-[var(--navy)] lg:hidden cursor-pointer"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -95,7 +95,7 @@ export function Navbar() {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <nav className="border-t border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-3 md:hidden">
+        <nav className="border-t border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-3 lg:hidden">
           <div className="flex flex-col gap-1.5">
             {navItems.map((item) => {
               const active = pathname === item.href;
