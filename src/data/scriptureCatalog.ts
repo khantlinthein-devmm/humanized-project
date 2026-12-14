@@ -214,48 +214,63 @@ export const BUDDHIST_SUTTAS: BuddhistSuttaItem[] = [
   },
   {
     id: "mangala-sutta",
-    title: { my: "မင်္ဂလသုတ် — မင်္ဂလာ ၃၈ ပါး (Mangala Sutta)", en: "Mangala Sutta (38 Blessings)" },
+    title: { my: "ပရိတ် ၁။ မင်္ဂလသုတ် — မင်္ဂလာ ၃၈ ပါး", en: "Paritta 1. Mangala Sutta (38 Blessings)" },
     summaryMy: "ပရိတ်ကြီး ၁၁ သုတ်လာ ဘဝငြိမ်းချမ်းတိုးတက်ရေး မင်္ဂလာတရား ၃၈ ပါး ပါဠိ + မြန်မာ + English အပြည့်အစုံ။",
   },
   {
-    id: "snp1.8",
-    title: { my: "ကရဏီယမေတ္တသုတ် (Metta Sutta — ၁၀၀% မြန်မာပြန်)", en: "Karaniya Metta Sutta (Loving-Kindness)" },
-    summaryMy: "သတ္တဝါအားလုံးအပေါ် မိခင်က သားငယ်ကို စောင့်ရှောက်သကဲ့သို့ အတိုင်းအဆမရှိသော မေတ္တာပွားများရန် ဟောကြားထားသည်။",
-  },
-  {
     id: "ratana-sutta",
-    title: { my: "ရတနသုတ် — ပရိတ်ကြီး (Ratana Sutta)", en: "Ratana Sutta (Jewel Discourse)" },
+    title: { my: "ပရိတ် ၂။ ရတနသုတ် (Ratana Sutta)", en: "Paritta 2. Ratana Sutta (Jewel Discourse)" },
     summaryMy: "ရတနာသုံးပါး၏ ဂုဏ်ကျေးဇူးဖြင့် သတ္တဝါအားလုံး ဘေးကင်းငြိမ်းချမ်းစေရန် မေတ္တာပို့သ ဟောကြားထားသော ပရိတ်သုတ်။",
   },
   {
+    id: "snp1.8",
+    title: { my: "ပရိတ် ၃။ ကရဏီယမေတ္တသုတ် (Metta Sutta)", en: "Paritta 3. Karaniya Metta Sutta" },
+    summaryMy: "သတ္တဝါအားလုံးအပေါ် မိခင်က သားငယ်ကို စောင့်ရှောက်သကဲ့သို့ အတိုင်းအဆမရှိသော မေတ္တာပွားများရန် ဟောကြားထားသည်။",
+  },
+  {
     id: "khandha-sutta",
-    title: { my: "ခန္ဓသုတ် — ပရိတ်ကြီး (Khandha Sutta)", en: "Khandha Sutta (Protection through Metta)" },
+    title: { my: "ပရိတ် ၄။ ခန္ဓသုတ် (Khandha Sutta)", en: "Paritta 4. Khandha Sutta" },
     summaryMy: "သတ္တဝါအားလုံးအပေါ် မေတ္တာပို့၍ အချင်းချင်း ဘေးကင်းစွာ နေထိုင်နိုင်ရန် ရွတ်ဖတ်သော ပရိတ်သုတ်။",
   },
   {
     id: "mora-sutta",
-    title: { my: "မောရသုတ် — ပရိတ်ကြီး (Mora Sutta)", en: "Mora Sutta (Morning & Evening Protection)" },
+    title: { my: "ပရိတ် ၅။ မောရသုတ် (Mora Sutta)", en: "Paritta 5. Mora Sutta" },
     summaryMy: "နံနက်နှင့် ညပိုင်းတွင် ဘုရားရှင်တို့၏ ဂုဏ်တော်ကို ဦးညွှတ်ပူဇော်သော ပရိတ်သုတ်။",
   },
   {
     id: "vatta-sutta",
-    title: { my: "ဝဋ္ဋသုတ် — ပရိတ်ကြီး (Vatta Sutta)", en: "Vatta Sutta (Vow of Truth)" },
+    title: { my: "ပရိတ် ၆။ ဝဋ္ဋသုတ် (Vatta Sutta)", en: "Paritta 6. Vatta Sutta" },
     summaryMy: "သီလ၊ သစ္စာနှင့် ကရုဏာတရားကို တိုင်တည်၍ ဘေးအန္တရာယ် ငြိမ်းအေးစေရန် ရွတ်ဖတ်သော ပရိတ်သုတ်။",
   },
   {
     id: "dhajagga-sutta",
-    title: { my: "ဓဇဂ္ဂသုတ် — ပရိတ်ကြီး (Dhajagga Sutta)", en: "Dhajagga Sutta (Recollection of Triple Gem)" },
+    title: { my: "ပရိတ် ၇။ ဓဇဂ္ဂသုတ် (Dhajagga Sutta)", en: "Paritta 7. Dhajagga Sutta" },
     summaryMy: "ဘုရား၊ တရား၊ သံဃာ ဂုဏ်တော်များကို အောက်မေ့၍ ကြောက်ရွံ့မှု ကင်းစေသော ပရိတ်သုတ်။",
   },
   {
+    id: "atanatiya-sutta",
+    title: { my: "ပရိတ် ၈။ အာဋာနာဋိယသုတ် (Atanatiya Sutta)", en: "Paritta 8. Atanatiya Sutta" },
+    summaryMy: "ဘုရားရှင် ၇ ဆူအား ရိုသေစွာ ရှိခိုးပူဇော်၍ ဘေးကင်းငြိမ်းချမ်းစေရန် ရွတ်ဖတ်သော ပရိတ်သုတ်။",
+  },
+  {
+    id: "angulimala-sutta",
+    title: { my: "ပရိတ် ၉။ အင်္ဂုလိမာလသုတ် (Angulimala Sutta)", en: "Paritta 9. Angulimala Sutta" },
+    summaryMy: "အရှင်အင်္ဂုလိမာလ မထေရ်မြတ်၏ မေတ္တာသစ္စာဖြင့် ဘေးကင်းချမ်းသာစေရန် ရွတ်ဖတ်သော ပရိတ်သုတ်။",
+  },
+  {
     id: "bojjhanga-sutta",
-    title: { my: "ဗောဇ္ဈင်္ဂသုတ် — ပရိတ်ကြီး (Bojjhanga Sutta)", en: "Bojjhanga Sutta (7 Factors of Awakening)" },
+    title: { my: "ပရိတ် ၁၀။ ဗောဇ္ဈင်္ဂသုတ် (Bojjhanga Sutta)", en: "Paritta 10. Bojjhanga Sutta" },
     summaryMy: "ဗောဇ္ဈင် ၇ ပါးကို ပွားများအောက်မေ့၍ ကိုယ်စိတ်ကျန်းမာစေသော ပရိတ်သုတ်။",
   },
   {
     id: "pubbanha-sutta",
-    title: { my: "ပုဗ္ဗဏှသုတ် — ပရိတ်ကြီး (Pubbanha Sutta)", en: "Pubbanha Sutta (Auspicious Moments)" },
+    title: { my: "ပရိတ် ၁၁။ ပုဗ္ဗဏှသုတ် (Pubbanha Sutta)", en: "Paritta 11. Pubbanha Sutta" },
     summaryMy: "ကောင်းမှုကုသိုလ် ပြုကျင့်နေသော အချိန်တိုင်းသည်သာ မင်္ဂလာအချိန်ကောင်းဖြစ်ကြောင်း ဟောကြားသော ပရိတ်သုတ်။",
+  },
+  {
+    id: "mahasamaya-sutta",
+    title: { my: "မဟာသမယသုတ် (Mahasamaya Sutta — DN 20)", en: "Mahasamaya Sutta (Great Assembly — DN 20)" },
+    summaryMy: "မဟာဝုန်တောကြီး၌ နတ်ဗြဟ္မာအပေါင်းတို့ ငြိမ်းချမ်းစွာ စုဝေးဖူးမြော်ကြသည့် အထင်ရှားဆုံး သုတ္တန်ကြီး။",
   },
   {
     id: "dhp1-20",

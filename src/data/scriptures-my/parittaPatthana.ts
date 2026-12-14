@@ -424,6 +424,64 @@ export const LOCAL_BUDDHIST_TEXTS: Record<string, ScriptureResponse> = {
     ],
   },
 
+  "atanatiya-sutta": {
+    title: "အာဋာနာဋိယသုတ် (ပရိတ်ကြီး ၈ — ဘုရားရှင် ၇ ဆူ ရှိခိုးဂါထာ)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English (DN 32)",
+    source: "ဒီဃနိကာယ် — DN 32 (ပရိတ်ကြီး ၁၁ သုတ်)",
+    summaryMy:
+      "ဝိပဿီ၊ သိခီ၊ ဝေဿဘူ၊ ကကုသန်၊ ကောဏာဂုံ၊ ကဿပ၊ ဂေါတမ ဟူသော ဘုရားရှင် (၇) ဆူအား ရိုသေစွာ ရှိခိုးပူဇော်၍ နတ်မင်းကြီး (၄) ပါးတို့၏ စောင့်ရှောက်မှုဖြင့် ဘေးကင်းငြိမ်းချမ်းစေရန် ရွတ်ဖတ်သော ပရိတ်သုတ်ဖြစ်သည်။",
+    totalCount: 4,
+    items: [
+      {
+        number: "၁",
+        original: "ဝိပဿိဿ စ နမတ္ထု၊ စက္ခုမန္တဿ သိရီမတော။ သိခိဿပိ စ နမတ္ထု၊ သဗ္ဗဘူတာနုကမ္ပိနော။",
+        text: "ဉာဏ်မျက်စိနှင့် ကျက်သရေတော် ပြည့်စုံတော်မူသော ဝိပဿီမြတ်စွာဘုရားအား ရှိခိုးပါ၏။ သတ္တဝါအားလုံးကို သနားကြင်နာတော်မူသော သိခီမြတ်စွာဘုရားအား ရှိခိုးပါ၏။",
+        secondaryText: "Homage to Vipassi Buddha, radiant with wisdom; homage to Sikhi Buddha, compassionate toward all beings.",
+      },
+      {
+        number: "၂",
+        original: "ဝေဿဘုဿ စ နမတ္ထု၊ နှာတကဿ တပဿိနော။ နမတ္ထု ကကုသန္ဓဿ၊ မာရသေနာပမဒ္ဒိနော။",
+        text: "ကိလေသာကို ဆေးကြောတော်မူပြီးသော ဝေဿဘူမြတ်စွာဘုရားအား ရှိခိုးပါ၏။ မာရ်စစ်သည်ကို အောင်မြင်တော်မူသော ကကုသန်မြတ်စွာဘုရားအား ရှိခိုးပါ၏။",
+        secondaryText: "Homage to Vessabhu Buddha, purified and serene; homage to Kakusandha Buddha, victor over Mara's forces.",
+      },
+      {
+        number: "၃",
+        original: "ကောဏာဂမနဿ နမတ္ထု၊ ဗြာဟ္မဏဿ ဝုသီမတော။ ကဿပဿ စ နမတ္ထု၊ ဝိပ္ပမုတ္တဿ သဗ္ဗဓိ။",
+        text: "မကောင်းမှုကို ပယ်စွန့်ပြီးသော ကောဏာဂုံမြတ်စွာဘုရားအား ရှိခိုးပါ၏။ အလုံးစုံသော ကိလေသာတို့မှ လွတ်မြောက်တော်မူသော ကဿပမြတ်စွာဘုရားအား ရှိခိုးပါ၏။",
+        secondaryText: "Homage to Konagamana Buddha, accomplished in virtue; homage to Kassapa Buddha, freed from every bond.",
+      },
+      {
+        number: "၄",
+        original: "အင်္ဂီရသဿ နမတ္ထု၊ သကျပုတ္တဿ သိရီမတော။ ယော ဣမံ ဓမ္မံ ဒေသေသိ၊ သဗ္ဗဒုက္ခာပနူဒနံ။",
+        text: "ဆင်းရဲဒုက္ခအားလုံးကို ပယ်ဖျောက်နိုင်သည့် ဤတရားတော်ကို ဟောကြားတော်မူသော ကျက်သရေတော်နှင့် ပြည့်စုံသည့် ဂေါတမမြတ်စွာဘုရားအား ရှိခိုးပါ၏။",
+        secondaryText: "Homage to Gotama Buddha, the luminous sage of the Sakyas, who taught the Dhamma that dispels all suffering.",
+      },
+    ],
+  },
+
+  "angulimala-sutta": {
+    title: "အင်္ဂုလိမာလသုတ် (ပရိတ်ကြီး ၉ — မေတ္တာသစ္စာ)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English (MN 86)",
+    source: "မဇ္ဈိမနိကာယ် — MN 86 (ပရိတ်ကြီး ၁၁ သုတ်)",
+    summaryMy:
+      "အရှင်အင်္ဂုလိမာလ မထေရ်မြတ်က အရိယာဇာတ်၌ ဖြစ်ပြီးနောက် မည်သည့်သတ္တဝါကိုမျှ မညှဉ်းဆဲခဲ့သော မှန်ကန်သည့် သစ္စာစကားဖြင့် သတ္တဝါများ ဘေးကင်းချမ်းသာစေရန် မေတ္တာပို့သ ရွတ်ဆိုခဲ့သော ပရိတ်သုတ်ဖြစ်သည်။",
+    totalCount: 2,
+    items: [
+      {
+        number: "၁",
+        original: "ယတောဟံ ဘဂိနိ အရိယာယ ဇာတိယာ ဇာတော၊ နာဘိဇာနာမိ သဉ္စိစ္စ ပါဏံ ဇီဝိတာ ဝေါရောပေတာ။",
+        text: "နှမ... ငါသည် မြတ်သော အရိယာအဖြစ်သို့ ရောက်ရှိသည့်အချိန်မှစ၍ မည်သည့်သက်ရှိသတ္တဝါကိုမျှ စေတနာဖြင့် အသက်သတ်ဖြတ်ခြင်း မပြုခဲ့ဖူးပါ။",
+        secondaryText: "Sister, since I was born into the noble birth, I do not recall ever intentionally depriving any living being of life.",
+      },
+      {
+        number: "၂",
+        original: "တေန သစ္စေန သောတ္ထိ တေ ဟောတု၊ သောတ္ထိ ဂဗ္ဘဿ။",
+        text: "ထိုမှန်သော သစ္စာစကားကြောင့် သင်သည် ဘေးကင်းချမ်းသာပါစေ၊ သင်၏ ရင်သွေးငယ်သည်လည်း ဘေးကင်းချမ်းသာပါစေ။",
+        secondaryText: "By the power of this truth, may there be safety and well-being for you, and safety for the child.",
+      },
+    ],
+  },
+
   "bojjhanga-sutta": {
     title: "ဗောဇ္ဈင်္ဂသုတ် (ပရိတ်ကြီး — ကျန်းမာငြိမ်းချမ်းရေး)",
     subtitle: "Pali (Myanmar Script) • Burmese Translation • English (7 Factors of Awakening)",
@@ -466,6 +524,53 @@ export const LOCAL_BUDDHIST_TEXTS: Record<string, ScriptureResponse> = {
         original: "ပဒက္ခိဏံ ကာယကမ္မံ၊ ဝါစာကမ္မံ ပဒက္ခိဏံ။ ပဒက္ခိဏံ မနောကမ္မံ၊ ပဏီဓိ တေ ပဒက္ခိဏေ။",
         text: "ကောင်းမြတ်သော ကိုယ်အမူအရာ၊ နှုတ်အမူအရာ၊ စိတ်အမူအရာနှင့် ကောင်းသော ဆန္ဒတို့ကို ပြုကျင့်သူတို့သည် ချမ်းသာတိုးတက်ခြင်းကိုသာ ရရှိကြပေ၏။",
         secondaryText: "Righteous actions of body, speech, mind, and noble aspiration bring lasting harmony and well-being.",
+      },
+    ],
+  },
+
+  "mahasamaya-sutta": {
+    title: "မဟာသမယသုတ် (Mahasamaya Sutta — DN 20)",
+    subtitle: "Pali (Myanmar Script) • Burmese Translation • English (The Great Assembly)",
+    source: "ဒီဃနိကာယ် — မဟာဝဂ္ဂပါဠိ (DN 20)",
+    summaryMy:
+      "ကပိလဝတ်ပြည် မဟာဝုန်တောကြီး၌ ရဟန္တာ ၅၀၀ နှင့်အတူ သီတင်းသုံးနေတော်မူသော မြတ်စွာဘုရားရှင်ထံ စကြဝဠာတစ်သောင်းမှ နတ်ဗြဟ္မာအပေါင်းတို့ စုဝေးဖူးမြော်ကြသည့် ငြိမ်းချမ်းရေးနှင့် ညီညွတ်ရေးဆိုင်ရာ အထင်ရှားဆုံး သုတ္တန်ကြီးဖြစ်သည်။",
+    totalCount: 6,
+    items: [
+      {
+        number: "၁",
+        original: "ဧဝံ မေ သုတံ — ဧကံ သမယံ ဘဂဝါ သက္ကေသု ဝိဟရတိ ကပိလဝတ္ထုသ္မိံ မဟာဝနေ မဟတာ ဘိက္ခုသံဃေန သဒ္ဓိံ ပဉ္စမတ္တေဟိ ဘိက္ခုသတေဟိ သဗ္ဗေဟေဝ အရဟန္တေဟိ။",
+        text: "အကျွန်ုပ် ဤသို့ ကြားနာခဲ့ရပါသည် — အခါတစ်ပါး၌ မြတ်စွာဘုရားသည် သကျတိုင်း ကပိလဝတ်ပြည် မဟာဝုန်တောကြီး၌ အားလုံး ရဟန္တာချည်းဖြစ်ကုန်သော ရဟန်းငါးရာခန့် ပါဝင်သည့် ကြီးမားသော သံဃာ့အဖွဲ့နှင့်အတူ သီတင်းသုံးနေတော်မူ၏။",
+        secondaryText: "Thus have I heard: At one time the Blessed One was staying in the Great Forest near Kapilavatthu with a great gathering of five hundred monks, all of them arahants.",
+      },
+      {
+        number: "၂",
+        original: "မဟာသမယော ပဝနသ္မိံ၊ ဒေဝကာယာ သမာဂတာ။ အာဂတမှ ဣမံ ဓမ္မသမယံ၊ ဒက္ခိတာယေ အပရာဇိတသံဃံ။",
+        text: "မဟာဝုန်တောကြီးအတွင်း၌ ကြီးမားသော အစည်းအဝေးကြီး ဖြစ်ပေါ်နေ၏၊ နတ်ဗြဟ္မာအပေါင်းတို့ စုဝေးရောက်ရှိလာကြကုန်၏။ မည်သူမျှ မအောင်မြင်နိုင်သော ဤသံဃာတော်အပေါင်းကို ဖူးမြော်ရန် ဤတရားအစည်းအဝေးသို့ ငါတို့ ရောက်ရှိလာကြပါကုန်၏။",
+        secondaryText: "A great assembly has gathered in the forest; hosts of devas have come together to behold this unconquerable community of peace.",
+      },
+      {
+        number: "၃",
+        original: "တတြ ခေါ ဘိက္ခဝေ ဘဂဝါ ဘိက္ခူ အာမန္တေသိ — ယေဘုယျေန ဘိက္ခဝေ ဒသသု လောကဓာတူသု ဒေဝတာ သန္နိပတိတာ ဟောန္တိ တထာဂတံ ဒဿနာယ ဘိက္ခုသံဃဉ္စ။",
+        text: "ရဟန်းတို့... စကြဝဠာလောကဓာတ် တစ်သောင်းမှ နတ်ဗြဟ္မာအပေါင်းတို့သည် မြတ်စွာဘုရားနှင့် ရဟန်းသံဃာတော်ကို ဖူးမြော်ရန် ဤနေရာ၌ စုဝေးရောက်ရှိနေကြကုန်၏။",
+        secondaryText: "Monks, beings from ten thousand world-systems have assembled here in harmony to see the Tathagata and the Sangha.",
+      },
+      {
+        number: "၄",
+        original: "သဗ္ဗေ ဝိတက္ကာ ဝူပသန္တာ၊ မေတ္တစိတ္တေန သမာဂတာ။ ဘုမ္မာ စ အန္တလိက္ခာ စ၊ ဒေဝါ ဗြဟ္မာ စ သဗ္ဗသော။",
+        text: "မြေပြင်နေနတ်၊ ကောင်းကင်နေနတ်နှင့် ဗြဟ္မာအပေါင်းတို့သည် ကြမ်းတမ်းသော အကြံအစည်များ ငြိမ်းအေးလျက် မေတ္တာစိတ်ဖြင့် ငြိမ်းချမ်းစွာ စုဝေးရောက်ရှိလာကြကုန်၏။",
+        secondaryText: "Earth-dwelling spirits, sky devas, and brahmas alike gather with restless thoughts stilled, united in a spirit of loving-kindness.",
+      },
+      {
+        number: "၅",
+        original: "ယေ ကေစိ ဗုဒ္ဓံ သရဏံ ဂတာသေ၊ န တေ ဂမိဿန္တိ အပါယဘူမိံ။ ပဟာယ မာနုသံ ဒေဟံ၊ ဒေဝကာယံ ပရိပူရေဿန္တိ။",
+        text: "မြတ်စွာဘုရားကို ကိုးကွယ်ဆည်းကပ်ကြကုန်သော သူတို့သည် အပါယ်ဘုံသို့ မလားရောက်ကြကုန်။ လူ့ခန္ဓာကို စွန့်ပယ်ပြီးနောက် ကောင်းမြတ်သော သုဂတိဘုံသို့ ရောက်ရှိကြကုန်၏။",
+        secondaryText: "Those who take refuge in Awakening and walk in virtue will not fall into realms of woe, but attain states of peace and brightness.",
+      },
+      {
+        number: "၆",
+        original: "သဗ္ဗေ သတ္တာ သုခိတာ ဟောန္တု၊ အဝေရာ အဗျာပဇ္ဇာ အနီဃာ သုခီ အတ္တာနံ ပရိဟရန္တု။",
+        text: "မဟာသမယသုတ် နိဂုံးမေတ္တာ — စကြဝဠာအတွင်းရှိ သတ္တဝါအားလုံးတို့သည် ရန်ငြိုးကင်း၍ ကိုယ်စိတ်နှစ်ဖြာ ငြိမ်းချမ်းသာယာကြပါစေကုန်သတည်း။",
+        secondaryText: "Closing Blessing of Mahasamaya: May all beings across every realm live free from enmity, free from distress, and abide in lasting peace.",
       },
     ],
   },
