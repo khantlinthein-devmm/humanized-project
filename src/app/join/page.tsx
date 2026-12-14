@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, Clock, Send } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { CommunityStoriesSection } from "@/components/CommunityStoriesSection";
 
 export default function JoinPage() {
   const { locale, t } = useLanguage();
@@ -56,6 +57,12 @@ export default function JoinPage() {
     setSubmitted(false);
   };
 
+  const handleSelectShareStory = () => {
+    setSubmitted(false);
+    setInterest(2); // "Share a Real-Life Interfaith Story"
+    document.getElementById("join-form-section")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
       {/* Header */}
@@ -68,7 +75,7 @@ export default function JoinPage() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-8 lg:grid-cols-5">
+      <div id="join-form-section" className="mt-12 grid gap-8 lg:grid-cols-5">
         {/* Form */}
         <section className="rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-xs sm:p-8 lg:col-span-3">
           <h2 className="text-xl font-bold text-[var(--navy)]">
@@ -221,6 +228,8 @@ export default function JoinPage() {
           </div>
         </aside>
       </div>
+
+      <CommunityStoriesSection onSelectShareStory={handleSelectShareStory} />
     </div>
   );
 }

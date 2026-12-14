@@ -3,6 +3,7 @@
 import React from "react";
 import { Compass, Heart, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { FacilitatorKit } from "@/components/FacilitatorKit";
 
 export default function AboutPage() {
   const { t } = useLanguage();
@@ -78,6 +79,8 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      <FacilitatorKit />
     </div>
   );
 }

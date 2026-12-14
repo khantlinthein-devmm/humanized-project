@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { BookMarked, Filter } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { QuoteShareActions } from "@/components/QuoteShareActions";
 import {
   FAITH_NAMES,
   FaithId,
@@ -168,6 +169,7 @@ export default function TeachingsPage() {
                         <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
                           {entry.reflection[locale]}
                         </p>
+                        <QuoteShareActions entry={entry} />
                       </div>
                     </article>
                   ))}

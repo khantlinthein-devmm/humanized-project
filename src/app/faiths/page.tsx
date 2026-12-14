@@ -6,6 +6,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import { FAITH_PROFILES } from "@/data/faiths";
 import { FaithId } from "@/data/teachings";
 import { BuddhistPracticeStudio } from "@/components/BuddhistPracticeStudio";
+import { FaithInteractiveTools } from "@/components/FaithInteractiveTools";
+import { InterfaithCalendar } from "@/components/InterfaithCalendar";
 
 export default function FaithsPage() {
   const { locale, t } = useLanguage();
@@ -122,9 +124,15 @@ export default function FaithsPage() {
             </div>
           </div>
 
-          {activeFaith.id === "buddhism" && <BuddhistPracticeStudio />}
+          {activeFaith.id === "buddhism" ? (
+            <BuddhistPracticeStudio />
+          ) : (
+            <FaithInteractiveTools faithId={activeFaith.id} />
+          )}
         </section>
       </div>
+
+      <InterfaithCalendar />
 
       {/* Future Expansion Note */}
       <div className="mt-12 rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-sand)] p-6 text-center sm:p-8">
