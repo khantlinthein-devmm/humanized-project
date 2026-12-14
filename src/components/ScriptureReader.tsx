@@ -39,6 +39,7 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
   const [sidebarSearch, setSidebarSearch] = useState("");
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [verseSearch, setVerseSearch] = useState("");
+  const [fontScale, setFontScale] = useState<"sm" | "md" | "lg">("md");
 
   // Reader state
   const [data, setData] = useState<ScriptureResponse | null>(null);
@@ -406,18 +407,45 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
                     </p>
                   </div>
 
-                  {/* Verse Search */}
-                  <div className="relative w-full sm:w-56 shrink-0">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
-                    <input
-                      type="text"
-                      value={verseSearch}
-                      onChange={(e) => setVerseSearch(e.target.value)}
-                      placeholder={
-                        locale === "my" ? "အခန်းထဲတွင် ရှာရန်..." : "Filter verses..."
-                      }
-                      className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] py-2 pl-8 pr-3 text-xs text-[var(--navy)] outline-none focus:border-[var(--sage)]"
-                    />
+                  {/* Verse Search & Font Size */}
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <div className="inline-flex items-center rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] p-0.5 text-[11px] font-semibold text-[var(--navy)]">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFontScale((s) => (s === "lg" ? "md" : "sm"))
+                        }
+                        disabled={fontScale === "sm"}
+                        className="rounded-lg px-2 py-1 hover:bg-white disabled:opacity-40 cursor-pointer"
+                        aria-label="Decrease font size"
+                      >
+                        A-
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFontScale((s) => (s === "sm" ? "md" : "lg"))
+                        }
+                        disabled={fontScale === "lg"}
+                        className="rounded-lg px-2 py-1 hover:bg-white disabled:opacity-40 cursor-pointer"
+                        aria-label="Increase font size"
+                      >
+                        A+
+                      </button>
+                    </div>
+
+                    <div className="relative flex-1 sm:w-48 sm:flex-none">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                      <input
+                        type="text"
+                        value={verseSearch}
+                        onChange={(e) => setVerseSearch(e.target.value)}
+                        placeholder={
+                          locale === "my" ? "အခန်းထဲတွင် ရှာရန်..." : "Filter verses..."
+                        }
+                        className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] py-2 pl-8 pr-3 text-xs text-[var(--navy)] outline-none focus:border-[var(--sage)]"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -443,7 +471,15 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
                               {item.original}
                             </p>
                           )}
-                          <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--navy)] sm:text-base">
+                          <p
+                            className={`whitespace-pre-line leading-relaxed text-[var(--navy)] ${
+                              fontScale === "lg"
+                                ? "text-base sm:text-lg"
+                                : fontScale === "sm"
+                                  ? "text-xs sm:text-sm"
+                                  : "text-sm sm:text-base"
+                            }`}
+                          >
                             {item.text}
                           </p>
                           {item.secondaryText && (

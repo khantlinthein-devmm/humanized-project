@@ -6,12 +6,14 @@ import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   const links = [
     { href: "/", label: t.nav.home },
     { href: "/teachings", label: t.nav.teachings },
     { href: "/faiths", label: t.nav.faiths },
+    { href: "/scriptures", label: locale === "my" ? "ကျမ်းစာများ" : "Scriptures" },
+    { href: "/forum", label: locale === "my" ? "ဆွေးနွေးခန်း" : "Forum" },
     { href: "/about", label: t.nav.about },
     { href: "/join", label: t.nav.join },
   ];
