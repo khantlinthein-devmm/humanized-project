@@ -57,6 +57,27 @@ export const FAITH_PROFILES: FaithProfile[] = [
           en: "Practicing selfless giving and upholding ethical precepts that protect life, truth, and harmony.",
         },
       },
+      {
+        title: { my: "ဘုရားရှိခိုးခြင်းနှင့် ပရိတ်ရွတ်ဖတ်ခြင်း", en: "Daily Homage & Paritta Chanting" },
+        description: {
+          my: "မနက်နှင့် ညပိုင်းတွင် ပန်း၊ ရေချမ်း၊ ဆီမီးကပ်လှူ၍ ဘုရားဂုဏ်တော်များနှင့် ပရိတ်တော်များကို ငြိမ်းချမ်းစွာ ရွတ်ဖတ်ပူဇော်ခြင်း။",
+          en: "Offering flowers, water, and light at a home shrine while chanting protective verses (Paritta) for calm and goodwill.",
+        },
+      },
+      {
+        title: { my: "ဆွမ်းလောင်းလှူခြင်းနှင့် ဥပုသ်သီလစောင့်ခြင်း", en: "Alms Offering & Uposatha Observance" },
+        description: {
+          my: "နံနက်ခင်း ဆွမ်းလောင်းလှူခြင်းနှင့် လပြည့်လကွယ် ဥပုသ်နေ့များတွင် ရှစ်ပါးသီလစောင့်ထိန်း၍ တရားနာယူခြင်း။",
+          en: "Offering morning alms (Dana) and observing extra precepts, reflection, and Dhamma listening on full/new moon Uposatha days.",
+        },
+      },
+      {
+        title: { my: "အမျှပေးဝေခြင်း (Sharing Merit)", en: "Sharing Merit (Dedication of Goodwill)" },
+        description: {
+          my: "ကောင်းမှုကုသိုလ် ပြုလုပ်ပြီးတိုင်း မိမိ၏ ဝမ်းမြောက်မှုနှင့် ကုသိုလ်အဖို့ကို သတ္တဝါအားလုံးထံ မျှဝေပေးခြင်း။",
+          en: "Closing every good deed by dedicating its merit to all beings, wishing everyone peace and joy.",
+        },
+      },
     ],
   },
   {
