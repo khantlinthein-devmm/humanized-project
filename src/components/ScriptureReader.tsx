@@ -1,14 +1,16 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
   List,
-  Loader2,
+  Pause,
+  Play,
   Search,
   Share2,
+  Volume2,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -44,6 +46,51 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
   const [verseSearch, setVerseSearch] = useState("");
   const [fontScale, setFontScale] = useState<"sm" | "md" | "lg">("md");
   const [selectedVerse, setSelectedVerse] = useState<ScriptureVerseItem | null>(null);
+  const [playingIdx, setPlayingIdx] = useState<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const stopAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    setPlayingIdx(null);
+  };
+
+  useEffect(() => {
+    stopAudio();
+  }, [faith, surah, bibleBook, bibleChapter, sutta, gitaChapter]);
+
+  useEffect(() => {
+    return () => stopAudio();
+  }, []);
+
+  const playVerseAt = (index: number, autoAdvance = false) => {
+    if (!data || !data.items[index]?.audioUrl) return;
+    if (playingIdx === index && audioRef.current) {
+      stopAudio();
+      return;
+    }
+    stopAudio();
+    const audio = new Audio(data.items[index].audioUrl);
+    audioRef.current = audio;
+    setPlayingIdx(index);
+    audio.onended = () => {
+      if (autoAdvance && index + 1 < data.items.length && data.items[index + 1]?.audioUrl) {
+        playVerseAt(index + 1, true);
+      } else {
+        setPlayingIdx(null);
+        audioRef.current = null;
+      }
+    };
+    audio.onerror = () => {
+      setPlayingIdx(null);
+      audioRef.current = null;
+    };
+    audio.play().catch(() => {
+      setPlayingIdx(null);
+    });
+  };
 
   // Reader state
   const [data, setData] = useState<ScriptureResponse | null>(null);
@@ -470,6 +517,38 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
                   </p>
                 )}
 
+                {data.items.some((it) => it.audioUrl) && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-warm)] bg-[var(--sage-soft)]/70 px-4 py-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[var(--navy)]">
+                      <Volume2 className="h-4 w-4 text-[var(--sage-dark)]" />
+                      <span>
+                        {locale === "my"
+                          ? "စူရာဟ် အသံဖိုင် နားထောင်ရန် (Mishary Alafasy)"
+                          : "Listen to Surah Recitation (Mishary Alafasy)"}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        playingIdx !== null ? stopAudio() : playVerseAt(0, true)
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sage)] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[var(--sage-dark)] cursor-pointer"
+                    >
+                      {playingIdx !== null ? (
+                        <>
+                          <Pause className="h-3.5 w-3.5" />
+                          <span>{locale === "my" ? "ရပ်မည်" : "Stop Audio"}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="h-3.5 w-3.5" />
+                          <span>{locale === "my" ? "အစမှဖွင့်မည်" : "Play Surah"}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+
                 <div className="mt-6 space-y-4">
                   {filteredItems.map((item, idx) => (
                     <div
@@ -502,7 +581,30 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
                               {item.secondaryText}
                             </p>
                           )}
-                          <div className="pt-1">
+                          <div className="flex flex-wrap items-center gap-2 pt-1">
+                            {item.audioUrl && (
+                              <button
+                                type="button"
+                                onClick={() => playVerseAt(idx, false)}
+                                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition cursor-pointer ${
+                                  playingIdx === idx
+                                    ? "border-[var(--sage)] bg-[var(--sage)] text-white"
+                                    : "border-[var(--border-warm)] bg-white text-[var(--navy)] hover:border-[var(--sage)] hover:bg-[var(--sage-soft)]"
+                                }`}
+                              >
+                                {playingIdx === idx ? (
+                                  <>
+                                    <Pause className="h-3 w-3" />
+                                    <span>{locale === "my" ? "ရပ်ရန်" : "Pause"}</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Play className="h-3 w-3 text-[var(--sage)]" />
+                                    <span>{locale === "my" ? "အသံနားထောင်ရန်" : "Listen"}</span>
+                                  </>
+                                )}
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => setSelectedVerse(item)}

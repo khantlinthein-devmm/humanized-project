@@ -13,6 +13,7 @@ export interface ScriptureVerseItem {
   original?: string;
   text: string;
   secondaryText?: string;
+  audioUrl?: string;
 }
 
 export interface ScriptureResponse {
@@ -35,15 +36,16 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: "Invalid surah number" }, { status: 400 });
       }
       const res = await fetch(
-        `https://api.alquran.cloud/v1/surah/${surah}/editions/quran-uthmani,en.asad,my.ghazi`,
+        `https://api.alquran.cloud/v1/surah/${surah}/editions/quran-uthmani,en.asad,my.ghazi,ar.alafasy`,
         { next: { revalidate: 86400 } }
       );
       if (!res.ok) throw new Error("Failed to fetch Quran");
       const json = await res.json();
-      const [arEd, enEd, myEd] = json.data as [
+      const [arEd, enEd, myEd, audioEd] = json.data as [
         { englishName: string; name: string; ayahs: { numberInSurah: number; text: string }[] },
         { ayahs: { text: string }[] },
         { ayahs: { text: string }[] },
+        { ayahs: { audio?: string }[] },
       ];
 
       const items: ScriptureVerseItem[] = arEd.ayahs.map((ayah, idx) => ({
@@ -51,6 +53,7 @@ export async function GET(request: Request) {
         original: ayah.text,
         text: myEd?.ayahs?.[idx]?.text || enEd.ayahs[idx].text,
         secondaryText: enEd.ayahs[idx].text,
+        audioUrl: audioEd?.ayahs?.[idx]?.audio || undefined,
       }));
 
       const payload: ScriptureResponse = {

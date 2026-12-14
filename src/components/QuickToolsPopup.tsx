@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import {
+  CloudRain,
+  Music2,
   Pause,
   Play,
   RotateCcw,
@@ -9,12 +11,19 @@ import {
   Timer,
   Volume2,
   VolumeX,
+  Wind,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { playCalmBell } from "@/lib/calmBell";
+import {
+  AmbientMode,
+  setAmbientVolume,
+  startAmbient,
+  stopAmbient,
+} from "@/lib/ambientAudio";
 
-type ToolTab = "mala" | "tasbih" | "timer";
+type ToolTab = "mala" | "tasbih" | "timer" | "ambient";
 
 export function QuickToolsPopup() {
   const { locale } = useLanguage();
@@ -35,6 +44,29 @@ export function QuickToolsPopup() {
   const [remaining, setRemaining] = useState(180);
   const [running, setRunning] = useState(false);
   const [bellOn, setBellOn] = useState(true);
+
+  // Calm Ambient Sound (0 MB Web Audio)
+  const [ambientMode, setAmbientMode] = useState<AmbientMode | null>(null);
+  const [ambientVol, setAmbientVol] = useState(0.25);
+
+  useEffect(() => {
+    return () => stopAmbient();
+  }, []);
+
+  const handleToggleAmbient = (mode: AmbientMode) => {
+    if (ambientMode === mode) {
+      stopAmbient();
+      setAmbientMode(null);
+    } else {
+      startAmbient(mode, ambientVol);
+      setAmbientMode(mode);
+    }
+  };
+
+  const handleVolumeChange = (nextVol: number) => {
+    setAmbientVol(nextVol);
+    setAmbientVolume(nextVol);
+  };
 
   useEffect(() => {
     if (!running) return;
@@ -118,11 +150,12 @@ export function QuickToolsPopup() {
           </div>
 
           {/* Mini Tabs */}
-          <div className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-cream)] p-1 text-[11px] font-semibold">
+          <div className="mt-3 grid grid-cols-4 gap-1 rounded-xl bg-[var(--bg-cream)] p-1 text-[10px] font-semibold">
             {[
-              { id: "mala" as const, label: locale === "my" ? "ပုတီး ၁၀၈" : "Mala 108" },
+              { id: "mala" as const, label: locale === "my" ? "ပုတီး" : "Mala" },
               { id: "tasbih" as const, label: "Tasbih" },
-              { id: "timer" as const, label: locale === "my" ? "တရားထိုင်" : "Timer" },
+              { id: "timer" as const, label: locale === "my" ? "Timer" : "Timer" },
+              { id: "ambient" as const, label: locale === "my" ? "နောက်ခံသံ" : "Sound" },
             ].map((t) => (
               <button
                 key={t.id}
@@ -275,6 +308,76 @@ export function QuickToolsPopup() {
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
+              </div>
+            </div>
+          )}
+
+          {/* CALM AMBIENT SOUND (0 MB Web Audio) */}
+          {tab === "ambient" && (
+            <div className="mt-4 space-y-3">
+              <p className="text-[11px] text-[var(--text-muted)]">
+                {locale === "my"
+                  ? "တရားထိုင်ခြင်း၊ ကျမ်းစာဖတ်ခြင်းအတွက် ငြိမ်းချမ်းသော နောက်ခံအသံ (0 MB)"
+                  : "Soothing synthesized background audio for meditation & reading (0 MB)"}
+              </p>
+
+              <div className="space-y-2">
+                {[
+                  {
+                    id: "rain" as const,
+                    icon: CloudRain,
+                    label: locale === "my" ? "မိုးစက်သံ (Soft Rain)" : "Soft Rain",
+                  },
+                  {
+                    id: "bowl" as const,
+                    icon: Music2,
+                    label: locale === "my" ? "ကြေးစည် ငြိမ်းချမ်းသံ (Singing Bowl)" : "Singing Bowl Drone",
+                  },
+                  {
+                    id: "wind" as const,
+                    icon: Wind,
+                    label: locale === "my" ? "လေပြေညင်းသံ (Gentle Wind)" : "Gentle Wind",
+                  },
+                ].map((s) => {
+                  const Icon = s.icon;
+                  const active = ambientMode === s.id;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => handleToggleAmbient(s.id)}
+                      className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition cursor-pointer ${
+                        active
+                          ? "border-[var(--sage)] bg-[var(--sage)] text-white"
+                          : "border-[var(--border-warm)] bg-[var(--bg-cream)] text-[var(--navy)] hover:bg-[var(--sage-soft)]"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Icon className="h-4 w-4" />
+                        <span>{s.label}</span>
+                      </span>
+                      {active ? (
+                        <Pause className="h-3.5 w-3.5" />
+                      ) : (
+                        <Play className="h-3.5 w-3.5 opacity-70" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2 pt-1">
+                <Volume2 className="h-3.5 w-3.5 text-[var(--sage)]" />
+                <input
+                  type="range"
+                  min={0.05}
+                  max={0.5}
+                  step={0.05}
+                  value={ambientVol}
+                  onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                  aria-label="Ambient volume"
+                  className="h-1.5 flex-1 accent-[var(--sage)] cursor-pointer"
+                />
               </div>
             </div>
           )}
