@@ -6,6 +6,7 @@ import {
 } from "@/data/scriptureCatalog";
 import buddhismMy from "@/data/scriptures-my/buddhism.json";
 import hinduismMy from "@/data/scriptures-my/hinduism.json";
+import { LOCAL_BUDDHIST_TEXTS } from "@/data/scriptures-my/parittaPatthana";
 
 export interface ScriptureVerseItem {
   number: string;
@@ -131,7 +132,10 @@ export async function GET(request: Request) {
     }
 
     if (faith === "buddhism") {
-      const sutta = searchParams.get("sutta") || "dhp1-20";
+      const sutta = searchParams.get("sutta") || "patthana-24";
+      if (LOCAL_BUDDHIST_TEXTS[sutta]) {
+        return NextResponse.json(LOCAL_BUDDHIST_TEXTS[sutta]);
+      }
       const res = await fetch(
         `https://suttacentral.net/api/bilarasuttas/${encodeURIComponent(sutta)}/sujato`,
         { next: { revalidate: 86400 } }

@@ -22,7 +22,7 @@ export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: Fai
   const [surah, setSurah] = useState(1);
   const [bibleBook, setBibleBook] = useState("John");
   const [bibleChapter, setBibleChapter] = useState(1);
-  const [sutta, setSutta] = useState("dhp1-20");
+  const [sutta, setSutta] = useState("patthana-24");
   const [gitaChapter, setGitaChapter] = useState(1);
   const [gitaStart, setGitaStart] = useState(1);
 

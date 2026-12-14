@@ -198,6 +198,26 @@ export interface BuddhistSuttaItem {
 
 export const BUDDHIST_SUTTAS: BuddhistSuttaItem[] = [
   {
+    id: "patthana-24",
+    title: { my: "ပဋ္ဌာန်းတော် — ၂၄ ပစ္စည်း (Patthana 24 Paccaya)", en: "Patthana — 24 Conditional Relations" },
+    summaryMy: "အဘိဓမ္မာပိဋကတ်လာ ရုပ်နာမ်တို့ အချင်းချင်း ကျေးဇူးပြုပုံ ၂၄ ပစ္စည်း (ဟေတုပစ္စယော မှ အဝိဂတပစ္စယော အထိ) ပါဠိ + မြန်မာ + English အပြည့်အစုံ။",
+  },
+  {
+    id: "mangala-sutta",
+    title: { my: "မင်္ဂလသုတ် — မင်္ဂလာ ၃၈ ပါး (Mangala Sutta)", en: "Mangala Sutta (38 Blessings)" },
+    summaryMy: "ပရိတ်ကြီး ၁၁ သုတ်လာ ဘဝငြိမ်းချမ်းတိုးတက်ရေး မင်္ဂလာတရား ၃၈ ပါး ပါဠိ + မြန်မာ + English အပြည့်အစုံ။",
+  },
+  {
+    id: "snp1.8",
+    title: { my: "ကရဏီယမေတ္တသုတ် (Metta Sutta — ၁၀၀% မြန်မာပြန်)", en: "Karaniya Metta Sutta (Loving-Kindness)" },
+    summaryMy: "သတ္တဝါအားလုံးအပေါ် မိခင်က သားငယ်ကို စောင့်ရှောက်သကဲ့သို့ အတိုင်းအဆမရှိသော မေတ္တာပွားများရန် ဟောကြားထားသည်။",
+  },
+  {
+    id: "ratana-sutta",
+    title: { my: "ရတနသုတ် — ပရိတ်ကြီး (Ratana Sutta)", en: "Ratana Sutta (Jewel Discourse)" },
+    summaryMy: "ရတနာသုံးပါး၏ ဂုဏ်ကျေးဇူးဖြင့် သတ္တဝါအားလုံး ဘေးကင်းငြိမ်းချမ်းစေရန် မေတ္တာပို့သ ဟောကြားထားသော ပရိတ်သုတ်။",
+  },
+  {
     id: "dhp1-20",
     title: { my: "ဓမ္မပဒ — ယမကဝဂ် (ဂါထာ ၁–၂၀)", en: "Dhammapada 1–20: Pairs (Yamakavagga)" },
     summaryMy: "စိတ်သည် အရာရာ၏ ရှေ့ဆောင်ဖြစ်ကြောင်း၊ ရန်ကို ရန်ချင်း မတုံ့ပြန်ဘဲ မေတ္တာဖြင့်သာ ငြိမ်းအေးနိုင်ကြောင်း ဟောကြားထားသော အခန်းဖြစ်သည်။",
@@ -236,11 +256,6 @@ export const BUDDHIST_SUTTAS: BuddhistSuttaItem[] = [
     id: "dhp273-289",
     title: { my: "ဓမ္မပဒ — မဂ္ဂဝဂ် (ဂါထာ ၂၇၃–၂၈၉)", en: "Dhammapada 273–289: The Path" },
     summaryMy: "မဂ္ဂင်ရှစ်ပါး အကျင့်မြတ်လမ်းစဉ်သည် စိတ်နှလုံး ငြိမ်းအေးရာ အမှန်ကန်ဆုံး လမ်းကြောင်းဖြစ်ကြောင်း ဖော်ပြထားသည်။",
-  },
-  {
-    id: "snp1.8",
-    title: { my: "ကရဏီယမေတ္တသုတ် (Sutta Nipata 1.8)", en: "Karaniya Metta Sutta (Loving-Kindness)" },
-    summaryMy: "သတ္တဝါအားလုံးအပေါ် မိခင်က သားငယ်ကို စောင့်ရှောက်သကဲ့သို့ အတိုင်းအဆမရှိသော မေတ္တာပွားများရန် ဟောကြားထားသည်။",
   },
   {
     id: "sn56.11",
