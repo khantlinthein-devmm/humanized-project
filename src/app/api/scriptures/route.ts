@@ -149,10 +149,10 @@ export async function GET(request: Request) {
         .filter((k) => json.translation_text?.[k] || json.root_text?.[k])
         .map((k) => {
           const myText = mySuttaMap[k];
-          const enText = json.translation_text?.[k];
+          const enText = json.translation_text?.[k]?.replace(/<[^>]+>/g, "").trim();
           return {
             number: k.split(":")[1] || k,
-            original: json.root_text?.[k],
+            original: json.root_text?.[k]?.replace(/<[^>]+>/g, "").trim(),
             text: myText || enText || json.root_text?.[k] || "",
             secondaryText: myText && enText ? enText : undefined,
           };
