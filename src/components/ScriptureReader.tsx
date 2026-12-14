@@ -280,9 +280,9 @@ export function ScriptureReader({ initialFaith = "islam" }: { initialFaith?: Fai
             </div>
 
             <div className="mt-6 space-y-4">
-              {filteredItems.map((item) => (
+              {filteredItems.map((item, idx) => (
                 <div
-                  key={`${item.number}-${item.text.slice(0, 12)}`}
+                  key={`${idx}-${item.number}`}
                   className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)]/50 p-4 sm:p-5"
                 >
                   <div className="flex items-start gap-3">
