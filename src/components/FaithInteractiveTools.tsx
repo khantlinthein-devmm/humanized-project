@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Flame, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FaithId } from "@/data/teachings";
+import { playCalmBell } from "@/lib/calmBell";
 
 export function FaithInteractiveTools({ faithId }: { faithId: FaithId }) {
   const { locale } = useLanguage();
@@ -29,6 +30,7 @@ export function FaithInteractiveTools({ faithId }: { faithId: FaithId }) {
       setShantiSecs((prev) => {
         if (prev <= 1) {
           setShantiRunning(false);
+          playCalmBell();
           return 0;
         }
         return prev - 1;

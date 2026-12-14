@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Flame, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
+import { Flame, Pause, Play, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { playCalmBell } from "@/lib/calmBell";
 
 interface PagodaItem {
   id: string;
@@ -63,6 +64,7 @@ export function BuddhistPracticeStudio() {
   const [duration, setDuration] = useState(180);
   const [remaining, setRemaining] = useState(180);
   const [running, setRunning] = useState(false);
+  const [bellEnabled, setBellEnabled] = useState(true);
 
   useEffect(() => {
     if (!running) return;
@@ -70,13 +72,14 @@ export function BuddhistPracticeStudio() {
       setRemaining((prev) => {
         if (prev <= 1) {
           setRunning(false);
+          if (bellEnabled) playCalmBell();
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
     return () => window.clearInterval(interval);
-  }, [running]);
+  }, [running, bellEnabled]);
 
   const handleOfferHomage = (id: string) => {
     setOfferedIds((prev) => ({ ...prev, [id]: true }));
@@ -244,11 +247,30 @@ export function BuddhistPracticeStudio() {
         {/* Guided Meditation Timer */}
         <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-warm)] bg-white p-5">
           <div>
-            <h4 className="text-sm font-bold text-[var(--navy)]">
-              {locale === "my"
-                ? "တရားထိုင် အသက်ရှူ လေ့ကျင့်ခန်း (Meditation Timer)"
-                : "Guided Breathing & Meditation Timer"}
-            </h4>
+            <div className="flex items-center justify-between gap-2">
+              <h4 className="text-sm font-bold text-[var(--navy)]">
+                {locale === "my"
+                  ? "တရားထိုင် အသက်ရှူ လေ့ကျင့်ခန်း (Meditation Timer)"
+                  : "Guided Breathing & Meditation Timer"}
+              </h4>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !bellEnabled;
+                  setBellEnabled(next);
+                  if (next) playCalmBell();
+                }}
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-warm)] bg-[var(--bg-cream)] px-2.5 py-1 text-[10px] font-semibold text-[var(--navy)] cursor-pointer"
+                title={locale === "my" ? "ခေါင်းလောင်းသံ ဖွင့်/ပိတ်" : "Toggle completion bell"}
+              >
+                {bellEnabled ? (
+                  <Volume2 className="h-3 w-3 text-[var(--sage)]" />
+                ) : (
+                  <VolumeX className="h-3 w-3 text-[var(--text-muted)]" />
+                )}
+                <span>{bellEnabled ? (locale === "my" ? "အသံဖွင့်" : "Bell") : (locale === "my" ? "အသံပိတ်" : "Muted")}</span>
+              </button>
+            </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {TIMER_PRESETS.map((preset) => (
                 <button
