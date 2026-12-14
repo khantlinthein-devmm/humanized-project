@@ -26,14 +26,14 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-warm)] bg-[var(--bg-cream)]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
         {/* Brand */}
         <Link
           href="/"
-          className="flex items-center gap-3 group"
+          className="flex min-w-0 items-center gap-2.5 group sm:gap-3"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="relative h-10 w-10 overflow-hidden rounded-full border border-[var(--border-warm)] bg-white shadow-sm">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[var(--border-warm)] bg-white shadow-sm sm:h-10 sm:w-10">
             <Image
               src="/logo.png"
               alt="Agape Logo"
@@ -42,8 +42,8 @@ export function Navbar() {
               priority
             />
           </div>
-          <div className="flex flex-col">
-            <span className="text-lg font-semibold tracking-tight text-[var(--navy)] group-hover:text-[var(--sage)] transition-colors">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate text-base font-semibold tracking-tight text-[var(--navy)] group-hover:text-[var(--sage)] transition-colors sm:text-lg">
               {t.brand.name}
             </span>
             <span className="hidden text-[11px] text-[var(--text-muted)] sm:block">
@@ -73,10 +73,10 @@ export function Navbar() {
         </nav>
 
         {/* Auth, Language Toggle & Mobile Menu Button */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <Link
             href="/sanctuary"
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-3 sm:text-xs ${
               pathname === "/sanctuary"
                 ? "bg-[var(--navy)] text-white"
                 : user
@@ -100,11 +100,14 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLocale}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-warm)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--navy)] shadow-xs transition hover:border-[var(--sage)] hover:bg-[var(--sage-soft)] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-warm)] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[var(--navy)] shadow-xs transition hover:border-[var(--sage)] hover:bg-[var(--sage-soft)] cursor-pointer sm:gap-1.5 sm:px-3 sm:text-xs"
             aria-label="Switch language"
           >
             <Globe className="h-3.5 w-3.5 text-[var(--sage)]" />
-            <span>{locale === "my" ? "မြန်မာ | EN" : "EN | မြန်မာ"}</span>
+            <span className="sm:hidden">{locale === "my" ? "EN" : "မြန်မာ"}</span>
+            <span className="hidden sm:inline">
+              {locale === "my" ? "မြန်မာ | EN" : "EN | မြန်မာ"}
+            </span>
           </button>
 
           <button

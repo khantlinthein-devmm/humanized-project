@@ -16,6 +16,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -24,6 +25,7 @@ body {
   font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", "Pyidaungsu", "Myanmar Text", system-ui, -apple-system, sans-serif;
   line-height: 1.85;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 .font-serif-quote {

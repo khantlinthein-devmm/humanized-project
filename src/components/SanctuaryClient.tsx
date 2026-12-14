@@ -788,7 +788,7 @@ export function SanctuaryClient() {
                   ))}
                 </div>
 
-                <div className="mt-1 grid grid-cols-7 gap-1.5">
+                <div className="mt-1 grid grid-cols-7 gap-1 sm:gap-1.5">
                   {calendarDays.map((day, idx) => {
                     if (!day) return <div key={`empty-${idx}`} />;
                     const iso = toIsoDate(day);
@@ -802,7 +802,7 @@ export function SanctuaryClient() {
                         key={iso}
                         type="button"
                         onClick={() => setSelectedDate(iso)}
-                        className={`flex h-12 flex-col items-center justify-center rounded-xl border text-xs font-medium transition cursor-pointer ${
+                        className={`flex h-10 flex-col items-center justify-center rounded-xl border text-xs font-medium transition cursor-pointer sm:h-12 ${
                           isSelected
                             ? "border-[var(--sage)] bg-[var(--sage)] text-white shadow-xs"
                             : isToday

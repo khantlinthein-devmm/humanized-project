@@ -186,13 +186,13 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
   return (
     <div className="space-y-6">
       {/* Top Faith Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
         {FAITH_TABS.map((f) => (
           <button
             key={f}
             type="button"
             onClick={() => setFaith(f)}
-            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition cursor-pointer ${
+            className={`rounded-full px-3.5 py-2 text-xs font-semibold transition cursor-pointer sm:px-5 sm:py-2.5 sm:text-sm ${
               faith === f
                 ? "bg-[var(--sage)] text-white shadow-sm"
                 : "border border-[var(--border-warm)] bg-white text-[var(--navy)] hover:border-[var(--sage)] hover:bg-[var(--sage-soft)]"
@@ -352,22 +352,38 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
         {/* Right Reading Pane */}
         <section className="lg:col-span-8 xl:col-span-9">
           <div className="rounded-3xl border border-[var(--border-warm)] bg-white p-5 shadow-xs sm:p-8">
-            {/* Bible Chapter Strip */}
+            {/* Bible Chapter Strip (scrollable on mobile so Psalms 150 doesn't push verses down) */}
             {faith === "christianity" && (
               <div className="mb-5 border-b border-[var(--border-warm)] pb-4">
-                <p className="mb-2 text-xs font-semibold text-[var(--earth)]">
-                  {locale === "my"
-                    ? `${activeBibleBook.my} — အခန်းကြီး ရွေးချယ်ရန်`
-                    : `${activeBibleBook.name} — Select Chapter`}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-[var(--earth)]">
+                    {locale === "my"
+                      ? `${activeBibleBook.my} — အခန်းကြီး`
+                      : `${activeBibleBook.name} — Chapter`}
+                  </p>
+                  <select
+                    value={bibleChapter}
+                    onChange={(e) => setBibleChapter(Number(e.target.value))}
+                    aria-label="Select chapter"
+                    className="rounded-lg border border-[var(--border-warm)] bg-[var(--bg-cream)] px-2.5 py-1 text-xs font-semibold text-[var(--navy)] sm:hidden"
+                  >
+                    {Array.from({ length: activeBibleBook.chapters }, (_, i) => i + 1).map(
+                      (ch) => (
+                        <option key={ch} value={ch}>
+                          {locale === "my" ? `အခန်း ${ch}` : `Ch ${ch}`}
+                        </option>
+                      )
+                    )}
+                  </select>
+                </div>
+                <div className="flex gap-1.5 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible">
                   {Array.from({ length: activeBibleBook.chapters }, (_, i) => i + 1).map(
                     (ch) => (
                       <button
                         key={ch}
                         type="button"
                         onClick={() => setBibleChapter(ch)}
-                        className={`h-8 min-w-8 rounded-lg px-2 text-xs font-semibold transition cursor-pointer ${
+                        className={`h-8 min-w-8 shrink-0 rounded-lg px-2 text-xs font-semibold transition cursor-pointer ${
                           bibleChapter === ch
                             ? "bg-[var(--navy)] text-white"
                             : "border border-[var(--border-warm)] bg-[var(--bg-cream)] text-[var(--navy)] hover:bg-[var(--sage-soft)]"
@@ -464,11 +480,11 @@ export function ScriptureReader({ initialFaith = "buddhism" }: { initialFaith?: 
                       key={`${idx}-${item.number}`}
                       className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)]/50 p-4 sm:p-5"
                     >
-                      <div className="flex items-start gap-3">
-                        <span className="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-[var(--sage-soft)] px-2 text-xs font-bold text-[var(--sage-dark)]">
+                      <div className="flex items-start gap-2.5 sm:gap-3">
+                        <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[var(--sage-soft)] px-1.5 text-[11px] font-bold text-[var(--sage-dark)] sm:h-7 sm:min-w-7 sm:px-2 sm:text-xs">
                           {item.number}
                         </span>
-                        <div className="flex-1 space-y-2">
+                        <div className="min-w-0 flex-1 space-y-2 break-words">
                           {item.original && (
                             <p className="text-sm font-medium leading-relaxed text-[var(--earth)]">
                               {item.original}

@@ -426,7 +426,7 @@ export function ForumClient() {
             return (
               <article
                 key={post.id}
-                className="rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-xs"
+                className="rounded-3xl border border-[var(--border-warm)] bg-white p-4 shadow-xs sm:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">

@@ -258,7 +258,7 @@ export function SanctuaryMissions({
           </div>
 
           {/* 7-Day Flame Strip */}
-          <div className="mt-4 grid grid-cols-7 gap-1.5">
+          <div className="mt-4 grid grid-cols-7 gap-1 sm:gap-1.5">
             {stats.last7Days.map((d) => (
               <div
                 key={d.iso}
@@ -415,12 +415,12 @@ export function SanctuaryMissions({
                   ? "ဥပမာ - ညတိုင်း ပဋ္ဌာန်း ၁ ခေါက်ရွတ်မယ်..."
                   : "e.g. Recite Patthana once tonight..."
               }
-              className="flex-1 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-3.5 py-2 text-xs text-[var(--navy)] outline-none focus:border-[var(--sage)]"
+              className="min-w-0 flex-1 rounded-xl border border-[var(--border-warm)] bg-[var(--bg-cream)] px-3 py-2 text-xs text-[var(--navy)] outline-none focus:border-[var(--sage)]"
             />
             <button
               type="submit"
               disabled={addingMission}
-              className="inline-flex items-center gap-1 rounded-xl bg-[var(--sage)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--sage-dark)] disabled:opacity-60 cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[var(--sage)] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[var(--sage-dark)] disabled:opacity-60 cursor-pointer sm:px-4"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{locale === "my" ? "ထည့်မည်" : "Add"}</span>
