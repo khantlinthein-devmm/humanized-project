@@ -20,6 +20,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import { getSupabaseBrowser } from "@/lib/supabaseBrowser";
+import { SanctuaryMissions } from "@/components/SanctuaryMissions";
 
 interface PracticeLog {
   id?: string;
@@ -335,8 +336,8 @@ export function SanctuaryClient() {
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
             {locale === "my"
-              ? "အကောင့်မဝင်ဘဲ ပုံမှန် ကျမ်းစာများနှင့် ဆွေးနွေးခန်းများကို အခမဲ့ ဖတ်ရှုနိုင်ပါသည်။ Google အကောင့်ဖြင့် ဝင်ရောက်ပါက သင်တစ်ဦးတည်းသာ မြင်နိုင်သော ပြက္ခဒိန်၊ မှတ်စုများနှင့် နေ့စဉ်တရားထိုင် ပန်းတိုင်မှတ်တမ်းများကို အသုံးပြုနိုင်ပါမည်။"
-              : "All public teachings, scriptures, and community tools are open to everyone. Sign in with Google to unlock your private Calendar, Notes Journal, and Daily Practice Goal Tracker."}
+              ? "အကောင့်မဝင်ဘဲ ပုံမှန် ကျမ်းစာများနှင့် ဆွေးနွေးခန်းများကို အခမဲ့ ဖတ်ရှုနိုင်ပါသည်။ Google အကောင့်ဖြင့် ဝင်ရောက်ပါက Duolingo ပုံစံ နေ့စဉ် Streak များ၊ Mission များ၊ ကိုယ်ပိုင်ပြက္ခဒိန်နှင့် မှတ်စုများကို အသုံးပြုနိုင်ပါမည်။"
+              : "All public teachings, scriptures, and community tools are open to everyone. Sign in with Google to unlock Duolingo-style Streaks, Daily Missions, your private Calendar, and Notes Journal."}
           </p>
 
           <button
@@ -405,6 +406,14 @@ export function SanctuaryClient() {
           <span>{locale === "my" ? "ထွက်မည်" : "Sign Out"}</span>
         </button>
       </div>
+
+      {/* Duolingo-style Streaks, XP Level & Missions */}
+      <SanctuaryMissions
+        todayLog={todayLog}
+        recentLogs={recentLogs}
+        notesCount={notes.length}
+        eventsCount={events.length}
+      />
 
       {/* Tabs */}
       <div className="flex flex-wrap gap-2">
