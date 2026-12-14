@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #faf8f4;
+  --bg-sand: #f2ede3;
+  --surface: #ffffff;
+  --sage: #4f6f52;
+  --sage-dark: #3a543d;
+  --sage-soft: #e9efe9;
+  --navy: #243447;
+  --earth: #8b6f47;
+  --border-warm: #e4ddd0;
+  --text-main: #232a27;
+  --text-muted: #5a635e;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", "Noto Sans Myanmar", "Pyidaungsu", "Myanmar Text", system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+}
+
+.font-serif-quote {
+  font-family: "Lora", "Noto Sans Myanmar", "Pyidaungsu", Georgia, serif;
+}

@@ -1,0 +1,120 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Globe, Menu, X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const { locale, toggleLocale, t } = useLanguage();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { href: "/", label: t.nav.home },
+    { href: "/teachings", label: t.nav.teachings },
+    { href: "/faiths", label: t.nav.faiths },
+    { href: "/about", label: t.nav.about },
+    { href: "/join", label: t.nav.join },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-[var(--border-warm)] bg-[var(--bg-cream)]/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        {/* Brand */}
+        <Link
+          href="/"
+          className="flex items-center gap-3 group"
+          onClick={() => setMobileOpen(false)}
+        >
+          <div className="relative h-10 w-10 overflow-hidden rounded-full border border-[var(--border-warm)] bg-white shadow-sm">
+            <Image
+              src="/logo.png"
+              alt="Humanized Logo"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-lg font-semibold tracking-tight text-[var(--navy)] group-hover:text-[var(--sage)] transition-colors">
+              {t.brand.name}
+            </span>
+            <span className="hidden text-[11px] text-[var(--text-muted)] sm:block">
+              {t.brand.tagline}
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main Navigation">
+          {navItems.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-[var(--sage)] text-white shadow-sm"
+                    : "text-[var(--navy)] hover:bg-[var(--sage-soft)] hover:text-[var(--sage-dark)]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Language Toggle & Mobile Menu Button */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleLocale}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-warm)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--navy)] shadow-xs transition hover:border-[var(--sage)] hover:bg-[var(--sage-soft)] cursor-pointer"
+            aria-label="Switch language"
+          >
+            <Globe className="h-3.5 w-3.5 text-[var(--sage)]" />
+            <span>{locale === "my" ? "မြန်မာ | EN" : "EN | မြန်မာ"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-lg border border-[var(--border-warm)] bg-white p-2 text-[var(--navy)] md:hidden cursor-pointer"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Nav */}
+      {mobileOpen && (
+        <nav className="border-t border-[var(--border-warm)] bg-[var(--bg-cream)] px-4 py-3 md:hidden">
+          <div className="flex flex-col gap-1.5">
+            {navItems.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-[var(--sage)] text-white"
+                      : "text-[var(--navy)] hover:bg-[var(--sage-soft)]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}

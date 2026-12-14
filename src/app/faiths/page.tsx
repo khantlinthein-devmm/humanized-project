@@ -1,0 +1,113 @@
+"use client";
+
+import React from "react";
+import { CheckCircle2, Info, Sparkles } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import { FAITH_PROFILES } from "@/data/faiths";
+
+export default function FaithsPage() {
+  const { locale, t } = useLanguage();
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      {/* Header */}
+      <div className="mx-auto max-w-3xl text-center">
+        <h1 className="text-3xl font-bold text-[var(--navy)] sm:text-4xl">
+          {t.faithsPage.title}
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+          {t.faithsPage.subtitle}
+        </p>
+      </div>
+
+      {/* Faith Profiles */}
+      <div className="mt-12 space-y-8">
+        {FAITH_PROFILES.map((faith) => (
+          <section
+            key={faith.id}
+            className="rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-xs sm:p-8"
+          >
+            <div className="border-b border-[var(--border-warm)] pb-5">
+              <h2 className="text-2xl font-bold text-[var(--navy)]">
+                {faith.name[locale]}
+              </h2>
+              <p className="mt-1 text-sm font-medium text-[var(--sage-dark)]">
+                {faith.subtitle[locale]}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+                {faith.overview[locale]}
+              </p>
+            </div>
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-3">
+              {/* Core Values & Respectful Note */}
+              <div className="space-y-5 lg:col-span-1">
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
+                    {t.faithsPage.coreValuesLabel}
+                  </h3>
+                  <ul className="mt-3 space-y-2">
+                    {faith.coreValues[locale].map((value) => (
+                      <li
+                        key={value}
+                        className="flex items-center gap-2 text-sm font-medium text-[var(--navy)]"
+                      >
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--sage)]" />
+                        <span>{value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)] p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--navy)]">
+                    <Info className="h-3.5 w-3.5 text-[var(--sage)]" />
+                    <span>{t.faithsPage.respectfulNoteLabel}</span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                    {faith.respectfulNote[locale]}
+                  </p>
+                </div>
+              </div>
+
+              {/* Practical Activities / Practices */}
+              <div className="lg:col-span-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
+                  {t.faithsPage.practicesLabel}
+                </h3>
+                <div className="mt-3 grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                  {faith.practices.map((practice) => (
+                    <div
+                      key={practice.title.en}
+                      className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)]/70 p-4"
+                    >
+                      <h4 className="text-sm font-semibold text-[var(--navy)]">
+                        {practice.title[locale]}
+                      </h4>
+                      <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                        {practice.description[locale]}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {/* Future Expansion Note */}
+      <div className="mt-12 rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-sand)] p-6 text-center sm:p-8">
+        <div className="mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--sage)] shadow-xs">
+          <Sparkles className="h-5 w-5" />
+        </div>
+        <h3 className="text-lg font-semibold text-[var(--navy)]">
+          {t.faithsPage.comingSoonTitle}
+        </h3>
+        <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+          {t.faithsPage.comingSoonDesc}
+        </p>
+      </div>
+    </div>
+  );
+}
