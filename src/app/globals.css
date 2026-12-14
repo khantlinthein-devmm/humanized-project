@@ -24,3 +24,8 @@ body {
 .font-serif-quote {
   font-family: "Lora", "Noto Sans Myanmar", "Pyidaungsu", Georgia, serif;
 }
+
+*:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}

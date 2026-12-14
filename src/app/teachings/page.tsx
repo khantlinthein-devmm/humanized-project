@@ -54,6 +54,7 @@ export default function TeachingsPage() {
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
+                aria-pressed={selectedTopic === "all"}
                 onClick={() => setSelectedTopic("all")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                   selectedTopic === "all"
@@ -67,6 +68,7 @@ export default function TeachingsPage() {
                 <button
                   key={topicId}
                   type="button"
+                  aria-pressed={selectedTopic === topicId}
                   onClick={() => setSelectedTopic(topicId)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                     selectedTopic === topicId
@@ -89,6 +91,7 @@ export default function TeachingsPage() {
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
+                aria-pressed={selectedFaith === "all"}
                 onClick={() => setSelectedFaith("all")}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                   selectedFaith === "all"
@@ -102,6 +105,7 @@ export default function TeachingsPage() {
                 <button
                   key={faithId}
                   type="button"
+                  aria-pressed={selectedFaith === faithId}
                   onClick={() => setSelectedFaith(faithId)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                     selectedFaith === faithId
@@ -173,6 +177,16 @@ export default function TeachingsPage() {
           })
         )}
       </div>
+
+      {/* Scriptural Accuracy Note */}
+      <aside className="mt-14 rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-sand)] p-6">
+        <h3 className="text-sm font-semibold text-[var(--navy)]">
+          {t.teachingsPage.accuracyTitle}
+        </h3>
+        <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
+          {t.teachingsPage.accuracyDesc}
+        </p>
+      </aside>
     </div>
   );
 }

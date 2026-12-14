@@ -45,6 +45,8 @@ export const TRANSLATIONS: Record<
       allFaiths: string;
       sourceLabel: string;
       emptyState: string;
+      accuracyTitle: string;
+      accuracyDesc: string;
     };
     faithsPage: {
       title: string;
@@ -138,6 +140,9 @@ export const TRANSLATIONS: Record<
       allFaiths: "ဘာသာအားလုံး",
       sourceLabel: "စာကိုး",
       emptyState: "ရွေးချယ်ထားသော စစ်ထုတ်မှုအတွက် အဆုံးအမ မတွေ့ရှိပါ။",
+      accuracyTitle: "ကျမ်းဂန်ကိုးကားချက် တိကျမှုဆိုင်ရာ မှတ်ချက်",
+      accuracyDesc:
+        "ဖော်ပြထားသော ကျမ်းဂန်အဆုံးအမများကို ယုံကြည်စိတ်ချရသော ဘာသာပြန်များမှ ကိုးကားထားပါသည်။ ဘာသာရေးဆိုင်ရာ စကားရပ် သို့မဟုတ် စာကိုးတစ်ခုခုကို ပြင်ဆင်ဖြည့်စွက်လိုပါက Join & Connect စာမျက်နှာမှတစ်ဆင့် အကြံပြုပေးနိုင်ပါသည်။",
     },
     faithsPage: {
       title: "ဘာသာတရားနှင့် ကွဲပြားမှုများ",
@@ -267,6 +272,9 @@ export const TRANSLATIONS: Record<
       allFaiths: "All Faiths",
       sourceLabel: "Source",
       emptyState: "No teachings match the selected filter.",
+      accuracyTitle: "Note on Scriptural Accuracy",
+      accuracyDesc:
+        "All passages are drawn from recognized translations and cited with their chapter or verse. If you notice any phrasing or reference that could be refined by a scholar or practitioner, please share feedback via Join & Connect.",
     },
     faithsPage: {
       title: "Faiths & Diversity",

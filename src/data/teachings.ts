@@ -342,4 +342,278 @@ export const TEACHINGS: TeachingEntry[] = [
       en: "Forgiveness is the hallmark of a courageous and steady heart.",
     },
   },
+
+  // ADDITIONAL ENTRIES FOR DEEPER COVERAGE (2 per faith per topic)
+  {
+    id: "comp-buddhism-2",
+    topic: "compassion",
+    faith: "buddhism",
+    quote: {
+      my: "သတ္တဝါအားလုံးတို့သည် ဘေးရန်ကင်းကြပါစေ၊ စိတ်ဆင်းရဲခြင်း ကင်းကြပါစေ၊ ကိုယ်ဆင်းရဲခြင်း ကင်းကြပါစေ၊ ချမ်းသာစွာ နေနိုင်ကြပါစေ။",
+      en: "May all beings be free from danger, free from mental suffering, free from physical pain, and live in happiness.",
+    },
+    source: {
+      my: "မေတ္တာဘာဝနာ (ဝိသုဒ္ဓိမဂ် ၉)",
+      en: "Metta Bhavana (Visuddhimagga IX)",
+    },
+    reflection: {
+      my: "နေ့စဉ် မေတ္တာပို့သခြင်းသည် မိမိနှင့် ပတ်ဝန်းကျင်ကြားရှိ တင်းမာမှုများကို ပျော့ပျောင်းစေသည်။",
+      en: "Daily loving-kindness meditation softens barriers between ourselves and others.",
+    },
+  },
+  {
+    id: "comp-christianity-2",
+    topic: "compassion",
+    faith: "christianity",
+    quote: {
+      my: "အချင်းချင်း တစ်ယောက်ကိုတစ်ယောက် ချစ်ကြလော့။ ငါသည် သင်တို့ကို ချစ်သကဲ့သို့ သင်တို့သည်လည်း အချင်းချင်း ချစ်ကြလော့။",
+      en: "A new command I give you: Love one another. As I have loved you, so you must love one another.",
+    },
+    source: {
+      my: "ရှင်ယောဟန်ခရစ်ဝင် ၁၃:၃၄",
+      en: "John 13:34",
+    },
+    reflection: {
+      my: "စာနာမှုနှင့် မေတ္တာသည် ယုံကြည်သူတို့၏ အထင်ရှားဆုံး လက္ခဏာဖြစ်သည်။",
+      en: "Active love for one another is the defining mark of a compassionate life.",
+    },
+  },
+  {
+    id: "comp-islam-2",
+    topic: "compassion",
+    faith: "islam",
+    quote: {
+      my: "အလ္လာဟ်အရှင်မြတ်သည် တရားမျှတမှုကိုလည်းကောင်း၊ ကောင်းမြတ်သော ကြင်နာမှု (Ihsan) ကိုလည်းကောင်း၊ ဆွေမျိုးသားချင်းများအား ပေးကမ်းကူညီမှုကိုလည်းကောင်း အမိန့်ပေးတော်မူ၏။",
+      en: "Indeed, God commands justice, excellence in kindness (Ihsan), and giving to relatives and those in need.",
+    },
+    source: {
+      my: "ကျမ်းတော်မြတ်ကုရ်အာန် ၁၆:၉၀",
+      en: "The Holy Quran 16:90",
+    },
+    reflection: {
+      my: "တရားမျှတမှုနှင့် ကြင်နာမှု (Ihsan) သည် အမြဲတမ်း အတူယှဉ်တွဲနေရမည့် တန်ဖိုးများဖြစ်သည်။",
+      en: "Justice paired with generous kindness (Ihsan) sustains a caring society.",
+    },
+  },
+  {
+    id: "comp-hinduism-2",
+    topic: "compassion",
+    faith: "hinduism",
+    quote: {
+      my: "သတ္တဝါအားလုံးတို့၌ မိမိကိုယ်ကို မြင်၍၊ မိမိကိုယ်၌လည်း သတ္တဝါအားလုံးကို မြင်နိုင်သူသည် မည်သူ့ကိုမျှ မမုန်းတီးတော့ပေ။",
+      en: "One who sees all beings in the Self, and the Self in all beings, feels no hatred toward anyone.",
+    },
+    source: {
+      my: "ဣသဥပနိသျှဒ် ဂါထာ ၆",
+      en: "Isha Upanishad, Verse 6",
+    },
+    reflection: {
+      my: "လူသားအားလုံး တစ်သားတည်း ဆက်နွှယ်နေကြောင်း သိမြင်ခြင်းက မေတ္တာကို မွေးဖွားပေးသည်။",
+      en: "Recognizing our shared unity dissolves fear and awakens deep empathy.",
+    },
+  },
+  {
+    id: "peace-buddhism-2",
+    topic: "peace",
+    faith: "buddhism",
+    quote: {
+      my: "အမျက်ဒေါသကို မေတ္တာဖြင့် အောင်နိုင်ရာ၏။ မကောင်းမှုကို ကောင်းမှုဖြင့် အောင်နိုင်ရာ၏။",
+      en: "Overcome anger by non-anger; overcome evil by good.",
+    },
+    source: {
+      my: "ဓမ္မပဒ ဂါထာ ၂၂၃",
+      en: "Dhammapada, Verse 223",
+    },
+    reflection: {
+      my: "စိတ်၏ တည်ငြိမ်မှုဖြင့် ဒေါသကို တုံ့ပြန်ခြင်းသည် ငြိမ်းချမ်းရေးကို ထိန်းသိမ်းပေးသည်။",
+      en: "Meeting anger with calm goodwill breaks cycles of conflict.",
+    },
+  },
+  {
+    id: "peace-christianity-2",
+    topic: "peace",
+    faith: "christianity",
+    quote: {
+      my: "သင်တို့သည် တတ်နိုင်သမျှ လူအပေါင်းတို့နှင့် ငြိမ်းချမ်းစွာ နေထိုင်ကြလော့။",
+      en: "If it is possible, as far as it depends on you, live at peace with everyone.",
+    },
+    source: {
+      my: "ရောမဩဝါဒစာ ၁၂:၁၈",
+      en: "Romans 12:18",
+    },
+    reflection: {
+      my: "ငြိမ်းချမ်းစွာ အတူနေထိုင်ရေးအတွက် မိမိဘက်မှ တာဝန်ယူကြိုးပမ်းရန် တိုက်တွန်းထားသည်။",
+      en: "Each person has a share of responsibility in keeping peace within the community.",
+    },
+  },
+  {
+    id: "peace-islam-2",
+    topic: "peace",
+    faith: "islam",
+    quote: {
+      my: "ကရုဏာရှင်၏ ကျွန်တော်မျိုးများသည် မြေပြင်ပေါ်၌ နှိမ့်ချစွာ လျှောက်လှမ်းကြ၍၊ မသိနားမလည်သူများက ရိုင်းစိုင်းစွာ ပြောဆိုလာလျှင်ပင် 'ငြိမ်းချမ်းပါစေ (Salam)' ဟုသာ တုံ့ပြန်ကြ၏။",
+      en: "The servants of the Most Merciful are those who walk upon the earth in humility, and when the harsh address them, they reply with words of peace (Salam).",
+    },
+    source: {
+      my: "ကျမ်းတော်မြတ်ကုရ်အာန် ၂၅:၆၃",
+      en: "The Holy Quran 25:63",
+    },
+    reflection: {
+      my: "နှိမ့်ချခြင်းနှင့် ငြိမ်းချမ်းသော စကားလုံးများသည် ရန်လိုမှုကို အေးငြိမ်းစေသည်။",
+      en: "Humility and peaceful speech calm tension even in difficult moments.",
+    },
+  },
+  {
+    id: "peace-hinduism-2",
+    topic: "peace",
+    faith: "hinduism",
+    quote: {
+      my: "အတူတကွ လျှောက်လှမ်းကြပါစို့၊ အတူတကွ စကားပြောဆိုကြပါစို့၊ ကျွန်ုပ်တို့၏ စိတ်နှလုံးများသည် ညီညွတ်မှု၌ တည်ရှိကြပါစေ။",
+      en: "Walk together, speak together, let your minds be united in harmony.",
+    },
+    source: {
+      my: "ရိဂ်ဝေဒ ၁၀.၁၉၁.၂",
+      en: "Rigveda 10.191.2",
+    },
+    reflection: {
+      my: "အပြန်အလှန် နားထောင်ခြင်းနှင့် စည်းလုံးညီညွတ်မှုသည် ငြိမ်းချမ်းသော အသိုင်းအဝိုင်း၏ အခြေခံဖြစ်သည်။",
+      en: "Harmony grows when communities walk and dialogue together in mutual respect.",
+    },
+  },
+  {
+    id: "int-buddhism-2",
+    topic: "integrity",
+    faith: "buddhism",
+    quote: {
+      my: "မိမိကိုယ်ကိုသာ မိမိ၏ ကိုးကွယ်ရာ ဖြစ်၏။ မိမိကိုယ်ကို ကောင်းစွာ ဆုံးမနိုင်သူသည် ရခဲသော ကိုးကွယ်ရာကို ရရှိပေ၏။",
+      en: "One is indeed one's own refuge; by taming oneself well, one attains a refuge hard to find.",
+    },
+    source: {
+      my: "ဓမ္မပဒ ဂါထာ ၁၆၀",
+      en: "Dhammapada, Verse 160",
+    },
+    reflection: {
+      my: "မိမိ၏ စိတ်နှင့် အပြုအမူကို တာဝန်ယူထိန်းကျောင်းခြင်းသည် သမာဓိတရား၏ အနှစ်သာရဖြစ်သည်။",
+      en: "Personal accountability and self-discipline form the bedrock of moral integrity.",
+    },
+  },
+  {
+    id: "int-christianity-2",
+    topic: "integrity",
+    faith: "christianity",
+    quote: {
+      my: "တရားမျှတစွာ ကျင့်ခြင်း၊ ကရုဏာကို နှစ်သက်ခြင်းနှင့် သင်၏ ဘုရားသခင်ရှေ့၌ နှိမ့်ချစွာ လျှောက်လှမ်းခြင်းမှတစ်ပါး အဘယ်အရာကို တောင်းဆိုတော်မူသနည်း။",
+      en: "What does the Lord require of you? To act justly and to love mercy and to walk humbly with your God.",
+    },
+    source: {
+      my: "မိက္ခာအနာဂတ္တိကျမ်း ၆:၈",
+      en: "Micah 6:8",
+    },
+    reflection: {
+      my: "တရားမျှတမှု၊ ကရုဏာနှင့် နှိမ့်ချမှုတို့သည် ဖြောင့်မတ်သော ဘဝနေထိုင်မှုကို ဖော်ညွှန်းသည်။",
+      en: "Justice, mercy, and humility together define a life of integrity.",
+    },
+  },
+  {
+    id: "int-islam-2",
+    topic: "integrity",
+    faith: "islam",
+    quote: {
+      my: "အို ယုံကြည်သူအပေါင်းတို့... မိမိကိုယ်တိုင် သို့မဟုတ် မိဘဆွေမျိုးများနှင့် ဆန့်ကျင်နေလျှင်ပင် တရားမျှတမှုဘက်မှ ခိုင်မာစွာ ရပ်တည်သက်သေခံကြလော့။",
+      en: "O you who believe, stand firm for justice as witnesses to God, even if it be against yourselves or your own parents and relatives.",
+    },
+    source: {
+      my: "ကျမ်းတော်မြတ်ကုရ်အာန် ၄:၁၃၅",
+      en: "The Holy Quran 4:135",
+    },
+    reflection: {
+      my: "ဘက်လိုက်မှုမရှိဘဲ အမှန်တရားနှင့် တရားမျှတမှုဘက်မှ ရပ်တည်ခြင်းသည် စစ်မှန်သော သမာဓိဖြစ်သည်။",
+      en: "True integrity means upholding fairness without favoritism.",
+    },
+  },
+  {
+    id: "int-hinduism-2",
+    topic: "integrity",
+    faith: "hinduism",
+    quote: {
+      my: "အမှန်တရားသည်သာ အောင်နိုင်၏၊ မုသားသည် မအောင်နိုင်ပေ။",
+      en: "Truth alone triumphs, not falsehood.",
+    },
+    source: {
+      my: "မုဏ္ဍကဥပနိသျှဒ် ၃.၁.၆ (Satyameva Jayate)",
+      en: "Mundaka Upanishad 3.1.6 (Satyameva Jayate)",
+    },
+    reflection: {
+      my: "ရိုးသားဖြောင့်မတ်မှုနှင့် သစ္စာတရားသည် ရေရှည်တည်တံ့သော ယုံကြည်မှုကို တည်ဆောက်ပေးသည်။",
+      en: "Honesty and truthfulness build enduring trust across communities.",
+    },
+  },
+  {
+    id: "forg-buddhism-2",
+    topic: "forgiveness",
+    faith: "buddhism",
+    quote: {
+      my: "'သူသည် ငါ့ကို ဆဲရေးခဲ့၏၊ ရိုက်နှက်ခဲ့၏' ဟု အငြိုးအတေး မထားသူတို့၌ ရန်ငြိုးသည် ငြိမ်းအေးသွား၏။",
+      en: "Those who do not harbor resentment—thinking 'he abused me, he struck me'—in them hatred is pacified.",
+    },
+    source: {
+      my: "ဓမ္မပဒ ဂါထာ ၄",
+      en: "Dhammapada, Verse 4",
+    },
+    reflection: {
+      my: "အတိတ်က နာကျင်မှုများကို စွန့်လွှတ်နိုင်ခြင်းသည် မိမိစိတ်ကို လွတ်မြောက်စေသည်။",
+      en: "Letting go of past grievances frees the mind from carrying ongoing pain.",
+    },
+  },
+  {
+    id: "forg-christianity-2",
+    topic: "forgiveness",
+    faith: "christianity",
+    quote: {
+      my: "သင်တို့သည် သူတစ်ပါး၏ အပြစ်ကို လွှတ်လျှင် ကောင်းကင်ဘုံ၌ ရှိတော်မူသော သင်တို့အဘသည်လည်း သင်တို့၏ အပြစ်ကို လွှတ်တော်မူလိမ့်မည်။",
+      en: "For if you forgive other people when they sin against you, your heavenly Father will also forgive you.",
+    },
+    source: {
+      my: "ရှင်မဿဲခရစ်ဝင် ၆:၁၄",
+      en: "Matthew 6:14",
+    },
+    reflection: {
+      my: "ခွင့်လွှတ်ခြင်းသည် မိမိနှင့် အခြားသူနှစ်ဦးလုံးကို ဝန်ထုပ်ဝန်ပိုးမှ လွတ်မြောက်စေသည်။",
+      en: "Forgiveness is a gift that liberates both the giver and the receiver.",
+    },
+  },
+  {
+    id: "forg-islam-2",
+    topic: "forgiveness",
+    faith: "islam",
+    quote: {
+      my: "အမျက်ဒေါသကို ထိန်းချုပ်နိုင်သူများနှင့် လူသားများအပေါ် ခွင့်လွှတ်တတ်သူများကို အလ္လာဟ်အရှင်မြတ်သည် ချစ်မြတ်နိုးတော်မူ၏။",
+      en: "God loves those who restrain their anger and who pardon people.",
+    },
+    source: {
+      my: "ကျမ်းတော်မြတ်ကုရ်အာန် ၃:၁၃၄",
+      en: "The Holy Quran 3:134",
+    },
+    reflection: {
+      my: "ဒေါသကို ထိန်းသိမ်း၍ ခွင့်လွှတ်နိုင်ခြင်းသည် မွန်မြတ်သော ကိုယ်ကျင့်သီလ ဖြစ်သည်။",
+      en: "Self-restraint and pardon reflect deep spiritual maturity.",
+    },
+  },
+  {
+    id: "forg-hinduism-2",
+    topic: "forgiveness",
+    faith: "hinduism",
+    quote: {
+      my: "မကောင်းမှု ပြုသူအပေါ်၌ပင် ကောင်းမှုဖြင့် တုံ့ပြန်ခြင်းသည် စိတ်ဓာတ်မြင့်မြတ်သူတို့၏ အကျင့်ဖြစ်သည်။",
+      en: "Returning good for harm done is the highest virtue of a noble heart.",
+    },
+    source: {
+      my: "တိရုက္ကုရယ် ၃၁၄ (Tirukkural 314)",
+      en: "Tirukkural, Verse 314",
+    },
+    reflection: {
+      my: "သည်းခံခွင့်လွှတ်ခြင်းနှင့် ကောင်းမြတ်စွာ တုံ့ပြန်ခြင်းသည် လူသားဆန်မှုကို အမြင့်ဆုံးသို့ မြှင့်တင်ပေးသည်။",
+      en: "Responding to hurt with goodness reveals the finest expression of humanity.",
+    },
+  },
 ];

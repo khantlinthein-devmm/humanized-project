@@ -5,17 +5,48 @@ import { CheckCircle2, Clock, Send } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function JoinPage() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [interest, setInterest] = useState(0);
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
-    setSubmitted(true);
+
+    setSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/join", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          interest: t.joinPage.interests[interest] || "",
+          message: message.trim(),
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error("Request failed");
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(
+        locale === "my"
+          ? "ပေးပို့ရာတွင် အခက်အခဲရှိနေပါသည်။ ခဏနေမှ ထပ်မံကြိုးစားကြည့်ပါ။"
+          : "Something went wrong while submitting. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -137,12 +168,25 @@ export default function JoinPage() {
                 />
               </div>
 
+              {errorMsg && (
+                <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-700">
+                  {errorMsg}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--sage)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--sage-dark)] cursor-pointer"
+                disabled={submitting}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--sage)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--sage-dark)] disabled:opacity-60 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
-                <span>{t.joinPage.submitBtn}</span>
+                <span>
+                  {submitting
+                    ? locale === "my"
+                      ? "ပေးပို့နေပါသည်..."
+                      : "Sending..."
+                    : t.joinPage.submitBtn}
+                </span>
               </button>
             </form>
           )}
