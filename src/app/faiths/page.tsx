@@ -1,13 +1,18 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { CheckCircle2, Info, Sparkles } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FAITH_PROFILES } from "@/data/faiths";
+import { FaithId } from "@/data/teachings";
 import { BuddhistPracticeStudio } from "@/components/BuddhistPracticeStudio";
 
 export default function FaithsPage() {
   const { locale, t } = useLanguage();
+  const [selectedFaithId, setSelectedFaithId] = useState<FaithId>("buddhism");
+
+  const activeFaith =
+    FAITH_PROFILES.find((f) => f.id === selectedFaithId) ?? FAITH_PROFILES[0];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -21,82 +26,104 @@ export default function FaithsPage() {
         </p>
       </div>
 
-      {/* Faith Profiles */}
-      <div className="mt-12 space-y-8">
-        {FAITH_PROFILES.map((faith) => (
-          <section
-            key={faith.id}
-            className="rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-xs sm:p-8"
-          >
-            <div className="border-b border-[var(--border-warm)] pb-5">
-              <h2 className="text-2xl font-bold text-[var(--navy)]">
-                {faith.name[locale]}
-              </h2>
-              <p className="mt-1 text-sm font-medium text-[var(--sage-dark)]">
-                {faith.subtitle[locale]}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                {faith.overview[locale]}
-              </p>
-            </div>
+      {/* Faith Selector Tabs */}
+      <div
+        className="mt-10 flex flex-wrap items-center justify-center gap-2.5"
+        role="tablist"
+        aria-label={t.faithsPage.title}
+      >
+        {FAITH_PROFILES.map((faith) => {
+          const isActive = faith.id === activeFaith.id;
+          return (
+            <button
+              key={faith.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setSelectedFaithId(faith.id)}
+              className={`rounded-full px-5 py-2.5 text-sm font-semibold transition cursor-pointer ${
+                isActive
+                  ? "bg-[var(--sage)] text-white shadow-sm"
+                  : "border border-[var(--border-warm)] bg-white text-[var(--navy)] hover:border-[var(--sage)] hover:bg-[var(--sage-soft)]"
+              }`}
+            >
+              {faith.name[locale]}
+            </button>
+          );
+        })}
+      </div>
 
-            <div className="mt-6 grid gap-6 lg:grid-cols-3">
-              {/* Core Values & Respectful Note */}
-              <div className="space-y-5 lg:col-span-1">
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
-                    {t.faithsPage.coreValuesLabel}
-                  </h3>
-                  <ul className="mt-3 space-y-2">
-                    {faith.coreValues[locale].map((value) => (
-                      <li
-                        key={value}
-                        className="flex items-center gap-2 text-sm font-medium text-[var(--navy)]"
-                      >
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--sage)]" />
-                        <span>{value}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+      {/* Active Faith Detail Panel */}
+      <div className="mt-8" role="tabpanel">
+        <section className="rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-xs sm:p-8">
+          <div className="border-b border-[var(--border-warm)] pb-5">
+            <h2 className="text-2xl font-bold text-[var(--navy)]">
+              {activeFaith.name[locale]}
+            </h2>
+            <p className="mt-1 text-sm font-medium text-[var(--sage-dark)]">
+              {activeFaith.subtitle[locale]}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+              {activeFaith.overview[locale]}
+            </p>
+          </div>
 
-                <div className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)] p-4">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--navy)]">
-                    <Info className="h-3.5 w-3.5 text-[var(--sage)]" />
-                    <span>{t.faithsPage.respectfulNoteLabel}</span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
-                    {faith.respectfulNote[locale]}
-                  </p>
-                </div>
-              </div>
-
-              {/* Practical Activities / Practices */}
-              <div className="lg:col-span-2">
+          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+            {/* Core Values & Respectful Note */}
+            <div className="space-y-5 lg:col-span-1">
+              <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
-                  {t.faithsPage.practicesLabel}
+                  {t.faithsPage.coreValuesLabel}
                 </h3>
-                <div className="mt-3 grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-                  {faith.practices.map((practice) => (
-                    <div
-                      key={practice.title.en}
-                      className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)]/70 p-4"
+                <ul className="mt-3 space-y-2">
+                  {activeFaith.coreValues[locale].map((value) => (
+                    <li
+                      key={value}
+                      className="flex items-center gap-2 text-sm font-medium text-[var(--navy)]"
                     >
-                      <h4 className="text-sm font-semibold text-[var(--navy)]">
-                        {practice.title[locale]}
-                      </h4>
-                      <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                        {practice.description[locale]}
-                      </p>
-                    </div>
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--sage)]" />
+                      <span>{value}</span>
+                    </li>
                   ))}
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)] p-4">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--navy)]">
+                  <Info className="h-3.5 w-3.5 text-[var(--sage)]" />
+                  <span>{t.faithsPage.respectfulNoteLabel}</span>
                 </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                  {activeFaith.respectfulNote[locale]}
+                </p>
               </div>
             </div>
 
-            {faith.id === "buddhism" && <BuddhistPracticeStudio />}
-          </section>
-        ))}
+            {/* Practical Activities / Practices */}
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--earth)]">
+                {t.faithsPage.practicesLabel}
+              </h3>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
+                {activeFaith.practices.map((practice) => (
+                  <div
+                    key={practice.title.en}
+                    className="rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-cream)]/70 p-4"
+                  >
+                    <h4 className="text-sm font-semibold text-[var(--navy)]">
+                      {practice.title[locale]}
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                      {practice.description[locale]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {activeFaith.id === "buddhism" && <BuddhistPracticeStudio />}
+        </section>
       </div>
 
       {/* Future Expansion Note */}
