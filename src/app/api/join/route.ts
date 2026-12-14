@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getSupabaseClient } from "@/lib/supabase";
 
 interface JoinPayload {
   name?: string;
@@ -22,29 +23,34 @@ export async function POST(request: Request) {
       );
     }
 
+    // 1. Save directly to Supabase `join_submissions` table if configured
+    const supabase = getSupabaseClient();
+    if (supabase) {
+      const { error } = await supabase
+        .from("join_submissions")
+        .insert([{ name, email, interest, message }]);
+      if (error) {
+        return NextResponse.json(
+          { ok: false, error: "Could not save submission." },
+          { status: 500 }
+        );
+      }
+    }
+
+    // 2. Optionally also forward to Formspree if configured
     const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT;
     if (formspreeEndpoint) {
-      const upstream = await fetch(formspreeEndpoint, {
+      await fetch(formspreeEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({ name, email, interest, message }),
-      });
-
-      if (!upstream.ok) {
-        return NextResponse.json(
-          { ok: false, error: "Failed to forward submission." },
-          { status: 502 }
-        );
-      }
-    } else {
-      // Logged in Vercel server logs when no external form endpoint is configured
-      console.info("[Agape Join Submission]", { name, email, interest, message });
+      }).catch(() => {});
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, stored: Boolean(supabase) });
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request payload." },
